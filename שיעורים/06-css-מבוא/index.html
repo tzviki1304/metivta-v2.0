@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="6">
+    <title>שיעור 6 - CSS חיבור ל-HTML | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🎨 שלב 2: CSS - שיעור 6</div>
+                <h1>CSS - חיבור ל-HTML</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה CSS ומה הוא עושה</li>
+                <li>3 דרכים לחבר CSS ל-HTML - <strong>מתי להשתמש בכל אחת</strong></li>
+                <li>תחביר בסיסי של CSS</li>
+                <li>הסבר על איך הדפדפן מצרף את הכל יחד</li>
+            </ul>
+
+            <h2>🎨 מה זה CSS?</h2>
+            <p>
+                <strong>CSS</strong> = <em>Cascading Style Sheets</em>.
+                בעברית: <strong>גיליונות סגנון</strong>.
+                CSS אומר לדפדפן <strong>איך כל אלמנט צריך להיראות</strong>:
+                איזה צבע, גודל, מיקום, ריווח וכו'.
+            </p>
+
+            <div class="connection-diagram">
+                <div class="node" style="background:#ffe6e6;">
+                    <strong>HTML</strong><br>
+                    <small>"זאת כותרת"</small>
+                </div>
+                <div class="arrow">+</div>
+                <div class="node" style="background:#e6f3ff;">
+                    <strong>CSS</strong><br>
+                    <small>"תהיה כחולה<br>וגדולה"</small>
+                </div>
+                <div class="arrow">=</div>
+                <div class="node" style="background:#e6ffe6;">
+                    <strong>דף יפה!</strong>
+                </div>
+            </div>
+
+            <h2>🔌 3 דרכים לחבר CSS ל-HTML</h2>
+
+            <h3>1. Inline - בתוך התגית עצמה</h3>
+            <p>מוסיפים תכונת <code>style</code> ישירות בתגית:</p>
+
+<pre><code>&lt;h1 style="color: red;"&gt;כותרת אדומה&lt;/h1&gt;
+&lt;p style="color: blue; font-size: 20px;"&gt;פסקה כחולה וגדולה&lt;/p&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <h1 style="color: red;">כותרת אדומה</h1>
+                <p style="color: blue; font-size: 20px;">פסקה כחולה וגדולה</p>
+            </div>
+
+            <div class="warning-box">
+                ⚠️ <strong>חיסרון:</strong> צריך לחזור על הקוד בכל פעם.
+                אם רוצים 10 כותרות אדומות - צריך לכתוב <code>style="color:red"</code> 10 פעמים.
+                <br><br>
+                <strong>השימוש המומלץ:</strong> רק לסגנון נקודתי, מקרים מיוחדים.
+            </div>
+
+            <h3>2. Internal - בתוך head בקובץ HTML</h3>
+            <p>שמים בלוק <code>&lt;style&gt;</code> בתוך ה-<code>&lt;head&gt;</code>:</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;הדף שלי&lt;/title&gt;
+    &lt;style&gt;
+        h1 {
+            color: red;
+        }
+        p {
+            color: blue;
+            font-size: 20px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;כותרת אדומה&lt;/h1&gt;
+    &lt;p&gt;כל הפסקאות יהיו כחולות&lt;/p&gt;
+    &lt;p&gt;גם הפסקה הזאת&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <p>
+                <strong>יתרון:</strong> כותבים פעם אחת, מחיל על כל הדף.<br>
+                <strong>חיסרון:</strong> רק לדף הזה. אם יש 5 דפים - צריך להעתיק.
+            </p>
+
+            <h3>3. External - קובץ CSS נפרד (הכי מומלץ!)</h3>
+            <p>יוצרים קובץ נפרד עם סיומת <code>.css</code> ומחברים אותו:</p>
+
+            <p><strong>קובץ HTML (index.html):</strong></p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;הדף שלי&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;כותרת&lt;/h1&gt;
+    &lt;p&gt;פסקה&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <p><strong>קובץ CSS (style.css):</strong></p>
+<pre><code>h1 {
+    color: red;
+}
+
+p {
+    color: blue;
+    font-size: 20px;
+}</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>זה הדרך המקצועית!</strong>
+                כל אתר אמיתי משתמש בגישה הזאת. למה?
+                <ul>
+                    <li>אפשר להשתמש באותו קובץ CSS ל-100 דפים שונים.</li>
+                    <li>אם רוצים לשנות צבע - משנים במקום אחד וזה משנה בכל האתר.</li>
+                    <li>הקוד נקי ומסודר.</li>
+                </ul>
+            </div>
+
+            <h2>📐 תחביר CSS</h2>
+            <p>כל "כלל" ב-CSS נראה ככה:</p>
+
+<pre><code>סלקטור {
+    מאפיין: ערך;
+    מאפיין: ערך;
+}</code></pre>
+
+            <p>למשל:</p>
+
+<pre><code>h1 {
+    color: red;
+    font-size: 32px;
+}</code></pre>
+
+            <p>פירוק:</p>
+            <ul>
+                <li><code>h1</code> = הסלקטור (selector) - <strong>על מה הכלל חל</strong>.</li>
+                <li><code>color</code> = המאפיין (property) - <strong>מה משנים</strong>.</li>
+                <li><code>red</code> = הערך (value) - <strong>לאיזה ערך</strong>.</li>
+                <li>בין מאפיין לערך - <code>:</code> (נקודתיים).</li>
+                <li>בסוף כל שורה - <code>;</code> (נקודה-פסיק).</li>
+                <li>מסביב - <code>{ }</code> (סוגריים מסולסלים).</li>
+            </ul>
+
+            <div class="warning-box">
+                ⚠️ <strong>טעויות נפוצות:</strong>
+                <ul>
+                    <li>שכחת <code>;</code> בסוף שורה.</li>
+                    <li>שכחת <code>}</code> סגירה.</li>
+                    <li>שמת <code>=</code> במקום <code>:</code>.</li>
+                </ul>
+            </div>
+
+            <h2>🛠️ נסיון ראשון - הוסיפו צבעים לדף שלכם</h2>
+            <p>קחו את הקובץ <code>index.html</code> מהשיעורים הקודמים, ובתוך <code>&lt;head&gt;</code> הוסיפו:</p>
+
+<pre><code>&lt;style&gt;
+    body {
+        background-color: #f0f8ff;
+        font-family: Arial, sans-serif;
+    }
+    h1 {
+        color: #2c3e50;
+        text-align: center;
+    }
+    p {
+        color: #444;
+        line-height: 1.6;
+    }
+&lt;/style&gt;</code></pre>
+
+            <p>שמרו ופתחו בדפדפן. רואים את ההבדל? עוד אפילו לא למדנו כלום אבל הדף כבר נראה אחר!</p>
+
+            <h2>🔄 איך הדפדפן מצרף את הכל?</h2>
+            <p>כשהדפדפן טוען דף:</p>
+            <ol>
+                <li>קודם הוא קורא את ה-HTML ובונה את <strong>"העץ"</strong> של האלמנטים.</li>
+                <li>אז הוא קורא את ה-CSS - <strong>פנימי, חיצוני, ו-inline</strong>.</li>
+                <li>הוא <strong>"מצרף"</strong> את ה-CSS לכל אלמנט - מחליט איך כל דבר ייראה.</li>
+                <li>הוא <strong>מצייר</strong> את הדף על המסך.</li>
+            </ol>
+
+            <h3>סדר העדיפויות</h3>
+            <p>אם יש "התנגשות" - כלומר שני כללי CSS שונים על אותו אלמנט:</p>
+            <ol>
+                <li><strong>Inline</strong> מנצח הכי הרבה.</li>
+                <li><strong>Internal</strong> ו-<strong>External</strong> - מי שנכתב <em>אחרון</em> מנצח.</li>
+            </ol>
+
+            <div class="info-box">
+                ℹ️ <strong>זה הקטע של "Cascading"</strong> ב-CSS - הסגנונות "זורמים" מהכללי לפרטי.
+                בקרוב נלמד גם על <strong>חשיבות הסלקטור</strong> (specificity).
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <ol>
+                    <li>צרו תיקייה חדשה במחשב בשם <code>my-styled-site</code>.</li>
+                    <li>בתוכה צרו 2 קבצים: <code>index.html</code> ו-<code>style.css</code>.</li>
+                    <li>בקובץ HTML:
+                        <ul>
+                            <li>חברו את ה-CSS עם <code>&lt;link&gt;</code>.</li>
+                            <li>הוסיפו כותרת, 3 פסקאות, ורשימה.</li>
+                        </ul>
+                    </li>
+                    <li>בקובץ CSS:
+                        <ul>
+                            <li>שנו את צבע הרקע של <code>body</code>.</li>
+                            <li>שנו את צבע ה-<code>h1</code>.</li>
+                            <li>שנו את גודל הפסקאות עם <code>font-size: 18px;</code></li>
+                        </ul>
+                    </li>
+                    <li>שמרו ופתחו את ה-HTML בדפדפן.</li>
+                </ol>
+                <p><strong>אתגר:</strong> נסו לשנות את הצבעים והגדלים, רעננו את הדפדפן (F5), וראו את ההבדלים.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../05-html-טפסים/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">5. טפסים וטבלאות</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../07-css-סלקטורים/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">7. סלקטורים וצבעים</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

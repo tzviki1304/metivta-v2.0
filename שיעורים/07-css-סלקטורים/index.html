@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="7">
+    <title>שיעור 7 - סלקטורים וצבעים | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🎨 שלב 2: CSS - שיעור 7</div>
+                <h1>סלקטורים, צבעים וטיפוגרפיה</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>סלקטורים מסוגים שונים - איך לכוון על אלמנטים מדויקים</li>
+                <li>class ו-id - <strong>הכלים החזקים ביותר</strong></li>
+                <li>צבעים - שמות, HEX, RGB</li>
+                <li>טיפוגרפיה - גופנים, גדלים, מרחקים</li>
+            </ul>
+
+            <h2>🎯 מה זה סלקטור?</h2>
+            <p>
+                סלקטור = "<strong>על מה הכלל חל</strong>".
+                למדנו שעובדים עם שם של תגית: <code>h1</code>, <code>p</code> וכו'.
+                עכשיו נראה דרכים יותר מתקדמות.
+            </p>
+
+            <h2>1️⃣ סלקטור לפי תגית (Element Selector)</h2>
+            <p>חל על <strong>כל</strong> האלמנטים מסוג מסוים:</p>
+
+<pre><code>p {
+    color: blue;
+}</code></pre>
+
+            <p>↑ <em>כל</em> הפסקאות יהיו כחולות.</p>
+
+            <h2>2️⃣ סלקטור class (הכי שימושי!)</h2>
+            <p>
+                <strong>class</strong> זה "תווית" שאנחנו שמים על אלמנטים כדי לקבץ אותם.
+                כותבים <code>class="something"</code> ב-HTML, ובסלקטור משתמשים בנקודה <code>.</code>:
+            </p>
+
+            <p><strong>HTML:</strong></p>
+<pre><code>&lt;p class="highlight"&gt;פסקה מודגשת&lt;/p&gt;
+&lt;p&gt;פסקה רגילה&lt;/p&gt;
+&lt;p class="highlight"&gt;עוד פסקה מודגשת&lt;/p&gt;</code></pre>
+
+            <p><strong>CSS:</strong></p>
+<pre><code>.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <p style="background-color: yellow; font-weight: bold;">פסקה מודגשת</p>
+                <p>פסקה רגילה</p>
+                <p style="background-color: yellow; font-weight: bold;">עוד פסקה מודגשת</p>
+            </div>
+
+            <div class="tip-box">
+                💡 <strong>למה class כל-כך חזק?</strong>
+                <ul>
+                    <li>אפשר להוסיף את אותו class לאלמנטים שונים (גם <code>div</code>, גם <code>span</code>).</li>
+                    <li>אפשר לאלמנט אחד להיות עם <strong>כמה classes</strong>: <code>class="big red bold"</code>.</li>
+                </ul>
+            </div>
+
+            <h2>3️⃣ סלקטור id</h2>
+            <p>
+                <strong>id</strong> זה מזהה <em>ייחודי</em> - רק אלמנט אחד בדף יכול להיות עם id מסוים.
+                כותבים <code>id="something"</code> ב-HTML, ובסלקטור משתמשים בסולמית <code>#</code>:
+            </p>
+
+            <p><strong>HTML:</strong></p>
+<pre><code>&lt;h1 id="main-title"&gt;הכותרת הראשית&lt;/h1&gt;</code></pre>
+
+            <p><strong>CSS:</strong></p>
+<pre><code>#main-title {
+    color: purple;
+    text-align: center;
+}</code></pre>
+
+            <h3>מתי class ומתי id?</h3>
+            <ul>
+                <li><strong>class</strong> - לסגנון שחוזר על עצמו במספר אלמנטים.</li>
+                <li><strong>id</strong> - לאלמנט יחיד וייחודי בדף.</li>
+            </ul>
+
+            <p>בפועל - <strong>תמיד מעדיפים class</strong> לסגנון. id נשמור בעיקר ל-JavaScript.</p>
+
+            <h2>4️⃣ סלקטורים מורכבים</h2>
+
+            <h3>כל האלמנטים</h3>
+<pre><code>* {
+    margin: 0;
+}</code></pre>
+            <p>↑ הכוכבית = <em>הכל</em>. שימושי לאיפוס.</p>
+
+            <h3>אלמנט בתוך אלמנט (descendant)</h3>
+<pre><code>article p {
+    color: gray;
+}</code></pre>
+            <p>↑ <em>רק</em> פסקאות שבתוך <code>&lt;article&gt;</code> יהיו אפורות.</p>
+
+            <h3>כמה סלקטורים ביחד</h3>
+<pre><code>h1, h2, h3 {
+    color: navy;
+}</code></pre>
+            <p>↑ כל הכותרות מ-h1 עד h3 יהיו בצבע נייבי. <strong>הפסיק</strong> = "וגם".</p>
+
+            <h2>🎨 צבעים ב-CSS</h2>
+            <p>יש כמה דרכים לציין צבע:</p>
+
+            <h3>1. שם הצבע (פשוט אבל מוגבל)</h3>
+<pre><code>color: red;
+color: blue;
+color: yellow;
+color: black;
+color: white;</code></pre>
+
+            <h3>2. HEX (הכי נפוץ)</h3>
+            <p>6 ספרות אחרי <code>#</code>. כל זוג = רכיב צבע (אדום, ירוק, כחול):</p>
+
+<pre><code>color: #ff0000;   ← אדום
+color: #00ff00;   ← ירוק
+color: #0000ff;   ← כחול
+color: #ffffff;   ← לבן
+color: #000000;   ← שחור
+color: #667eea;   ← סגול-כחול נחמד</code></pre>
+
+            <h3>3. RGB</h3>
+            <p>שלושה מספרים (0-255) - אדום, ירוק, כחול:</p>
+
+<pre><code>color: rgb(255, 0, 0);     ← אדום
+color: rgb(0, 0, 255);     ← כחול</code></pre>
+
+            <h3>4. RGBA - עם שקיפות</h3>
+            <p>הוספת ספרה רביעית (0-1) שזו השקיפות:</p>
+
+<pre><code>color: rgba(255, 0, 0, 0.5);   ← אדום חצי שקוף</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>איך מוצאים צבעים יפים?</strong>
+                <ul>
+                    <li><strong>coolors.co</strong> - בונה פלטות צבעים.</li>
+                    <li>ב-VS Code: אם תרשמו <code>color:</code> הוא יציע בורר צבעים!</li>
+                </ul>
+            </div>
+
+            <h2>✍️ טיפוגרפיה - שליטה בטקסט</h2>
+
+            <h3>גודל הפונט</h3>
+<pre><code>font-size: 16px;     ← פיקסלים (הכי פשוט)
+font-size: 1.2em;    ← יחסי לאלמנט האב
+font-size: 2rem;     ← יחסי לגודל הבסיסי של הדף</code></pre>
+
+            <h3>סוג הפונט</h3>
+<pre><code>font-family: Arial, sans-serif;
+font-family: 'Times New Roman', serif;
+font-family: 'Heebo', sans-serif;</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>למה רושמים כמה פונטים?</strong>
+                הדפדפן מנסה את הראשון. אם אין לו אותו - עובר לבא. בסוף תמיד שמים סוג כללי
+                (<code>sans-serif</code> או <code>serif</code>).
+            </div>
+
+            <h3>עובי (Bold)</h3>
+<pre><code>font-weight: normal;
+font-weight: bold;
+font-weight: 700;     ← מספר בין 100 ל-900</code></pre>
+
+            <h3>יישור (Alignment)</h3>
+<pre><code>text-align: right;
+text-align: left;
+text-align: center;
+text-align: justify;</code></pre>
+
+            <h3>קישוט טקסט</h3>
+<pre><code>text-decoration: underline;     ← קו תחתון
+text-decoration: line-through;  ← קו חוצה
+text-decoration: none;          ← להסיר (טוב לקישורים)</code></pre>
+
+            <h3>גובה שורה</h3>
+<pre><code>line-height: 1.6;     ← רווח נחמד בין שורות</code></pre>
+
+            <h2>🧩 דוגמה מלאה</h2>
+
+            <p><strong>HTML:</strong></p>
+<pre><code>&lt;h1 class="hero-title"&gt;ברוכים הבאים!&lt;/h1&gt;
+&lt;p class="intro"&gt;זאת פסקת פתיחה.&lt;/p&gt;
+&lt;p&gt;זאת פסקה רגילה.&lt;/p&gt;
+&lt;p class="warning"&gt;זאת הודעת אזהרה!&lt;/p&gt;</code></pre>
+
+            <p><strong>CSS:</strong></p>
+<pre><code>body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.hero-title {
+    color: #667eea;
+    font-size: 48px;
+    text-align: center;
+}
+
+.intro {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.warning {
+    color: #ff4444;
+    background-color: #fff3cd;
+    padding: 10px;
+}</code></pre>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>צרו דף חדש <code>about-me.html</code> + <code>style.css</code> ובו:</p>
+                <ol>
+                    <li><strong>HTML:</strong>
+                        <ul>
+                            <li>כותרת ראשית עם <code>id="main-title"</code>.</li>
+                            <li>3 פסקאות. אחת עם <code>class="intro"</code>.</li>
+                            <li>רשימה של תחביבים, ב-<code>&lt;ul class="hobbies"&gt;</code>.</li>
+                            <li>פסקת סיום עם <code>class="signature"</code>.</li>
+                        </ul>
+                    </li>
+                    <li><strong>CSS:</strong>
+                        <ul>
+                            <li><code>body</code> - גופן Arial, line-height 1.6, רקע בצבע בהיר.</li>
+                            <li><code>#main-title</code> - צבע HEX מותאם, יישור למרכז, גודל 40px.</li>
+                            <li><code>.intro</code> - מודגש, גודל 18px.</li>
+                            <li><code>.hobbies</code> - צבע ייחודי.</li>
+                            <li><code>.signature</code> - צבע אפור, יישור לשמאל, קטן.</li>
+                        </ul>
+                    </li>
+                </ol>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../06-css-מבוא/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">6. CSS - חיבור ל-HTML</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../08-css-box-model/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">8. Box Model</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

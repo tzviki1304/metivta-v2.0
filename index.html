@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הקורס המלא - מפיתוח אתרים ועד AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1>🚀 הקורס המלא לפיתוח אתרים</h1>
+            <p class="subtitle">מאפס ועד בניית אפליקציות עם AI - הכל בעברית, צעד אחר צעד</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container">
+            <a href="#about">על הקורס</a>
+            <a href="#roadmap">המסלול</a>
+            <a href="#lessons">השיעורים</a>
+            <a href="#how-to-use">איך ללמוד</a>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section id="about" class="card welcome-card">
+            <h2>👋 ברוכים הבאים!</h2>
+            <p class="lead">
+                הקורס הזה ילמד אתכם <strong>איך לבנות אתרים ואפליקציות מאפס</strong> -
+                החל מהבסיס של HTML, דרך עיצוב עם CSS, אינטראקציה עם JavaScript,
+                בניית שרת עם Node.js, חיבור למסדי נתונים, ועד שימוש מתקדם ב-AI.
+            </p>
+            <p>
+                <strong>המטרה:</strong> שתוכלו לבנות פרויקטים אמיתיים בעזרת AI -
+                אבל גם <em>להבין את הקוד</em>, לזהות באגים, ולתקן בעיות בעצמכם.
+            </p>
+            <div class="info-box">
+                💡 <strong>טיפ חשוב:</strong> אל תקפצו שיעורים! כל שיעור בונה על הקודמים.
+                גם אם נראה לכם שאתם יודעים - תעברו על הדוגמאות ותתרגלו.
+            </div>
+        </section>
+
+        <section id="roadmap" class="card">
+            <h2>🗺️ המסלול שלכם</h2>
+            <p>הקורס מחולק ל-7 שלבים מסודרים:</p>
+            <div class="roadmap">
+                <div class="roadmap-step">
+                    <div class="step-num">1</div>
+                    <div class="step-info">
+                        <h3>HTML - השלד של הדף</h3>
+                        <p>איך לבנות את המבנה של אתר אינטרנט</p>
+                    </div>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-num">2</div>
+                    <div class="step-info">
+                        <h3>CSS - העיצוב</h3>
+                        <p>איך לעצב את האתר ולגרום לו להיראות יפה</p>
+                    </div>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-num">3</div>
+                    <div class="step-info">
+                        <h3>JavaScript - האינטראקציה</h3>
+                        <p>איך להפוך את האתר לחי ולמגיב למשתמש</p>
+                    </div>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-num">4</div>
+                    <div class="step-info">
+                        <h3>איך הכל מתחבר</h3>
+                        <p>הבנה עמוקה של הקשר בין הטכנולוגיות</p>
+                    </div>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-num">5</div>
+                    <div class="step-info">
+                        <h3>Node.js - השרת</h3>
+                        <p>איך לבנות שרת ולעבוד עם JavaScript בצד השרת</p>
+                    </div>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-num">6</div>
+                    <div class="step-info">
+                        <h3>מסדי נתונים</h3>
+                        <p>איך לשמור מידע ולהשתמש בו</p>
+                    </div>
+                </div>
+                <div class="roadmap-step">
+                    <div class="step-num">7</div>
+                    <div class="step-info">
+                        <h3>AI ופרויקט גמר</h3>
+                        <p>שימוש ב-AI לבניית פרויקטים אמיתיים</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lessons" class="card">
+            <h2>📚 כל השיעורים</h2>
+            <div class="progress-info">
+                <span id="progress-text">התקדמות: 0 מתוך 25 שיעורים</span>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                <button class="btn-reset" onclick="resetProgress()">איפוס התקדמות</button>
+            </div>
+
+            <h3 class="stage-title">📘 שלב 1: HTML - השלד של הדף</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/01-מבוא/index.html" class="lesson-link" data-lesson="1">
+                    <span class="lesson-num">1</span>
+                    <span class="lesson-name">מבוא - מה זה אתר ואיך הוא עובד?</span>
+                </a>
+                <a href="שיעורים/02-html-בסיס/index.html" class="lesson-link" data-lesson="2">
+                    <span class="lesson-num">2</span>
+                    <span class="lesson-name">HTML - התגיות הבסיסיות</span>
+                </a>
+                <a href="שיעורים/03-html-מבנה/index.html" class="lesson-link" data-lesson="3">
+                    <span class="lesson-num">3</span>
+                    <span class="lesson-name">HTML - מבנה דף שלם</span>
+                </a>
+                <a href="שיעורים/04-html-קישורים-תמונות/index.html" class="lesson-link" data-lesson="4">
+                    <span class="lesson-num">4</span>
+                    <span class="lesson-name">HTML - קישורים, תמונות ורשימות</span>
+                </a>
+                <a href="שיעורים/05-html-טפסים/index.html" class="lesson-link" data-lesson="5">
+                    <span class="lesson-num">5</span>
+                    <span class="lesson-name">HTML - טפסים וטבלאות</span>
+                </a>
+            </div>
+
+            <h3 class="stage-title">🎨 שלב 2: CSS - עיצוב</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/06-css-מבוא/index.html" class="lesson-link" data-lesson="6">
+                    <span class="lesson-num">6</span>
+                    <span class="lesson-name">CSS - חיבור ל-HTML</span>
+                </a>
+                <a href="שיעורים/07-css-סלקטורים/index.html" class="lesson-link" data-lesson="7">
+                    <span class="lesson-num">7</span>
+                    <span class="lesson-name">CSS - סלקטורים וצבעים</span>
+                </a>
+                <a href="שיעורים/08-css-box-model/index.html" class="lesson-link" data-lesson="8">
+                    <span class="lesson-num">8</span>
+                    <span class="lesson-name">CSS - Box Model (מודל הקופסה)</span>
+                </a>
+                <a href="שיעורים/09-css-flexbox/index.html" class="lesson-link" data-lesson="9">
+                    <span class="lesson-num">9</span>
+                    <span class="lesson-name">CSS - Flexbox וסידור אלמנטים</span>
+                </a>
+                <a href="שיעורים/10-css-רספונסיבי/index.html" class="lesson-link" data-lesson="10">
+                    <span class="lesson-num">10</span>
+                    <span class="lesson-name">CSS - אתר רספונסיבי (מותאם למובייל)</span>
+                </a>
+            </div>
+
+            <h3 class="stage-title">⚡ שלב 3: JavaScript - אינטראקציה</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/11-js-מבוא/index.html" class="lesson-link" data-lesson="11">
+                    <span class="lesson-num">11</span>
+                    <span class="lesson-name">JavaScript - מה זה ואיך מחברים</span>
+                </a>
+                <a href="שיעורים/12-js-משתנים/index.html" class="lesson-link" data-lesson="12">
+                    <span class="lesson-num">12</span>
+                    <span class="lesson-name">JS - משתנים וטיפוסי נתונים</span>
+                </a>
+                <a href="שיעורים/13-js-תנאים-לולאות/index.html" class="lesson-link" data-lesson="13">
+                    <span class="lesson-num">13</span>
+                    <span class="lesson-name">JS - תנאים ולולאות</span>
+                </a>
+                <a href="שיעורים/14-js-פונקציות/index.html" class="lesson-link" data-lesson="14">
+                    <span class="lesson-num">14</span>
+                    <span class="lesson-name">JS - פונקציות</span>
+                </a>
+                <a href="שיעורים/15-js-dom/index.html" class="lesson-link" data-lesson="15">
+                    <span class="lesson-num">15</span>
+                    <span class="lesson-name">JS - DOM (עבודה עם הדף)</span>
+                </a>
+                <a href="שיעורים/16-js-events/index.html" class="lesson-link" data-lesson="16">
+                    <span class="lesson-num">16</span>
+                    <span class="lesson-name">JS - אירועים (Events)</span>
+                </a>
+            </div>
+
+            <h3 class="stage-title">🔗 שלב 4: איך הכל מתחבר</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/17-איך-הדפדפן-עובד/index.html" class="lesson-link" data-lesson="17">
+                    <span class="lesson-num">17</span>
+                    <span class="lesson-name">איך הדפדפן באמת עובד</span>
+                </a>
+                <a href="שיעורים/18-פרויקט-מסכם-frontend/index.html" class="lesson-link" data-lesson="18">
+                    <span class="lesson-num">18</span>
+                    <span class="lesson-name">פרויקט מסכם - אפליקציה מלאה ב-Frontend</span>
+                </a>
+            </div>
+
+            <h3 class="stage-title">🖥️ שלב 5: Node.js - השרת</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/19-node-התקנה/index.html" class="lesson-link" data-lesson="19">
+                    <span class="lesson-num">19</span>
+                    <span class="lesson-name">התקנת Node.js</span>
+                </a>
+                <a href="שיעורים/20-node-בסיס/index.html" class="lesson-link" data-lesson="20">
+                    <span class="lesson-num">20</span>
+                    <span class="lesson-name">Node.js - שרת ראשון</span>
+                </a>
+                <a href="שיעורים/21-express/index.html" class="lesson-link" data-lesson="21">
+                    <span class="lesson-num">21</span>
+                    <span class="lesson-name">Express - שרת מסודר ו-API</span>
+                </a>
+            </div>
+
+            <h3 class="stage-title">💾 שלב 6: מסדי נתונים</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/22-מסדי-נתונים-מבוא/index.html" class="lesson-link" data-lesson="22">
+                    <span class="lesson-num">22</span>
+                    <span class="lesson-name">מסד נתונים - מבוא ו-SQLite</span>
+                </a>
+                <a href="שיעורים/23-חיבור-server-db/index.html" class="lesson-link" data-lesson="23">
+                    <span class="lesson-num">23</span>
+                    <span class="lesson-name">חיבור השרת למסד נתונים</span>
+                </a>
+            </div>
+
+            <h3 class="stage-title">🤖 שלב 7: AI ופרויקט גמר</h3>
+            <div class="lessons-grid">
+                <a href="שיעורים/24-ai-כלי-עבודה/index.html" class="lesson-link" data-lesson="24">
+                    <span class="lesson-num">24</span>
+                    <span class="lesson-name">AI ככלי עבודה - איך לעבוד עם Copilot/Claude</span>
+                </a>
+                <a href="שיעורים/25-פרויקט-גמר/index.html" class="lesson-link" data-lesson="25">
+                    <span class="lesson-num">25</span>
+                    <span class="lesson-name">פרויקט גמר - אפליקציה מלאה עם AI</span>
+                </a>
+            </div>
+        </section>
+
+        <section id="how-to-use" class="card">
+            <h2>🎯 איך להשתמש בקורס</h2>
+            <ol class="how-to-list">
+                <li>
+                    <strong>תעברו שיעור אחר שיעור</strong> - אל תדלגו!
+                    כל שיעור בונה על הקודמים.
+                </li>
+                <li>
+                    <strong>תקראו את ההסבר</strong> בכל שיעור,
+                    בלי למהר.
+                </li>
+                <li>
+                    <strong>תראו את הדוגמאות</strong> - תפתחו אותן בדפדפן ותראו איך הן עובדות.
+                </li>
+                <li>
+                    <strong>תעתיקו את הקוד</strong> - אבל לא רק "Copy/Paste".
+                    תקלידו בעצמכם, גם אם זה לוקח זמן.
+                </li>
+                <li>
+                    <strong>תשנו ותתנסו</strong> - שינו צבעים, טקסטים, מספרים.
+                    תראו מה קורה. <em>זו הדרך הכי טובה ללמוד.</em>
+                </li>
+                <li>
+                    <strong>תעשו את המשימה</strong> בסוף כל שיעור - גם אם זה קשה.
+                </li>
+                <li>
+                    <strong>אם נתקעים</strong> - תקראו שוב את ההסבר, תראו את הדוגמאות,
+                    תנסו לפתור בעצמכם, ורק אז תבקשו עזרה.
+                </li>
+            </ol>
+
+            <div class="warning-box">
+                ⚠️ <strong>חשוב:</strong> AI הוא כלי מצוין - אבל הוא לא תחליף להבנה.
+                המטרה של הקורס הזה היא שתבינו את הקוד <em>לעומק</em>,
+                ככה שתוכלו להשתמש ב-AI בצורה חכמה ולתקן באגים בעצמכם.
+            </div>
+        </section>
+
+        <section class="card cta-card">
+            <h2>🎬 מוכנים להתחיל?</h2>
+            <p>השיעור הראשון מחכה לכם!</p>
+            <a href="שיעורים/01-מבוא/index.html" class="btn-primary">להתחיל ללמוד ←</a>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>בהצלחה! 🎓 זכרו - כל אחד שיודע לתכנת היה פעם מתחיל.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

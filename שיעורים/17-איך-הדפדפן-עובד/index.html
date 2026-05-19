@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="17">
+    <title>שיעור 17 - איך הדפדפן עובד | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🔗 שלב 4: חיבורים - שיעור 17</div>
+                <h1>איך הדפדפן עובד באמת</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה קורה מרגע שמקלידים URL ועד שהדף מופיע</li>
+                <li>איך HTML, CSS ו-JS עובדים ביחד</li>
+                <li>הבדל בין Frontend ל-Backend</li>
+                <li>איך לדבג כשמשהו לא עובד</li>
+            </ul>
+
+            <h2>🌐 מה קורה כשפותחים אתר?</h2>
+
+            <ol>
+                <li><strong>מקלידים URL</strong> בדפדפן (למשל <code>google.com</code>).</li>
+                <li>הדפדפן <strong>שואל שרת DNS</strong>: "מה כתובת ה-IP של google.com?".</li>
+                <li>הדפדפן <strong>שולח בקשת HTTP</strong> לשרת.</li>
+                <li>השרת <strong>מחזיר קובץ HTML</strong>.</li>
+                <li>הדפדפן <strong>קורא את ה-HTML</strong> ומתחיל לבנות את הדף.</li>
+                <li>אם רואה <code>&lt;link rel="stylesheet"&gt;</code> - שולח בקשה ל-CSS.</li>
+                <li>אם רואה <code>&lt;script&gt;</code> - שולח בקשה ל-JS.</li>
+                <li>אם רואה <code>&lt;img&gt;</code> - שולח בקשה לתמונה.</li>
+                <li>בסיום - <strong>מציג את הדף</strong> ומריץ את ה-JS.</li>
+            </ol>
+
+            <div class="info-box">
+                ℹ️ <strong>כל קובץ הוא בקשה נפרדת!</strong> דף ממוצע שולח 50-200 בקשות. לכן
+                מהירות אתר משפיעה כל כך - יותר בקשות = איטיות.
+            </div>
+
+            <h2>🔄 הזרימה: HTML → CSS → JS</h2>
+
+            <h3>שלב 1: HTML - הדפדפן בונה את ה-DOM</h3>
+            <p>הדפדפן קורא את ה-HTML שורה אחר שורה ובונה <strong>עץ</strong> של אלמנטים. זה ה-DOM.</p>
+
+            <h3>שלב 2: CSS - הדפדפן בונה את ה-CSSOM</h3>
+            <p>במקביל קורא את ה-CSS, ובונה עץ דומה שמכיל את כל הסגנונות.</p>
+
+            <h3>שלב 3: Render Tree - שילוב</h3>
+            <p>הדפדפן משלב את ה-DOM עם ה-CSSOM, מחליט מה צבע/גודל/מיקום של כל אלמנט.</p>
+
+            <h3>שלב 4: Paint - ציור על המסך</h3>
+            <p>המסך מצויר בהתאם.</p>
+
+            <h3>שלב 5: JavaScript</h3>
+            <p>JS מתחיל לרוץ. הוא יכול לשנות את ה-DOM (להוסיף אלמנטים, לעדכן טקסט) או את העיצוב. כל שינוי כזה גורם ל-<strong>re-render</strong>.</p>
+
+            <div class="warning-box">
+                ⚠️ <strong>חשוב!</strong>
+                <code>&lt;script&gt;</code> בתוך <code>&lt;head&gt;</code> רץ <em>לפני</em> שה-HTML
+                מוצג! אם הקוד מנסה לגשת לאלמנט שעוד לא נטען - שגיאה!
+                <br><br>
+                <strong>הפתרון:</strong> שמים את <code>&lt;script&gt;</code> בסוף ה-<code>&lt;body&gt;</code>,
+                או משתמשים ב-<code>&lt;script defer&gt;</code>.
+            </div>
+
+            <h2>🏗️ Frontend vs Backend</h2>
+
+            <div class="connection-diagram">
+                <div>
+                    <strong>FRONTEND</strong> (הצד שרואים)
+                    <ul style="text-align:right">
+                        <li>רץ ב<strong>דפדפן</strong> של המשתמש</li>
+                        <li>HTML + CSS + JavaScript</li>
+                        <li>גלוי - אפשר לראות את הקוד עם F12</li>
+                        <li>אחראי על: תצוגה, אינטראקטיביות, ניווט</li>
+                    </ul>
+                </div>
+                <div style="font-size:40px">↔</div>
+                <div>
+                    <strong>BACKEND</strong> (הצד שלא רואים)
+                    <ul style="text-align:right">
+                        <li>רץ ב<strong>שרת</strong> מרוחק</li>
+                        <li>Node.js / Python / Java...</li>
+                        <li>סודי - הקוד לא נשלח למשתמש</li>
+                        <li>אחראי על: מסד נתונים, אבטחה, לוגיקה עסקית</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>איך הם מדברים?</h3>
+            <p>הם מדברים דרך <strong>HTTP requests</strong> - הצד הקדמי שולח בקשה לשרת, השרת מחזיר תשובה (בדרך כלל JSON):</p>
+
+<pre><code>// Frontend (דפדפן):
+fetch('https://api.example.com/users')
+    .then(res =&gt; res.json())
+    .then(data =&gt; {
+        console.log(data);
+    });
+
+// Backend מחזיר:
+[
+    { "id": 1, "name": "יוסי" },
+    { "id": 2, "name": "שרה" }
+]</code></pre>
+
+            <h2>🔍 כלי המפתחים - F12</h2>
+            <p>הכלי הכי חשוב למפתח. נפתח עם F12 או Right-Click ← Inspect.</p>
+
+            <h3>הטאבים החשובים</h3>
+            <ul>
+                <li><strong>Elements</strong>: עץ ה-HTML החי. אפשר לערוך ולראות מיד.</li>
+                <li><strong>Console</strong>: כאן רואים <code>console.log</code> ושגיאות.
+                    אפשר גם להריץ JS חי.</li>
+                <li><strong>Network</strong>: כל הבקשות שהדף שולח - מצב, זמן, גודל.</li>
+                <li><strong>Sources</strong>: לדבג JavaScript - לשים breakpoints.</li>
+                <li><strong>Application</strong>: LocalStorage, Cookies וכו'.</li>
+            </ul>
+
+            <h2>🐛 איך לדבג כשמשהו לא עובד</h2>
+
+            <h3>שלב 1: בדקו את ה-Console (F12)</h3>
+            <p>רוב הבאגים מציגים שגיאה. קראו אותה!</p>
+            <ul>
+                <li><code>Uncaught ReferenceError: x is not defined</code> - השתמשתם במשתנה שלא הגדרתם (או טעות כתיב).</li>
+                <li><code>Cannot read property 'X' of null</code> - ניסיתם לגשת לאלמנט שלא קיים (querySelector החזיר null).</li>
+                <li><code>Unexpected token</code> - שגיאת תחביר. בדרך כלל סוגריים/נקודה-פסיק חסרים.</li>
+            </ul>
+
+            <h3>שלב 2: console.log בכל מקום</h3>
+<pre><code>function calculateTotal(items) {
+    console.log('items:', items);          // מה נכנס?
+    let sum = 0;
+    items.forEach(item =&gt; {
+        console.log('current item:', item); // עוברים על מה?
+        sum += item.price;
+    });
+    console.log('final sum:', sum);         // מה יוצא?
+    return sum;
+}</code></pre>
+
+            <h3>שלב 3: בדקו את ה-Elements</h3>
+            <p>האם האלמנט שאתם מחפשים באמת קיים? עם ה-ID הנכון?</p>
+
+            <h3>שלב 4: בדקו את ה-Network</h3>
+            <p>אם משהו לא נטען (CSS, תמונה) - בדקו אם הדפדפן בכלל ביקש אותו וקיבל 200.
+                <br>שגיאה 404 = הקובץ לא נמצא. בדקו את הנתיב.</p>
+
+            <h2>📌 דברים חשובים לדעת</h2>
+
+            <h3>1. Cache (מטמון)</h3>
+            <p>הדפדפן שומר קבצים בזיכרון. כשמשנים קוד וזה לא מתעדכן - תעשו <strong>Ctrl+Shift+R</strong> (רענון מלא).</p>
+
+            <h3>2. CORS</h3>
+            <p>מסיבות אבטחה, JS לא יכול לבקש מידע מאתר אחר חופשי. השרת חייב לאשר זאת. תקלת CORS = שגיאה נפוצה כשמדברים עם API.</p>
+
+            <h3>3. LocalStorage</h3>
+            <p>אפשרות לשמור נתונים בדפדפן עצמו - נשמרים גם אחרי סגירת הדפדפן:</p>
+<pre><code>localStorage.setItem('name', 'יוסי');
+let name = localStorage.getItem('name');    // 'יוסי'
+localStorage.removeItem('name');</code></pre>
+
+            <h3>4. JSON</h3>
+            <p>פורמט של נתונים שדומה ל-Object של JS. השפה האוניברסלית בין Frontend ל-Backend:</p>
+<pre><code>// Object → JSON
+let obj = { name: 'יוסי', age: 25 };
+let json = JSON.stringify(obj);
+// '{"name":"יוסי","age":25}'
+
+// JSON → Object
+let parsed = JSON.parse(json);
+console.log(parsed.name);   // 'יוסי'</code></pre>
+
+            <h2>🎓 סיכום מסע ה-Frontend</h2>
+            <p>עד כה למדנו:</p>
+            <ul>
+                <li>📘 <strong>HTML</strong> - מבנה</li>
+                <li>🎨 <strong>CSS</strong> - עיצוב</li>
+                <li>⚡ <strong>JavaScript</strong> - לוגיקה ואינטראקטיביות</li>
+                <li>🌳 <strong>DOM</strong> - איך JS משנה את HTML</li>
+                <li>📡 <strong>Events</strong> - איך מגיבים למשתמש</li>
+            </ul>
+            <p>בשיעור הבא נשלב הכל לפרויקט אמיתי. אחר כך נעבור ל-Backend!</p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p><strong>תרגיל גילוי - "תפתחו אתר אמיתי":</strong></p>
+                <ol>
+                    <li>היכנסו ל-<code>google.com</code> (או כל אתר אחר).</li>
+                    <li>פתחו F12.</li>
+                    <li>טאב <strong>Elements</strong>: עברו על המבנה. הבחינו ב-<code>div</code>-ים מקוננים.</li>
+                    <li>טאב <strong>Console</strong>: הקלידו <code>document.querySelectorAll('div').length</code>. כמה div יש?</li>
+                    <li>טאב <strong>Network</strong>: רעננו את הדף (F5). תראו את כל הבקשות. כמה היו?</li>
+                    <li>נסו לשנות טקסט באלמנט דרך ה-Elements - לחיצה כפולה על טקסט ולערוך.</li>
+                    <li><strong>כתבו במסמך</strong>: 3 דברים שגיליתם.</li>
+                </ol>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../16-js-events/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">16. אירועים</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../18-פרויקט-מסכם-frontend/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">18. פרויקט מסכם</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

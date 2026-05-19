@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="10">
+    <title>שיעור 10 - עיצוב רספונסיבי | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🎨 שלב 2: CSS - שיעור 10</div>
+                <h1>עיצוב רספונסיבי (למובייל)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה עיצוב רספונסיבי ולמה זה חיוני</li>
+                <li>תגית viewport - הבסיס</li>
+                <li>Media Queries - שינוי עיצוב לפי גודל המסך</li>
+                <li>יחידות יחסיות - %, vw, vh, rem</li>
+                <li>Mobile First - הגישה המקצועית</li>
+            </ul>
+
+            <h2>📱 מה זה רספונסיבי?</h2>
+            <p>
+                <strong>רספונסיבי</strong> = הדף נראה טוב <em>בכל גודל מסך</em>:
+                מובייל, טאבלט, מחשב נייד, מסך ענק.
+            </p>
+            <p>
+                היום, <strong>יותר מ-60% מהגלישה היא ממובייל</strong>.
+                אתר שלא רספונסיבי - מאבד יותר ממחצית מהמשתמשים.
+            </p>
+
+            <h2>🔑 שלב 1: תגית ה-viewport</h2>
+            <p>בלי זה - שום דבר לא יעבוד נכון במובייל!</p>
+
+<pre><code>&lt;head&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+&lt;/head&gt;</code></pre>
+
+            <p>
+                זה אומר לדפדפן במובייל: "תשתמש ברוחב האמיתי של המכשיר, אל תזום את הדף".
+                <strong>חייב להופיע בכל קובץ HTML שלכם.</strong>
+            </p>
+
+            <h2>📐 שלב 2: יחידות יחסיות</h2>
+            <p>במקום פיקסלים קבועים - להשתמש ביחידות שמשתנות עם המסך:</p>
+
+            <h3>אחוזים %</h3>
+<pre><code>.container {
+    width: 80%;     /* 80% מהאב */
+}</code></pre>
+
+            <h3>vw / vh - אחוזים מהמסך</h3>
+<pre><code>.hero {
+    width: 100vw;     /* 100% מרוחב המסך */
+    height: 100vh;    /* 100% מגובה המסך */
+}</code></pre>
+
+            <h3>rem - יחסי לגודל הבסיסי</h3>
+<pre><code>h1 {
+    font-size: 2rem;     /* פי 2 מגודל הפונט הבסיסי */
+}</code></pre>
+
+            <h3>max-width - הגבלה</h3>
+<pre><code>.container {
+    width: 90%;
+    max-width: 1200px;     /* אבל לא יותר מ-1200px */
+    margin: 0 auto;        /* ממורכז */
+}</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>תבנית קלאסית:</strong> הקומבינציה הזאת ממרכזת תוכן ושומרת אותו ברוחב סביר
+                גם במסך ענק וגם בקטן.
+            </div>
+
+            <h2>📊 שלב 3: Media Queries</h2>
+            <p>
+                <strong>Media Query</strong> = "אם המסך עומד בתנאי מסוים - תפעיל את הקוד הזה".
+                ככה משנים עיצוב לפי גודל מסך:
+            </p>
+
+<pre><code>/* עיצוב בסיסי (לכולם) */
+.card {
+    width: 25%;
+}
+
+/* כשהמסך קטן מ-768 פיקסלים (טאבלט) */
+@media (max-width: 768px) {
+    .card {
+        width: 50%;
+    }
+}
+
+/* כשהמסך קטן מ-480 פיקסלים (מובייל) */
+@media (max-width: 480px) {
+    .card {
+        width: 100%;
+    }
+}</code></pre>
+
+            <h3>נקודות שבירה (Breakpoints) נפוצות</h3>
+            <ul>
+                <li><strong>320px-480px</strong> - מובייל</li>
+                <li><strong>481px-768px</strong> - טאבלט</li>
+                <li><strong>769px-1024px</strong> - מחשב נייד</li>
+                <li><strong>1025px+</strong> - מסך גדול</li>
+            </ul>
+
+            <h2>🔄 דוגמה מלאה - תפריט שמשתנה</h2>
+
+<pre><code>/* מסך גדול - תפריט אופקי */
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+/* מובייל - תפריט אנכי */
+@media (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+}</code></pre>
+
+            <h2>🧩 דוגמה מלאה - כרטיסים רספונסיביים</h2>
+
+<pre><code>.cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    flex: 1;
+    padding: 20px;
+    background: #f0f0f5;
+    border-radius: 8px;
+}
+
+/* בטאבלט - 2 בשורה (שובר שורות) */
+@media (max-width: 768px) {
+    .cards {
+        flex-wrap: wrap;
+    }
+    .card {
+        flex: 1 1 calc(50% - 10px);
+    }
+}
+
+/* במובייל - אחד אחרי השני */
+@media (max-width: 480px) {
+    .cards {
+        flex-direction: column;
+    }
+}</code></pre>
+
+            <h2>📲 איך לבדוק במחשב?</h2>
+            <ol>
+                <li>פתחו את הדף בכרום.</li>
+                <li>לחצו <strong>F12</strong> (כלי מפתחים).</li>
+                <li>למעלה תראו אייקון של טלפון/טאבלט - לחצו עליו.</li>
+                <li>עכשיו אפשר לבחור גודל מסך ולראות את הדף כמו במכשיר אמיתי.</li>
+                <li>אפשר גם פשוט לגרור את הצד של החלון ולראות מה משתנה.</li>
+            </ol>
+
+            <h2>🎯 Mobile First - הגישה המקצועית</h2>
+            <p>
+                במקום לבנות קודם למחשב ואז "להתאים" למובייל - <strong>בנו קודם למובייל!</strong>
+                ככה כותבים:
+            </p>
+
+<pre><code>/* עיצוב בסיסי - למובייל */
+.card {
+    width: 100%;
+}
+
+/* כשהמסך גדול יותר מ-768px (טאבלט+) */
+@media (min-width: 768px) {
+    .card {
+        width: 50%;
+    }
+}
+
+/* כשהמסך גדול יותר מ-1024px (מחשב+) */
+@media (min-width: 1024px) {
+    .card {
+        width: 25%;
+    }
+}</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>למה Mobile First?</strong>
+                <ul>
+                    <li>קל יותר להוסיף קישוטים מאשר להסיר.</li>
+                    <li>אתרים מהירים יותר במובייל.</li>
+                    <li>זאת הדרך שכל המקצוענים עובדים היום.</li>
+                </ul>
+            </div>
+
+            <h2>📏 תמונות רספונסיביות</h2>
+            <p>תמונה גדולה תקלקל את הדף במובייל. הפיתרון:</p>
+
+<pre><code>img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+
+            <p>זה גורם לתמונה לא לחרוג מרוחב האב ולשמור על יחס.</p>
+
+            <h2>🔤 גופנים רספונסיביים</h2>
+
+<pre><code>h1 {
+    font-size: 2rem;     /* בסיס */
+}
+
+@media (min-width: 768px) {
+    h1 {
+        font-size: 3rem;     /* גדול יותר במסך גדול */
+    }
+}</code></pre>
+
+            <h2>🚀 סיכום שלב CSS</h2>
+            <p>הגעתם רחוק! אתם יודעים:</p>
+            <ul>
+                <li>✅ לחבר CSS ל-HTML (3 דרכים)</li>
+                <li>✅ סלקטורים: tag, class, id, מורכבים</li>
+                <li>✅ צבעים וטיפוגרפיה</li>
+                <li>✅ Box Model: padding, border, margin</li>
+                <li>✅ Flexbox - סידור אלמנטים</li>
+                <li>✅ עיצוב רספונסיבי - Media Queries</li>
+            </ul>
+            <p>בשלב הבא נצא לעולם <strong>הקסם האמיתי</strong> - JavaScript! 🚀</p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית - אתגר גדול</h2>
+                <p>בנו דף "פורטפוליו אישי" רספונסיבי לחלוטין:</p>
+                <ol>
+                    <li><strong>הגדרות:</strong>
+                        <ul>
+                            <li>תגית viewport.</li>
+                            <li><code>box-sizing: border-box</code> לכל האלמנטים.</li>
+                        </ul>
+                    </li>
+                    <li><strong>סרגל ניווט:</strong> במחשב - אופקי. במובייל - אנכי.</li>
+                    <li><strong>איזור גיבור:</strong> כותרת ענקית, רקע עם gradient, גובה 100vh במחשב, 60vh במובייל.</li>
+                    <li><strong>גלריית פרויקטים:</strong>
+                        <ul>
+                            <li>במחשב: 3 בשורה.</li>
+                            <li>בטאבלט: 2 בשורה.</li>
+                            <li>במובייל: אחד אחרי השני.</li>
+                        </ul>
+                    </li>
+                    <li><strong>אזור צור-קשר:</strong> טופס עם 3 שדות. במובייל - השדות בגודל מלא.</li>
+                    <li><strong>פוטר.</strong></li>
+                </ol>
+                <p>אחרי שמסיימים - פתחו F12, לחצו על אייקון המובייל, ובדקו שהכל נראה טוב בכל גודל!</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../09-css-flexbox/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">9. Flexbox</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../11-js-מבוא/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">11. JavaScript - מבוא</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

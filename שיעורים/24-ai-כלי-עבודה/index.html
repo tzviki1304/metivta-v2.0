@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="24">
+    <title>שיעור 24 - AI ככלי עבודה | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🤖 שלב 7: AI - שיעור 24</div>
+                <h1>AI ככלי עבודה למתכנת</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>אילו כלי AI יש למתכנת בשנת 2025</li>
+                <li>איך לכתוב Prompt טוב</li>
+                <li>שילוב AI בקוד שלכם - OpenAI API</li>
+                <li>בניית Chatbot פשוט</li>
+                <li>מתי AI עוזר ומתי הוא טועה</li>
+            </ul>
+
+            <div class="warning-box">
+                ⚠️ <strong>חשוב מאוד!</strong> AI הוא כלי, לא תחליף. עכשיו - כשאתם
+                <strong>יודעים</strong> לתכנת ו<strong>מבינים</strong> מה הקוד עושה,
+                AI יעצים אתכם פי 10. אם הייתם משתמשים בו בלי לדעת לקרוא קוד -
+                כל באג היה תוקע אתכם.
+            </div>
+
+            <h2>🛠️ כלים שכל מתכנת צריך להכיר</h2>
+
+            <h3>1. ChatGPT / Claude / Gemini</h3>
+            <p>צ'אטים אינטראקטיביים. שימושיים ל:</p>
+            <ul>
+                <li>הסבר על מושג שלא הבנתם</li>
+                <li>חיפוש שגיאה בקוד שלא מצליחים</li>
+                <li>תכנון ארכיטקטורה</li>
+                <li>לימוד טכנולוגיה חדשה</li>
+            </ul>
+
+            <h3>2. GitHub Copilot</h3>
+            <p>תוסף ל-VS Code שמשלים קוד בזמן אמת.</p>
+            <p>כשאתם מתחילים לכתוב פונקציה - הוא מציע השלמה. אתם לוחצים Tab ומקבלים.</p>
+            <p><strong>חינמי לסטודנטים</strong> - חפשו "GitHub Student Pack".</p>
+
+            <h3>3. Cursor / Windsurf</h3>
+            <p>עורכי קוד מבוססי AI. גרסה מתקדמת של VS Code עם AI מובנה.</p>
+
+            <h3>4. AI APIs - לבניית מוצרים</h3>
+            <ul>
+                <li><strong>OpenAI</strong> - GPT-4 וכו'</li>
+                <li><strong>Google Gemini</strong> - חינמי במגבלות</li>
+                <li><strong>Anthropic Claude</strong></li>
+            </ul>
+
+            <h2>✍️ אומנות ה-Prompt</h2>
+            <p>"Prompt" = הבקשה שלכם ל-AI. ככל שתכתבו טוב יותר - תקבלו תשובות טובות יותר.</p>
+
+            <h3>❌ Prompt גרוע</h3>
+<pre><code>תעזור לי עם קוד</code></pre>
+
+            <h3>✅ Prompt טוב</h3>
+<pre><code>אני בונה אפליקציית To-Do בExpress + SQLite.
+יש לי טבלה tasks עם השדות: id, text, done.
+אני רוצה להוסיף פילטר שמחזיר רק משימות שלא בוצעו.
+המקטע הנוכחי שלי:
+
+app.get('/api/tasks', (req, res) =&gt; {
+    const tasks = db.prepare('SELECT * FROM tasks').all();
+    res.json(tasks);
+});
+
+איך אעדכן את זה כך ש-GET /api/tasks?filter=pending יחזיר רק כאלה?</code></pre>
+
+            <h3>הכלל הגדול: הקשר!</h3>
+            <ul>
+                <li><strong>מה</strong> אתם בונים</li>
+                <li><strong>איזו</strong> טכנולוגיה</li>
+                <li><strong>איפה</strong> נתקעתם</li>
+                <li><strong>הקוד</strong> הנוכחי</li>
+                <li><strong>מה</strong> אתם רוצים להשיג</li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>טיפ:</strong> בקשו תמיד <strong>הסבר</strong>, לא רק קוד.
+                "תסביר לי למה" = תלמדו. "תן לי קוד" = תהפכו לתלויים.
+            </div>
+
+            <h2>🚨 מתי AI טועה</h2>
+            <p>AI יכול להמציא דברים שלא קיימים ("Hallucinations"):</p>
+            <ul>
+                <li>פונקציות שלא קיימות בספרייה</li>
+                <li>פרמטרים לא נכונים</li>
+                <li>קוד שלא רץ</li>
+                <li>עצות מיושנות (גרסאות ישנות של ספריות)</li>
+            </ul>
+
+            <p><strong>הפתרון:</strong></p>
+            <ol>
+                <li>תמיד <strong>תבדקו</strong> את הקוד.</li>
+                <li>תריצו אותו לפני שאתם סומכים.</li>
+                <li>אם משהו לא ברור - שאלו את האיי לבדוק את עצמו.</li>
+                <li>תקראו את הקוד - אם לא הבנתם שורה, אל תשתמשו בה.</li>
+            </ol>
+
+            <h2>🔌 שילוב AI בקוד שלכם</h2>
+            <p>נבנה צ'אטבוט שמדבר עם GPT.</p>
+
+            <h3>שלב 1: השגת API Key</h3>
+            <ol>
+                <li>היכנסו ל-<code>platform.openai.com</code></li>
+                <li>הירשמו (יש קצת קרדיט חינמי בתחילה).</li>
+                <li>צרו API Key חדש.</li>
+                <li>שמרו אותו במקום בטוח! זה כמו סיסמה.</li>
+            </ol>
+
+            <div class="danger-box">
+                ⚠️ <strong>אסור!</strong>
+                <ul>
+                    <li>לעלות את ה-Key לגיט.</li>
+                    <li>לשתף אותו עם אחרים.</li>
+                    <li>לשים אותו בקוד שעולה לאינטרנט.</li>
+                </ul>
+                אם זה דולף - מישהו יכול לנצל את החשבון שלכם!
+            </div>
+
+            <h3>שלב 2: התקנה</h3>
+<pre><code>npm install openai dotenv</code></pre>
+
+            <h3>שלב 3: קובץ .env</h3>
+            <p>צרו קובץ בשם <code>.env</code> (עם הנקודה!):</p>
+<pre><code>OPENAI_API_KEY=sk-xxxxxxxxxxxxxxxxxxx</code></pre>
+
+            <p>והוסיפו ל-<code>.gitignore</code>:</p>
+<pre><code>.env
+node_modules</code></pre>
+
+            <h3>שלב 4: chat.js</h3>
+
+<pre><code>require('dotenv').config();
+const OpenAI = require('openai');
+
+const openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY
+});
+
+async function chat(message) {
+    const response = await openai.chat.completions.create({
+        model: 'gpt-4o-mini',     // זול ומספיק טוב ללמידה
+        messages: [
+            { role: 'system', content: 'אתה עוזר ידידותי שעונה בעברית.' },
+            { role: 'user', content: message }
+        ]
+    });
+
+    return response.choices[0].message.content;
+}
+
+// בדיקה:
+chat('ספר לי בדיחה').then(reply =&gt; {
+    console.log('GPT:', reply);
+});</code></pre>
+
+            <p>הריצו: <code>node chat.js</code>. תקבלו תשובה אמיתית מ-GPT!</p>
+
+            <h2>🤖 צ'אטבוט מלא בשרת</h2>
+
+<pre><code>// server.js
+require('dotenv').config();
+const express = require('express');
+const OpenAI = require('openai');
+
+const app = express();
+app.use(express.json());
+app.use(express.static('public'));
+
+const openai = new OpenAI({
+    apiKey: process.env.OPENAI_API_KEY
+});
+
+app.post('/api/chat', async (req, res) =&gt; {
+    try {
+        const { message } = req.body;
+
+        const response = await openai.chat.completions.create({
+            model: 'gpt-4o-mini',
+            messages: [
+                { role: 'system', content: 'אתה עוזר ידידותי בעברית.' },
+                { role: 'user', content: message }
+            ]
+        });
+
+        res.json({ reply: response.choices[0].message.content });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'משהו השתבש' });
+    }
+});
+
+app.listen(3000, () =&gt; console.log('שרת על :3000'));</code></pre>
+
+            <h2>💬 Frontend - public/index.html</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;צ'אטבוט&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+        #messages { border: 1px solid #ccc; padding: 15px; height: 400px; overflow-y: auto; margin-bottom: 10px; }
+        .msg { margin: 10px 0; padding: 10px; border-radius: 10px; }
+        .user { background: #667eea; color: white; text-align: left; }
+        .bot { background: #f0f0f0; }
+        form { display: flex; gap: 10px; }
+        input { flex: 1; padding: 10px; }
+        button { padding: 10px 20px; background: #667eea; color: white; border: none; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;🤖 דבר עם AI&lt;/h1&gt;
+    &lt;div id="messages"&gt;&lt;/div&gt;
+    &lt;form id="form"&gt;
+        &lt;input type="text" id="input" placeholder="כתוב הודעה..." required&gt;
+        &lt;button&gt;שלח&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;script&gt;
+        const form = document.getElementById('form');
+        const input = document.getElementById('input');
+        const messages = document.getElementById('messages');
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `msg ${sender}`;
+            div.textContent = text;
+            messages.appendChild(div);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        form.addEventListener('submit', async (e) =&gt; {
+            e.preventDefault();
+            const text = input.value;
+            addMessage(text, 'user');
+            input.value = '';
+
+            addMessage('כותב...', 'bot');
+
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+
+            messages.lastChild.remove();   // מסיר את "כותב..."
+            addMessage(data.reply, 'bot');
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h2>💡 רעיונות ליישומי AI</h2>
+            <ul>
+                <li><strong>סיכום טקסטים</strong> - שולח טקסט ל-GPT עם prompt "סכם בקצרה".</li>
+                <li><strong>תרגום</strong> - "תרגם לאנגלית".</li>
+                <li><strong>תיקון כתיב</strong> - "תקן שגיאות".</li>
+                <li><strong>יצירת תוכן</strong> - "כתוב פוסט על X".</li>
+                <li><strong>שאלות על מסמך</strong> - הזן מסמך + שאלה.</li>
+                <li><strong>תפריט חכם</strong> - "תן לי 5 רעיונות לארוחה עם רכיב X".</li>
+            </ul>
+
+            <h2>🎯 חזרה - מה למדנו לעשות?</h2>
+            <p>בקשה ל-AI עוברת ככה:</p>
+            <pre><code>Frontend (HTML/JS)
+       ↓ fetch
+Backend (Express)
+       ↓ openai.chat.completions.create
+OpenAI API (GPT)
+       ↓
+Backend מקבל תשובה
+       ↓ res.json
+Frontend מציג</code></pre>
+
+            <p>שימו לב - <strong>כל הידע שצברתם</strong> בקורס משתלב כאן:</p>
+            <ul>
+                <li>HTML/CSS - לעיצוב הצ'אט</li>
+                <li>JS + DOM - להוסיף הודעות</li>
+                <li>fetch + JSON - לדבר עם השרת</li>
+                <li>Express + Node - השרת עצמו</li>
+                <li>API + secret keys - חיבור ל-AI</li>
+            </ul>
+
+            <div class="info-box">
+                ℹ️ <strong>וזה בדיוק העניין:</strong>
+                <br>ידעת לתכנת = יודע להבין מה AI עושה, לתקן באגים, ולבנות מוצרים אמיתיים.
+                <br>בלי לדעת לתכנת = רק "מבקש מ-AI" ולא מבין למה זה לא עובד.
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בחרו <strong>אחת</strong> משתי המשימות:</p>
+
+                <h3>אופציה 1: עוזר לימוד אישי</h3>
+                <ol>
+                    <li>בנו אפליקציה שמשתמש יכול להזין נושא לימוד.</li>
+                    <li>השרת שולח ל-GPT prompt כמו "תסביר את [נושא] בעברית פשוטה לתלמיד תיכון, ב-3 פסקאות".</li>
+                    <li>הצג את התשובה יפה.</li>
+                    <li>הוסיפו כפתור "תן לי שאלה לתרגול".</li>
+                </ol>
+
+                <h3>אופציה 2: מחולל ברכות</h3>
+                <ol>
+                    <li>טופס - שם, אירוע (יום הולדת/חתונה/הצלחה), סגנון (פורמלי/מצחיק).</li>
+                    <li>שולח ל-GPT prompt מתאים.</li>
+                    <li>מציג את הברכה שנוצרה.</li>
+                    <li>כפתור "צור ברכה אחרת" - מחולל שוב.</li>
+                </ol>
+
+                <p><strong>אתגר:</strong> שמרו את ההיסטוריה ב-SQLite (משלב 6) - מה היה ה-prompt ומה הייתה התשובה.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../23-חיבור-server-db/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">23. חיבור Server ל-DB</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../25-פרויקט-גמר/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">25. פרויקט גמר</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="18">
+    <title>שיעור 18 - פרויקט מסכם Frontend | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🔗 שלב 4: חיבורים - שיעור 18</div>
+                <h1>פרויקט מסכם Frontend - אפליקציית משימות</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נבנה?</h2>
+            <p>
+                אפליקציית "<strong>To-Do List</strong>" מלאה, עם:
+            </p>
+            <ul>
+                <li>הוספת משימות חדשות</li>
+                <li>סימון "בוצע" (לחיצה)</li>
+                <li>מחיקה</li>
+                <li>שמירה אוטומטית ב-LocalStorage</li>
+                <li>סינון: כל המשימות / פעילות / בוצעו</li>
+                <li>מונה משימות פתוחות</li>
+            </ul>
+            <p>זה פרויקט אמיתי שמשלב את <strong>כל</strong> מה שלמדנו!</p>
+
+            <h2>📁 מבנה הפרויקט</h2>
+<pre><code>todo-app/
+├── index.html
+├── style.css
+└── script.js</code></pre>
+
+            <h2>📄 שלב 1: index.html</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;רשימת המשימות שלי&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;header&gt;
+            &lt;h1&gt;📋 רשימת המשימות שלי&lt;/h1&gt;
+            &lt;p id="counter"&gt;יש לך 0 משימות פתוחות&lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;form id="addForm"&gt;
+            &lt;input
+                type="text"
+                id="taskInput"
+                placeholder="מה צריך לעשות?"
+                required
+            &gt;
+            &lt;button type="submit"&gt;הוסף&lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;div class="filters"&gt;
+            &lt;button class="filter active" data-filter="all"&gt;הכל&lt;/button&gt;
+            &lt;button class="filter" data-filter="active"&gt;פעילות&lt;/button&gt;
+            &lt;button class="filter" data-filter="done"&gt;בוצעו&lt;/button&gt;
+            &lt;button id="clearBtn" class="clear"&gt;נקה הכל&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;ul id="taskList"&gt;&lt;/ul&gt;
+
+        &lt;p id="emptyMsg" class="empty"&gt;
+            🎉 אין משימות. תוסיף משהו!
+        &lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h2>🎨 שלב 2: style.css</h2>
+
+<pre><code>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+header { text-align: center; margin-bottom: 30px; }
+header h1 { color: #333; font-size: 2em; margin-bottom: 10px; }
+header p { color: #666; }
+
+#addForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover { background: #764ba2; }
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter {
+    flex: 1;
+    padding: 8px;
+    background: #eee;
+    color: #333;
+    font-size: 14px;
+}
+
+.filter.active {
+    background: #667eea;
+    color: white;
+}
+
+.clear {
+    background: #e74c3c;
+    flex: 1;
+}
+
+#taskList { list-style: none; }
+
+#taskList li {
+    background: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-right: 4px solid #667eea;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#taskList li:hover { transform: translateX(-5px); }
+
+#taskList li.done {
+    text-decoration: line-through;
+    opacity: 0.5;
+    border-right-color: #2ecc71;
+}
+
+.del-btn {
+    background: #e74c3c;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+    display: none;
+}
+
+.empty.show { display: block; }
+
+@media (max-width: 500px) {
+    .container { padding: 15px; }
+    header h1 { font-size: 1.5em; }
+}</code></pre>
+
+            <h2>⚡ שלב 3: script.js (הלוגיקה!)</h2>
+
+<pre><code>// === מצב האפליקציה ===
+let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+let currentFilter = 'all';
+
+// === אלמנטים ===
+const form = document.getElementById('addForm');
+const input = document.getElementById('taskInput');
+const list = document.getElementById('taskList');
+const counter = document.getElementById('counter');
+const emptyMsg = document.getElementById('emptyMsg');
+const clearBtn = document.getElementById('clearBtn');
+const filterBtns = document.querySelectorAll('.filter');
+
+// === שמירה ב-LocalStorage ===
+function saveTasks() {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+}
+
+// === הצגת הרשימה ===
+function renderTasks() {
+    list.innerHTML = '';
+
+    let filtered = tasks;
+    if (currentFilter === 'active') {
+        filtered = tasks.filter(t =&gt; !t.done);
+    } else if (currentFilter === 'done') {
+        filtered = tasks.filter(t =&gt; t.done);
+    }
+
+    if (filtered.length === 0) {
+        emptyMsg.classList.add('show');
+    } else {
+        emptyMsg.classList.remove('show');
+    }
+
+    filtered.forEach(task =&gt; {
+        const li = document.createElement('li');
+        if (task.done) li.classList.add('done');
+
+        const span = document.createElement('span');
+        span.textContent = task.text;
+        li.appendChild(span);
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'מחק';
+        delBtn.classList.add('del-btn');
+        li.appendChild(delBtn);
+
+        // לחיצה על המשימה - toggle done
+        li.addEventListener('click', () =&gt; {
+            task.done = !task.done;
+            saveTasks();
+            renderTasks();
+            updateCounter();
+        });
+
+        // מחיקה
+        delBtn.addEventListener('click', (e) =&gt; {
+            e.stopPropagation();
+            tasks = tasks.filter(t =&gt; t.id !== task.id);
+            saveTasks();
+            renderTasks();
+            updateCounter();
+        });
+
+        list.appendChild(li);
+    });
+}
+
+// === עדכון מונה ===
+function updateCounter() {
+    const open = tasks.filter(t =&gt; !t.done).length;
+    counter.textContent = `יש לך ${open} משימות פתוחות`;
+}
+
+// === הוספת משימה ===
+form.addEventListener('submit', (e) =&gt; {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (text === '') return;
+
+    tasks.push({
+        id: Date.now(),
+        text: text,
+        done: false
+    });
+
+    saveTasks();
+    renderTasks();
+    updateCounter();
+    input.value = '';
+});
+
+// === סינון ===
+filterBtns.forEach(btn =&gt; {
+    btn.addEventListener('click', () =&gt; {
+        filterBtns.forEach(b =&gt; b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderTasks();
+    });
+});
+
+// === נקה הכל ===
+clearBtn.addEventListener('click', () =&gt; {
+    if (confirm('למחוק את כל המשימות?')) {
+        tasks = [];
+        saveTasks();
+        renderTasks();
+        updateCounter();
+    }
+});
+
+// === הפעלה ראשונית ===
+renderTasks();
+updateCounter();</code></pre>
+
+            <h2>🎓 מה קרה פה?</h2>
+
+            <h3>1. State - מצב האפליקציה</h3>
+            <p>המערך <code>tasks</code> מחזיק את <strong>כל</strong> המידע. כל שאר הקוד פשוט מציג ו/או משנה אותו.</p>
+
+            <h3>2. Render - המרת State למסך</h3>
+            <p>הפונקציה <code>renderTasks()</code> תמיד מסתכלת על <code>tasks</code> ובונה את הרשימה מחדש. <strong>זה הדפוס של React שתלמדו בעתיד!</strong></p>
+
+            <h3>3. LocalStorage - שמירה</h3>
+            <p>בכל שינוי - שומרים לדפדפן. ברענון - הנתונים נטענים בחזרה.</p>
+
+            <h3>4. Filter</h3>
+            <p>במקום למחוק/להוסיף ל-DOM בעצמנו, אנחנו מסננים את המערך ומרנדרים מחדש.</p>
+
+            <h3>5. Event Delegation</h3>
+            <p>שמנו listeners על האלמנטים כשיצרנו אותם. כל מחיקה / סינון מפעיל render מחדש.</p>
+
+            <div class="info-box">
+                ℹ️ <strong>הדפוס הזה - State → Render → Update → Render -
+                הוא הבסיס של React, Vue, ו-Angular!</strong>
+                כשתלמדו אותם, תכירו את הרעיון.
+            </div>
+
+            <h2>🚀 איך להריץ?</h2>
+            <ol>
+                <li>צרו תיקייה <code>todo-app</code>.</li>
+                <li>שמרו את 3 הקבצים בתיקייה.</li>
+                <li>פתחו את <code>index.html</code> בדפדפן (לחיצה כפולה).</li>
+                <li>זהו! האפליקציה רצה.</li>
+            </ol>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית - הרחיבו את האפליקציה</h2>
+                <p>הוסיפו לפחות 3 מהשיפורים הבאים:</p>
+                <ol>
+                    <li><strong>עדיפויות:</strong> בעת הוספה - שדה בחירה (גבוה/בינוני/נמוך). הציגו צבע שונה לכל עדיפות.</li>
+                    <li><strong>עריכה:</strong> double-click על משימה - אפשרות לערוך טקסט.</li>
+                    <li><strong>תאריך יעד:</strong> שדה תאריך, ותצוגה של "עוד X ימים".</li>
+                    <li><strong>גרירה:</strong> אפשרו לסדר משימות בגרירה (חפשו "HTML drag and drop").</li>
+                    <li><strong>קטגוריות:</strong> אישי / עבודה / קניות. סינון לפי קטגוריה.</li>
+                    <li><strong>מצב חשוך:</strong> כפתור Dark Mode עם <code>classList.toggle</code>.</li>
+                    <li><strong>חיפוש:</strong> שדה חיפוש שמסנן את הרשימה בזמן אמת.</li>
+                </ol>
+                <p>זה הזמן להתעלות - תרגישו חופשי לעצב מחדש ולשנות הכל!</p>
+            </div>
+
+            <h2>🎉 כל הכבוד!</h2>
+            <p>סיימתם את שלב ה-<strong>Frontend</strong>! מכאן אנחנו עוברים לצד השני - השרת:</p>
+            <ul>
+                <li>🖥️ <strong>Node.js</strong> - JavaScript בשרת</li>
+                <li>💾 <strong>מסדי נתונים</strong> - שמירה אמיתית</li>
+                <li>🤖 <strong>AI</strong> - בניית אפליקציות מתקדמות</li>
+            </ul>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../17-איך-הדפדפן-עובד/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">17. איך הדפדפן עובד</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../19-node-התקנה/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">19. Node.js - התקנה</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

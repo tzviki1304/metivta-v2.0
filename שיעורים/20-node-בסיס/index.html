@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="20">
+    <title>שיעור 20 - Node בסיס | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🖥️ שלב 5: Node.js - שיעור 20</div>
+                <h1>Node.js - מודולים וקבצים</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מודולים - איך לפצל קוד בין קבצים</li>
+                <li>module.exports ו-require</li>
+                <li>מודולים מובנים: fs, path, os</li>
+                <li>שרת HTTP ראשון</li>
+            </ul>
+
+            <h2>📦 מודולים - פיצול קוד</h2>
+            <p>
+                כשהפרויקט גדל - לא רוצים את כל הקוד בקובץ אחד.
+                <strong>מודול</strong> = קובץ JS שמ"ייצא" קוד שאפשר להשתמש בו בקבצים אחרים.
+            </p>
+
+            <h3>ייצוא - module.exports</h3>
+<pre><code>// math.js
+function add(a, b) {
+    return a + b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+const PI = 3.14;
+
+module.exports = {
+    add: add,
+    multiply: multiply,
+    PI: PI
+};</code></pre>
+
+            <h3>ייבוא - require</h3>
+<pre><code>// app.js
+const math = require('./math');
+
+console.log(math.add(5, 3));         // 8
+console.log(math.multiply(4, 7));    // 28
+console.log(math.PI);                // 3.14
+
+// או עם destructuring:
+const { add, PI } = require('./math');
+console.log(add(10, 20));            // 30</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>הנקודה לפני הסלאש:</strong>
+                <code>./math</code> = "באותה תיקייה".
+                <code>../math</code> = "בתיקייה למעלה".
+                <code>math</code> (בלי נקודה) = "חבילה מ-npm".
+            </div>
+
+            <h2>🗂️ מודול fs - עבודה עם קבצים</h2>
+
+            <h3>קריאת קובץ</h3>
+<pre><code>const fs = require('fs');
+
+// סינכרוני - חוסם:
+const data = fs.readFileSync('data.txt', 'utf-8');
+console.log(data);
+
+// א-סינכרוני - לא חוסם (מומלץ!):
+fs.readFile('data.txt', 'utf-8', (err, data) =&gt; {
+    if (err) {
+        console.error('שגיאה:', err);
+        return;
+    }
+    console.log(data);
+});</code></pre>
+
+            <h3>כתיבה לקובץ</h3>
+<pre><code>fs.writeFileSync('output.txt', 'שלום עולם!');
+
+// הוספה לקובץ קיים:
+fs.appendFileSync('log.txt', `${new Date()}: משתמש התחבר\n`);</code></pre>
+
+            <h3>בדיקה ומחיקה</h3>
+<pre><code>if (fs.existsSync('data.txt')) {
+    console.log('הקובץ קיים');
+}
+
+fs.unlinkSync('old.txt');     // מחיקה
+
+fs.mkdirSync('new-folder');   // יצירת תיקייה
+
+const files = fs.readdirSync('.');   // רשימת קבצים
+console.log(files);</code></pre>
+
+            <h2>🛣️ מודול path - נתיבים</h2>
+
+<pre><code>const path = require('path');
+
+// חיבור נתיבים נכון (Windows/Mac/Linux):
+const fullPath = path.join('users', 'docs', 'file.txt');
+// 'users\docs\file.txt' (ב-Windows)
+// 'users/docs/file.txt' (ב-Mac/Linux)
+
+// מידע על קובץ:
+console.log(path.basename('/users/file.txt'));   // 'file.txt'
+console.log(path.extname('file.txt'));            // '.txt'
+console.log(path.dirname('/users/file.txt'));    // '/users'
+
+// משתנים מיוחדים:
+console.log(__dirname);    // הנתיב לתיקיה הנוכחית
+console.log(__filename);   // הנתיב לקובץ הנוכחי</code></pre>
+
+            <h2>💻 מודול os - מערכת ההפעלה</h2>
+
+<pre><code>const os = require('os');
+
+console.log(os.platform());     // 'win32', 'darwin', 'linux'
+console.log(os.cpus().length);  // כמה ליבות
+console.log(os.totalmem());     // זיכרון כולל
+console.log(os.freemem());      // זיכרון פנוי
+console.log(os.userInfo());     // מידע על המשתמש</code></pre>
+
+            <h2>🌐 שרת HTTP ראשון</h2>
+            <p>הנה הקסם של Node - לבנות שרת אמיתי!</p>
+
+<pre><code>// server.js
+const http = require('http');
+
+const server = http.createServer((req, res) =&gt; {
+    console.log('בקשה נכנסה!', req.url);
+
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(`
+        &lt;!DOCTYPE html&gt;
+        &lt;html lang="he" dir="rtl"&gt;
+        &lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;/head&gt;
+        &lt;body&gt;
+            &lt;h1&gt;שלום מהשרת!&lt;/h1&gt;
+            &lt;p&gt;הדף הזה נוצר על ידי Node.&lt;/p&gt;
+        &lt;/body&gt;
+        &lt;/html&gt;
+    `);
+});
+
+const PORT = 3000;
+server.listen(PORT, () =&gt; {
+    console.log(`השרת רץ על http://localhost:${PORT}`);
+});</code></pre>
+
+            <h3>איך מריצים?</h3>
+            <ol>
+                <li>שמרו את הקובץ כ-<code>server.js</code>.</li>
+                <li>בטרמינל: <code>node server.js</code></li>
+                <li>פתחו דפדפן ל-<code>http://localhost:3000</code></li>
+                <li>תראו את הדף!</li>
+                <li>בטרמינל תראו: "בקשה נכנסה! /"</li>
+                <li>לעצור: Ctrl+C.</li>
+            </ol>
+
+            <div class="info-box">
+                ℹ️ <strong>localhost = המחשב שלכם.</strong>
+                השרת זמין רק לכם. כדי להעלות לאינטרנט יש שירותים כמו Render, Vercel וכו'.
+            </div>
+
+            <h2>🛣️ Routing - נתיבים שונים</h2>
+
+<pre><code>const http = require('http');
+
+const server = http.createServer((req, res) =&gt; {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+
+    if (req.url === '/') {
+        res.end('&lt;h1&gt;ראשי&lt;/h1&gt;');
+    } else if (req.url === '/about') {
+        res.end('&lt;h1&gt;עלינו&lt;/h1&gt;');
+    } else if (req.url === '/contact') {
+        res.end('&lt;h1&gt;צור קשר&lt;/h1&gt;');
+    } else {
+        res.writeHead(404);
+        res.end('&lt;h1&gt;404 - לא נמצא&lt;/h1&gt;');
+    }
+});
+
+server.listen(3000);</code></pre>
+
+            <p>נסו לגלוש ל:</p>
+            <ul>
+                <li><code>http://localhost:3000/</code></li>
+                <li><code>http://localhost:3000/about</code></li>
+                <li><code>http://localhost:3000/blabla</code> (404)</li>
+            </ul>
+
+            <h2>📤 החזרת JSON</h2>
+            <p>שרתים בדרך כלל מחזירים JSON (לא HTML) כדי שהדפדפן/אפליקציה יוכלו לעבד:</p>
+
+<pre><code>const http = require('http');
+
+const products = [
+    { id: 1, name: 'תפוח', price: 5 },
+    { id: 2, name: 'בננה', price: 3 },
+    { id: 3, name: 'תפוז', price: 4 }
+];
+
+const server = http.createServer((req, res) =&gt; {
+    if (req.url === '/api/products') {
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(products));
+    } else {
+        res.writeHead(404);
+        res.end('Not Found');
+    }
+});
+
+server.listen(3000);</code></pre>
+
+            <p>נסו: <code>http://localhost:3000/api/products</code> - תראו JSON.</p>
+
+            <h2>🔄 חיבור Frontend ל-Backend</h2>
+            <p>עכשיו הקסם - דף HTML יכול לקבל את המוצרים מהשרת:</p>
+
+<pre><code>&lt;!-- frontend.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;&lt;meta charset="UTF-8"&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;המוצרים שלנו&lt;/h1&gt;
+    &lt;ul id="list"&gt;&lt;/ul&gt;
+
+    &lt;script&gt;
+        fetch('http://localhost:3000/api/products')
+            .then(res =&gt; res.json())
+            .then(products =&gt; {
+                const list = document.getElementById('list');
+                products.forEach(p =&gt; {
+                    const li = document.createElement('li');
+                    li.textContent = `${p.name} - ₪${p.price}`;
+                    list.appendChild(li);
+                });
+            });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <div class="warning-box">
+                ⚠️ <strong>בעיית CORS!</strong> כשפותחים את ה-HTML כקובץ (file://) ומבקשים משרת,
+                הדפדפן מתלונן. הפתרון - לפתוח דרך Live Server, או להגדיר CORS בשרת
+                (נראה בשיעור הבא עם Express).
+            </div>
+
+            <h2>📌 דברים חשובים</h2>
+            <ul>
+                <li>השרת רץ <strong>תמיד</strong> ברקע. כשהוא קורס - האתר נופל.</li>
+                <li>כדי שהשרת ייקרא שינויים - צריך לעצור (Ctrl+C) ולהפעיל שוב.
+                    <br>או להשתמש ב-<code>node --watch server.js</code>.</li>
+                <li>פורט 3000 - מקובל לפיתוח. בייצור - לרוב 80 או 443.</li>
+            </ul>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו שרת Node שמחזיר נתונים שונים:</p>
+                <ol>
+                    <li>צרו קובץ <code>quotes.js</code> שמייצא מערך של 10 ציטוטים מועדפים.</li>
+                    <li>צרו <code>server.js</code> עם הנתיבים:
+                        <ul>
+                            <li><code>/</code> - HTML יפה עם כותרת.</li>
+                            <li><code>/api/quotes</code> - מחזיר את כל הציטוטים כ-JSON.</li>
+                            <li><code>/api/quotes/random</code> - מחזיר ציטוט אחד אקראי.</li>
+                            <li>כל URL אחר - 404.</li>
+                        </ul>
+                    </li>
+                    <li>צרו <code>index.html</code> שמושך עם <code>fetch</code> ציטוט אקראי וזורע אותו לדף.</li>
+                    <li>הוסיפו כפתור "ציטוט אחר" שמושך חדש.</li>
+                </ol>
+                <p><strong>טיפ לאקראי:</strong> <code>arr[Math.floor(Math.random() * arr.length)]</code></p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../19-node-התקנה/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">19. התקנה</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../21-express/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">21. Express</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="11">
+    <title>שיעור 11 - JavaScript מבוא | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">⚡ שלב 3: JavaScript - שיעור 11</div>
+                <h1>JavaScript - מבוא</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה JavaScript ולמה הוא חשוב</li>
+                <li>איך מחברים JS ל-HTML</li>
+                <li>קוד JS ראשון - console.log ו-alert</li>
+                <li>איך פותחים את ה-Console בדפדפן</li>
+            </ul>
+
+            <h2>⚡ מה זה JavaScript?</h2>
+            <p>
+                למדנו ש-<strong>HTML</strong> זה התוכן ו-<strong>CSS</strong> זה העיצוב.
+                אבל הדף עדיין <em>"מת"</em> - לא קורה כלום כשלוחצים, הכל סטטי.
+            </p>
+            <p>
+                <strong>JavaScript</strong> זה מה שמכניס <strong>חיים</strong> לדף.
+                איתו אנחנו:
+            </p>
+            <ul>
+                <li>מגיבים ללחיצות כפתורים</li>
+                <li>בודקים נתונים שהמשתמש הקליד</li>
+                <li>משנים תוכן של אלמנטים</li>
+                <li>שולחים בקשות לשרת</li>
+                <li>בונים משחקים, מחשבונים, אפליקציות</li>
+            </ul>
+
+            <div class="connection-diagram">
+                <div class="node" style="background:#ffe6e6;">
+                    <strong>HTML</strong><br>
+                    <small>תוכן</small>
+                </div>
+                <div class="arrow">+</div>
+                <div class="node" style="background:#e6f3ff;">
+                    <strong>CSS</strong><br>
+                    <small>עיצוב</small>
+                </div>
+                <div class="arrow">+</div>
+                <div class="node" style="background:#fff3cd;">
+                    <strong>JS</strong><br>
+                    <small>תפקוד!</small>
+                </div>
+                <div class="arrow">=</div>
+                <div class="node" style="background:#d4edda;">
+                    <strong>אתר חי</strong>
+                </div>
+            </div>
+
+            <h2>📜 קצת היסטוריה</h2>
+            <p>
+                JavaScript נוצרה ב-1995 בידי <strong>ברנדן אייך</strong>, ב-<strong>10 ימים בלבד</strong>!
+                היום זאת אחת השפות הכי פופולריות בעולם - מריצה את <strong>כל אתר בעולם</strong>,
+                וגם רצה על שרתים (Node.js), במובייל, ועל מחשבי-על.
+            </p>
+
+            <div class="warning-box">
+                ⚠️ <strong>חשוב לדעת:</strong> "JavaScript" ו-"Java" - <em>זה לא אותו דבר!</em>
+                למרות השם הדומה, אלו שתי שפות שונות לחלוטין. השם נבחר לצרכי שיווק.
+            </div>
+
+            <h2>🔌 איך מחברים JS לדף HTML?</h2>
+            <p>בדומה ל-CSS - שלוש דרכים, אבל בכל מקרה משתמשים בתגית <code>&lt;script&gt;</code>:</p>
+
+            <h3>1. בתוך ה-HTML (Internal)</h3>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;הדף שלי&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;שלום עולם!&lt;/h1&gt;
+
+    &lt;script&gt;
+        alert('היי! זה JavaScript!');
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h3>2. בקובץ נפרד (External) - מומלץ!</h3>
+            <p><strong>קובץ HTML:</strong></p>
+<pre><code>&lt;body&gt;
+    &lt;h1&gt;שלום עולם!&lt;/h1&gt;
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+
+            <p><strong>קובץ script.js:</strong></p>
+<pre><code>alert('היי! זה JavaScript!');</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>למה לשים את התגית בסוף body?</strong>
+                כי הדפדפן קורא את ה-HTML מלמעלה למטה. אם נשים את ה-JS בתחילת הדף - הוא ירוץ
+                <em>לפני</em> שהאלמנטים נטענו, וזה יגרום לשגיאות. בסוף body - הדף כבר מוכן.
+            </div>
+
+            <h2>🖥️ הקוד הראשון שלכם</h2>
+
+            <h3>console.log - הדפסה למסוף</h3>
+<pre><code>console.log('שלום עולם!');
+console.log(5 + 3);
+console.log('המספר הוא:', 42);</code></pre>
+
+            <p><code>console.log</code> זה <strong>הכלי הכי שימושי</strong> למפתחים. זה איך שמדפיסים
+            דברים לראות מה קורה בקוד. כל מפתח בעולם משתמש בזה עשרות פעמים ביום!</p>
+
+            <h3>alert - חלון קופץ</h3>
+<pre><code>alert('היי!');</code></pre>
+
+            <p>פותח חלון קטן שמציג הודעה. <em>פחות שימושי</em> בפועל - בעיקר ללמידה.</p>
+
+            <h3>prompt - בקשת קלט מהמשתמש</h3>
+<pre><code>let name = prompt('מה שמך?');
+alert('שלום ' + name);</code></pre>
+
+            <h2>🔍 איך פותחים את ה-Console?</h2>
+            <p>זה הכלי הכי חשוב למפתח JavaScript. פתיחה:</p>
+            <ol>
+                <li>פתחו את הדף שלכם בדפדפן.</li>
+                <li>לחצו <strong>F12</strong> (או קליק ימני ← "בדוק").</li>
+                <li>למעלה תראו לשוניות. לחצו על <strong>Console</strong>.</li>
+                <li>שם תראו את כל ההודעות של <code>console.log</code>.</li>
+                <li>אפשר גם לכתוב ישירות בקונסול ולהריץ קוד!</li>
+            </ol>
+
+            <div class="try-it">
+                <h4>🧪 נסו עכשיו!</h4>
+                <ol>
+                    <li>לחצו F12 בדפדפן.</li>
+                    <li>עברו לטאב Console.</li>
+                    <li>הקלידו: <code>console.log('שלום!')</code> ולחצו Enter.</li>
+                    <li>אחר כך: <code>2 + 2</code> ולחצו Enter - תקבלו תוצאה!</li>
+                </ol>
+            </div>
+
+            <h2>📝 כתיבת קוד JavaScript</h2>
+            <p>כמה כללים בסיסיים:</p>
+            <ul>
+                <li>כל פקודה <strong>נגמרת בנקודה-פסיק</strong> <code>;</code></li>
+                <li>טקסט (מחרוזת) - בתוך <code>'גרשיים'</code> או <code>"מרכאות"</code></li>
+                <li>מספרים - בלי גרשיים: <code>5</code>, <code>3.14</code></li>
+                <li>הערות:
+                    <ul>
+                        <li>הערה בשורה אחת: <code>// זאת הערה</code></li>
+                        <li>הערה רב-שורתית: <code>/* כמה שורות */</code></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h2>🧮 דברים שאפשר לעשות מיד</h2>
+
+            <h3>חישובים</h3>
+<pre><code>console.log(5 + 3);        // 8
+console.log(10 - 4);       // 6
+console.log(7 * 6);        // 42
+console.log(20 / 4);       // 5
+console.log(13 % 5);       // 3 (השארית)</code></pre>
+
+            <h3>חיבור טקסטים</h3>
+<pre><code>console.log('שלום' + ' ' + 'עולם');     // שלום עולם
+console.log('המספר: ' + 42);              // המספר: 42</code></pre>
+
+            <h2>🚨 שגיאות - איך לזהות?</h2>
+            <p>הקונסול יראה לכם שגיאות באדום. דוגמאות נפוצות:</p>
+            <ul>
+                <li><code>Uncaught SyntaxError</code> - בעיה בתחביר (שכחת סוגריים, גרשיים וכו')</li>
+                <li><code>ReferenceError: x is not defined</code> - השתמשת במשהו שלא קיים</li>
+                <li><code>TypeError</code> - השתמשת באובייקט בצורה לא נכונה</li>
+            </ul>
+
+            <div class="info-box">
+                ℹ️ <strong>אל תפחדו משגיאות!</strong>
+                הן <em>חברות שלכם</em>. כל מפתח, אפילו הכי מנוסה, רואה שגיאות עשרות פעמים ביום.
+                <strong>קראו את ההודעה</strong> - היא בדרך כלל אומרת בדיוק מה הבעיה.
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <ol>
+                    <li>צרו קובץ <code>hello.html</code> וקובץ <code>script.js</code>.</li>
+                    <li>חברו ביניהם בעזרת תגית <code>&lt;script src="script.js"&gt;</code>.</li>
+                    <li>ב-JS, כתבו:
+                        <ul>
+                            <li>תדפיסו לקונסול את שמכם.</li>
+                            <li>תדפיסו לקונסול את הגיל שלכם.</li>
+                            <li>חשבו <strong>כמה ימים יש בשנה ביוונית</strong> והדפיסו (52 * 7 + 1).</li>
+                            <li>השתמשו ב-<code>prompt</code> לשאול את המשתמש שאלה.</li>
+                            <li>השתמשו ב-<code>alert</code> להציג לו את התשובה.</li>
+                        </ul>
+                    </li>
+                    <li>פתחו את הדף, F12, ובדקו שהכל עובד.</li>
+                </ol>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../10-css-רספונסיבי/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">10. CSS רספונסיבי</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../12-js-משתנים/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">12. משתנים וטיפוסים</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="14">
+    <title>שיעור 14 - פונקציות | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">⚡ שלב 3: JavaScript - שיעור 14</div>
+                <h1>פונקציות ומערכים</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה פונקציה ולמה היא חיונית</li>
+                <li>פרמטרים וערך מוחזר</li>
+                <li>Arrow functions - הסגנון המודרני</li>
+                <li>מערכים - מתודות חיוניות</li>
+            </ul>
+
+            <h2>🔧 מה זה פונקציה?</h2>
+            <p>
+                <strong>פונקציה</strong> = "קופסת קוד" שאפשר להפעיל שוב ושוב לפי הצורך.
+                במקום לחזור על אותו קוד 10 פעמים - כותבים אותו פעם אחת בפונקציה ומפעילים.
+            </p>
+
+            <h2>📝 הגדרת פונקציה - הצורה הקלאסית</h2>
+
+<pre><code>function sayHello() {
+    console.log('שלום!');
+    console.log('ברוכים הבאים!');
+}
+
+// הפעלה (קריאה):
+sayHello();
+sayHello();    // אפשר להפעיל שוב ושוב
+sayHello();</code></pre>
+
+            <p>פירוק:</p>
+            <ul>
+                <li><code>function</code> - מילת מפתח שאומרת "אני יוצר פונקציה".</li>
+                <li><code>sayHello</code> - שם הפונקציה.</li>
+                <li><code>()</code> - סוגריים (שם נשים פרמטרים בקרוב).</li>
+                <li><code>{ ... }</code> - הקוד של הפונקציה.</li>
+                <li><code>sayHello()</code> - קריאה לפונקציה (חייב להוסיף את ה-<code>()</code>!).</li>
+            </ul>
+
+            <h2>📥 פרמטרים - קלט לפונקציה</h2>
+            <p>אפשר להעביר ערכים לפונקציה כשמפעילים אותה:</p>
+
+<pre><code>function greet(name) {
+    console.log('שלום ' + name + '!');
+}
+
+greet('יוסי');     // שלום יוסי!
+greet('דוד');      // שלום דוד!
+greet('שרה');      // שלום שרה!</code></pre>
+
+            <h3>כמה פרמטרים</h3>
+<pre><code>function add(a, b) {
+    console.log(a + b);
+}
+
+add(5, 3);     // 8
+add(10, 20);   // 30</code></pre>
+
+            <h2>📤 return - ערך מוחזר</h2>
+            <p>פונקציה יכולה <strong>להחזיר</strong> ערך שאפשר להשתמש בו:</p>
+
+<pre><code>function add(a, b) {
+    return a + b;
+}
+
+let result = add(5, 3);
+console.log(result);          // 8
+
+let total = add(10, 20) + add(1, 2);
+console.log(total);           // 33</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>ההבדל:</strong>
+                <ul>
+                    <li><code>console.log</code> - מציג ערך, אבל לא מחזיר.</li>
+                    <li><code>return</code> - מחזיר ערך, אבל לא מציג.</li>
+                </ul>
+                <strong>פונקציות טובות מחזירות ערך, לא מדפיסות.</strong>
+            </div>
+
+            <h3>פונקציה שבודקת תנאי</h3>
+<pre><code>function isAdult(age) {
+    if (age &gt;= 18) {
+        return true;
+    } else {
+        return false;
+    }
+}
+
+// או יותר קצר:
+function isAdult2(age) {
+    return age &gt;= 18;
+}
+
+console.log(isAdult(20));   // true
+console.log(isAdult(15));   // false</code></pre>
+
+            <h2>🏹 Arrow Functions - הסגנון המודרני</h2>
+            <p>בשנים האחרונות יש סגנון חדש - פונקציות-חץ:</p>
+
+<pre><code>// הסגנון הישן:
+function add(a, b) {
+    return a + b;
+}
+
+// הסגנון החדש (Arrow):
+const add = (a, b) =&gt; {
+    return a + b;
+};
+
+// קיצור עוד יותר (כשיש רק return):
+const add = (a, b) =&gt; a + b;
+
+// עם פרמטר אחד:
+const square = x =&gt; x * x;</code></pre>
+
+            <p>שני הסגנונות עובדים. רוב הקוד המודרני משתמש ב-Arrow functions.</p>
+
+            <h2>📍 Scope - היכן המשתנה "חי"</h2>
+            <p>משתנה שמוגדר בתוך פונקציה - <strong>קיים רק שם</strong>:</p>
+
+<pre><code>function myFunc() {
+    let x = 10;
+    console.log(x);    // 10
+}
+
+myFunc();
+// console.log(x);   ← שגיאה! x לא קיים פה</code></pre>
+
+            <h2>📚 מערכים - חזרה והעמקה</h2>
+            <p>נחזור למערכים ונראה איך עובדים איתם:</p>
+
+<pre><code>let fruits = ['תפוח', 'בננה', 'תפוז'];
+
+// גישה לאיברים
+console.log(fruits[0]);         // תפוח
+console.log(fruits[2]);         // תפוז
+console.log(fruits.length);     // 3
+
+// שינוי איבר
+fruits[1] = 'אבטיח';
+
+// איבר אחרון
+console.log(fruits[fruits.length - 1]);</code></pre>
+
+            <h2>🔧 מתודות מערך חיוניות</h2>
+
+            <h3>push - הוספה לסוף</h3>
+<pre><code>let fruits = ['תפוח', 'בננה'];
+fruits.push('תפוז');
+console.log(fruits);    // ['תפוח', 'בננה', 'תפוז']</code></pre>
+
+            <h3>pop - הסרה מהסוף</h3>
+<pre><code>let last = fruits.pop();
+console.log(last);      // 'תפוז'
+console.log(fruits);    // ['תפוח', 'בננה']</code></pre>
+
+            <h3>unshift / shift - בתחילה</h3>
+<pre><code>fruits.unshift('ענבים');   // הוספה בתחילה
+fruits.shift();             // הסרה מההתחלה</code></pre>
+
+            <h3>indexOf - חיפוש</h3>
+<pre><code>let fruits = ['תפוח', 'בננה', 'תפוז'];
+console.log(fruits.indexOf('בננה'));   // 1
+console.log(fruits.indexOf('מנגו'));   // -1 (לא נמצא)</code></pre>
+
+            <h3>includes - האם מכיל?</h3>
+<pre><code>console.log(fruits.includes('בננה'));   // true
+console.log(fruits.includes('מנגו'));   // false</code></pre>
+
+            <h3>join - מערך למחרוזת</h3>
+<pre><code>let names = ['יוסי', 'דוד', 'שרה'];
+let str = names.join(', ');
+console.log(str);   // 'יוסי, דוד, שרה'</code></pre>
+
+            <h3>split - מחרוזת למערך</h3>
+<pre><code>let sentence = 'שלום עולם תכנות';
+let words = sentence.split(' ');
+console.log(words);   // ['שלום', 'עולם', 'תכנות']</code></pre>
+
+            <h2>🚀 מתודות מתקדמות - forEach, map, filter</h2>
+
+            <h3>forEach - לעבור על כל איבר</h3>
+<pre><code>let nums = [1, 2, 3, 4, 5];
+
+nums.forEach((num) =&gt; {
+    console.log(num * 2);
+});
+// 2, 4, 6, 8, 10</code></pre>
+
+            <h3>map - להחזיר מערך חדש</h3>
+<pre><code>let nums = [1, 2, 3, 4, 5];
+let doubled = nums.map(n =&gt; n * 2);
+console.log(doubled);   // [2, 4, 6, 8, 10]</code></pre>
+
+            <h3>filter - לסנן</h3>
+<pre><code>let nums = [1, 2, 3, 4, 5, 6, 7, 8];
+let evens = nums.filter(n =&gt; n % 2 === 0);
+console.log(evens);     // [2, 4, 6, 8]</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>אלו הכלים שתשתמשו בהם הכי הרבה!</strong>
+                בשלב Node.js וב-React - <code>map</code> ו-<code>filter</code> מופיעים בכל פרויקט.
+            </div>
+
+            <h2>🧩 דוגמה מלאה - ניהול ציונים</h2>
+
+<pre><code>function calculateGrades(grades) {
+    if (grades.length === 0) {
+        return { average: 0, passed: 0, failed: 0 };
+    }
+
+    let sum = 0;
+    let passed = 0;
+    let failed = 0;
+
+    grades.forEach(grade =&gt; {
+        sum += grade;
+        if (grade &gt;= 60) {
+            passed++;
+        } else {
+            failed++;
+        }
+    });
+
+    return {
+        average: sum / grades.length,
+        passed: passed,
+        failed: failed
+    };
+}
+
+let myGrades = [85, 92, 58, 71, 100, 45, 88];
+let result = calculateGrades(myGrades);
+
+console.log('ממוצע:', result.average.toFixed(2));
+console.log('עברו:', result.passed);
+console.log('נכשלו:', result.failed);</code></pre>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו אוסף פונקציות שימושיות:</p>
+                <ol>
+                    <li>פונקציה <code>max(a, b, c)</code> - מקבלת 3 מספרים ומחזירה את הגדול ביותר.</li>
+                    <li>פונקציה <code>reverseString(str)</code> - מקבלת מחרוזת ומחזירה הפוכה.
+                        <br><small>טיפ: <code>str.split('').reverse().join('')</code></small>
+                    </li>
+                    <li>פונקציה <code>countVowels(str)</code> - מחזירה כמה תנועות (a,e,i,o,u) במחרוזת.</li>
+                    <li>פונקציה <code>sumArray(arr)</code> - מחזירה את הסכום של מערך מספרים.</li>
+                    <li>פונקציה <code>average(arr)</code> - מחזירה ממוצע מערך.</li>
+                    <li>פונקציה <code>isEven(num)</code> - מחזירה <code>true</code>/<code>false</code>.</li>
+                    <li>פונקציה <code>onlyEvens(arr)</code> - מחזירה מערך חדש רק עם הזוגיים.
+                        <br><small>השתמשו ב-<code>filter</code>!</small>
+                    </li>
+                </ol>
+                <p>בדקו כל פונקציה עם <code>console.log</code>.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../13-js-תנאים-לולאות/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">13. תנאים ולולאות</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../15-js-dom/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">15. DOM</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

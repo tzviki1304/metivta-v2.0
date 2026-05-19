@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="12">
+    <title>שיעור 12 - משתנים וטיפוסים | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">⚡ שלב 3: JavaScript - שיעור 12</div>
+                <h1>משתנים וטיפוסי נתונים</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה משתנה ולמה צריך אותו</li>
+                <li>let, const, var - מתי להשתמש בכל אחד</li>
+                <li>טיפוסי נתונים: מספרים, טקסטים, בוליאני, מערכים, אובייקטים</li>
+                <li>אופרטורים - פעולות על משתנים</li>
+            </ul>
+
+            <h2>📦 מה זה משתנה?</h2>
+            <p>
+                <strong>משתנה</strong> זה כמו <em>"קופסה"</em> עם שם.
+                אנחנו שמים בה ערך, ואחר כך יכולים להשתמש בו לפי השם.
+            </p>
+
+<pre><code>let age = 20;
+console.log(age);          // 20
+console.log(age + 5);      // 25</code></pre>
+
+            <p>פירוק:</p>
+            <ul>
+                <li><code>let</code> - אומר "אני יוצר משתנה חדש".</li>
+                <li><code>age</code> - השם שבחרנו למשתנה.</li>
+                <li><code>=</code> - מציב את הערך.</li>
+                <li><code>20</code> - הערך עצמו.</li>
+            </ul>
+
+            <h2>🔑 let, const, var</h2>
+
+            <h3>let - משתנה שיכול להשתנות</h3>
+<pre><code>let score = 0;
+score = 10;       // אפשר לשנות
+score = score + 5;
+console.log(score);     // 15</code></pre>
+
+            <h3>const - קבוע, לא משתנה</h3>
+<pre><code>const PI = 3.14;
+const myName = 'יוסף';
+// PI = 4;     ← שגיאה! לא ניתן לשנות const</code></pre>
+
+            <h3>var - הדרך הישנה (לא להשתמש!)</h3>
+            <p>היה בשימוש בעבר, היום משתמשים ב-<code>let</code> או <code>const</code>.</p>
+
+            <div class="tip-box">
+                💡 <strong>כלל אצבע:</strong>
+                <ul>
+                    <li>השתמשו ב-<code>const</code> כברירת מחדל.</li>
+                    <li>אם צריך לשנות - עברו ל-<code>let</code>.</li>
+                    <li>לעולם אל תשתמשו ב-<code>var</code>.</li>
+                </ul>
+            </div>
+
+            <h2>📋 כללי שמות למשתנים</h2>
+            <ul>
+                <li><strong>חייב</strong> להתחיל באות (או <code>_</code> או <code>$</code>).</li>
+                <li>לא יכול להתחיל במספר.</li>
+                <li>לא יכול להכיל רווחים.</li>
+                <li>אסור להשתמש במילים שמורות (<code>let</code>, <code>if</code> וכו').</li>
+                <li><strong>case-sensitive!</strong> <code>name</code> ו-<code>Name</code> הם שני משתנים שונים.</li>
+            </ul>
+
+            <h3>קונבנציות שמיות מקובלות</h3>
+<pre><code>let userName = 'יוסי';        // camelCase (הסטנדרט!)
+let user_name = 'יוסי';        // snake_case (פחות נפוץ ב-JS)
+let UserName = 'יוסי';         // PascalCase (לקלאסים)
+
+const MAX_USERS = 100;          // SCREAMING_SNAKE (לקבועים)</code></pre>
+
+            <p><strong>בחרו שמות משמעותיים!</strong></p>
+<pre><code>let x = 30;            // ❌ מה זה x?
+let userAge = 30;      // ✅ ברור!</code></pre>
+
+            <h2>📊 טיפוסי נתונים</h2>
+
+            <h3>1. Number - מספרים</h3>
+<pre><code>let age = 25;
+let price = 9.99;
+let temp = -10;
+let bigNum = 1000000;</code></pre>
+
+            <h3>2. String - מחרוזות (טקסט)</h3>
+<pre><code>let name = 'יוסי';
+let city = "ירושלים";
+let greeting = `שלום ${name}!`;     // Template literal!</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>Template literals</strong> (<code>``</code> backticks):
+                מאפשרים להכניס משתנים בתוך טקסט עם <code>${...}</code>. הרבה יותר נקי מ-<code>+</code>!
+            </div>
+
+            <h3>3. Boolean - אמת/שקר</h3>
+<pre><code>let isStudent = true;
+let isAdult = false;</code></pre>
+
+            <h3>4. null ו-undefined</h3>
+<pre><code>let x;                    // undefined - לא הוגדר
+let y = null;             // null - הוגדר ל"שום דבר" במפורש</code></pre>
+
+            <h3>5. Array - מערך</h3>
+<pre><code>let fruits = ['תפוח', 'בננה', 'תפוז'];
+console.log(fruits[0]);        // תפוח (האיבר הראשון)
+console.log(fruits[1]);        // בננה
+console.log(fruits.length);    // 3</code></pre>
+
+            <p>על מערכים נלמד יותר לעומק בקרוב.</p>
+
+            <h3>6. Object - אובייקט</h3>
+<pre><code>let person = {
+    name: 'יוסי',
+    age: 25,
+    city: 'ירושלים'
+};
+
+console.log(person.name);      // יוסי
+console.log(person.age);       // 25</code></pre>
+
+            <h2>🔍 בדיקת טיפוס - typeof</h2>
+<pre><code>console.log(typeof 5);              // 'number'
+console.log(typeof 'שלום');         // 'string'
+console.log(typeof true);           // 'boolean'
+console.log(typeof undefined);      // 'undefined'
+console.log(typeof [1,2,3]);        // 'object' (גם מערך)</code></pre>
+
+            <h2>➕ אופרטורים</h2>
+
+            <h3>אופרטורי חשבון</h3>
+<pre><code>let a = 10;
+let b = 3;
+
+console.log(a + b);     // 13 (חיבור)
+console.log(a - b);     // 7  (חיסור)
+console.log(a * b);     // 30 (כפל)
+console.log(a / b);     // 3.33... (חילוק)
+console.log(a % b);     // 1  (שארית)
+console.log(a ** b);    // 1000 (חזקה: 10^3)</code></pre>
+
+            <h3>אופרטורי השוואה</h3>
+<pre><code>console.log(5 == 5);       // true (שווה)
+console.log(5 == '5');     // true  ← פוסל! משווה רק ערך
+console.log(5 === '5');    // false ← נכון! משווה ערך וגם טיפוס
+console.log(5 !== '5');    // true (לא שווה)
+
+console.log(10 > 5);       // true
+console.log(10 < 5);       // false
+console.log(10 >= 10);     // true
+console.log(10 <= 9);      // false</code></pre>
+
+            <div class="warning-box">
+                ⚠️ <strong>תמיד השתמשו ב-<code>===</code> ולא ב-<code>==</code>!</strong>
+                <br><code>==</code> "סולח" וממיר טיפוסים - מה שגורם לבאגים מוזרים.
+                <br><code>===</code> בודק גם ערך וגם טיפוס - בטוח יותר.
+            </div>
+
+            <h3>אופרטורים לוגיים</h3>
+<pre><code>console.log(true && true);     // true  (AND - וגם)
+console.log(true && false);    // false
+console.log(true || false);    // true  (OR - או)
+console.log(!true);            // false (NOT - הפך)</code></pre>
+
+            <h3>אופרטורי הצבה מיוחדים</h3>
+<pre><code>let x = 10;
+x += 5;     // אותו דבר כמו x = x + 5  (15)
+x -= 3;     // x = x - 3  (12)
+x *= 2;     // x = x * 2  (24)
+x /= 4;     // x = x / 4  (6)
+x++;        // x = x + 1  (7)  - אינקרמנט
+x--;        // x = x - 1  (6)  - דקרמנט</code></pre>
+
+            <h2>🔄 המרות בין טיפוסים</h2>
+<pre><code>// מחרוזת למספר:
+let age = Number('25');         // 25
+let price = parseFloat('9.99'); // 9.99
+let count = parseInt('100');    // 100
+
+// מספר למחרוזת:
+let str = String(42);           // '42'
+let str2 = (42).toString();     // '42'
+
+// כל דבר לבוליאני:
+let b = Boolean(0);             // false
+let b2 = Boolean('');           // false
+let b3 = Boolean('hello');      // true</code></pre>
+
+            <h2>🧩 דוגמה מלאה</h2>
+
+<pre><code>// בקש קלט
+let userName = prompt('מה שמך?');
+let userAge = Number(prompt('בן כמה אתה?'));
+
+// חישובים
+const currentYear = 2025;
+const birthYear = currentYear - userAge;
+const yearsTo120 = 120 - userAge;
+
+// תוצאה
+const message = `
+    שלום ${userName}!
+    נולדת בשנת ${birthYear} בערך.
+    נשארו לך ${yearsTo120} שנים עד גיל 120!
+`;
+
+console.log(message);
+alert(message);</code></pre>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו "מחשבון BMI" (אינדקס מסת גוף):</p>
+                <ol>
+                    <li>שאלו את המשתמש מה שמו (prompt).</li>
+                    <li>שאלו את משקלו בק"ג.</li>
+                    <li>שאלו את גובהו בס"מ.</li>
+                    <li>המירו את הקלט למספרים עם <code>Number()</code>.</li>
+                    <li>חשבו BMI: <code>משקל / (גובה_במטר ** 2)</code>.
+                        <ul><li>שימו לב: צריך להמיר ס"מ למטר (חלוקה ב-100).</li></ul>
+                    </li>
+                    <li>הציגו תוצאה עם Template literal:
+                        <code>`שלום ${name}, ה-BMI שלך הוא ${bmi.toFixed(2)}`</code>
+                    </li>
+                    <li>השתמשו ב-<code>console.log</code> וגם ב-<code>alert</code>.</li>
+                </ol>
+                <p><strong>טיפ:</strong> <code>.toFixed(2)</code> מציג מספר עם 2 ספרות אחרי הנקודה.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../11-js-מבוא/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">11. JavaScript - מבוא</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../13-js-תנאים-לולאות/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">13. תנאים ולולאות</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

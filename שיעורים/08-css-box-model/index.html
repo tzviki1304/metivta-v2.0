@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="8">
+    <title>שיעור 8 - Box Model | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🎨 שלב 2: CSS - שיעור 8</div>
+                <h1>Box Model - מודל הקופסה</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>הקונספט הכי חשוב ב-CSS - כל אלמנט הוא <strong>קופסה</strong></li>
+                <li>4 רכיבים: תוכן, padding, border, margin</li>
+                <li>איך לשלוט בגדלים: <code>width</code> ו-<code>height</code></li>
+                <li>רקעים וצללים</li>
+            </ul>
+
+            <h2>📦 הקונספט: הכל זה קופסה</h2>
+            <p>
+                בדפדפן, <strong>כל אלמנט</strong> ב-HTML הוא בעצם <strong>קופסה מלבנית</strong>.
+                גם <code>&lt;p&gt;</code>, גם <code>&lt;h1&gt;</code>, גם <code>&lt;div&gt;</code> - הכל קופסאות.
+            </p>
+            <p>לכל קופסה יש 4 חלקים:</p>
+
+            <div class="demo-box" style="background:#fff;">
+                <div style="background:#ffe4b5; padding:20px; text-align:center;">
+                    <strong>margin</strong> - רווח <em>מחוץ</em> לקופסה
+                    <div style="background:#ff9999; padding:15px; margin:10px;">
+                        <strong>border</strong> - מסגרת
+                        <div style="background:#a3d9a5; padding:15px;">
+                            <strong>padding</strong> - רווח <em>בתוך</em> הקופסה
+                            <div style="background:#9ad0f5; padding:20px;">
+                                <strong>content</strong> - התוכן עצמו
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>1️⃣ Content - התוכן</h2>
+            <p>זה הטקסט או התמונה עצמה. הגודל נקבע על-ידי:</p>
+
+<pre><code>width: 300px;
+height: 200px;</code></pre>
+
+            <h2>2️⃣ Padding - ריווח פנימי</h2>
+            <p>רווח <strong>בין התוכן לבין המסגרת</strong>. מרחיב את הקופסה מבפנים:</p>
+
+<pre><code>padding: 20px;                    /* מכל הצדדים */
+padding: 10px 20px;               /* למעלה+למטה | שמאל+ימין */
+padding: 10px 20px 30px 40px;     /* למעלה | ימין | למטה | שמאל */
+
+/* או נפרד: */
+padding-top: 10px;
+padding-right: 20px;
+padding-bottom: 30px;
+padding-left: 40px;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ההבדל:</h4>
+                <div style="background:#e6f3ff; border:2px solid #333; margin-bottom:10px;">
+                    בלי padding
+                </div>
+                <div style="background:#e6f3ff; border:2px solid #333; padding:20px;">
+                    עם padding של 20px
+                </div>
+            </div>
+
+            <h2>3️⃣ Border - מסגרת</h2>
+            <p>הקו סביב הקופסה. צריך לציין 3 דברים: <strong>עובי, סוג, צבע</strong>:</p>
+
+<pre><code>border: 2px solid black;
+border: 1px dashed red;
+border: 5px dotted blue;</code></pre>
+
+            <p>סוגי מסגרות:</p>
+            <ul>
+                <li><code>solid</code> - קו רגיל</li>
+                <li><code>dashed</code> - מקפים</li>
+                <li><code>dotted</code> - נקודות</li>
+                <li><code>double</code> - קו כפול</li>
+                <li><code>none</code> - בלי מסגרת</li>
+            </ul>
+
+            <h3>פינות עגולות</h3>
+<pre><code>border-radius: 10px;
+border-radius: 50%;     ← עיגול מושלם!</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ דוגמאות:</h4>
+                <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                    <div style="border:2px solid #667eea; padding:15px;">solid</div>
+                    <div style="border:2px dashed #667eea; padding:15px;">dashed</div>
+                    <div style="border:2px dotted #667eea; padding:15px;">dotted</div>
+                    <div style="border:2px solid #667eea; padding:15px; border-radius:10px;">10px</div>
+                    <div style="border:2px solid #667eea; padding:25px; border-radius:50%;">50%</div>
+                </div>
+            </div>
+
+            <h2>4️⃣ Margin - ריווח חיצוני</h2>
+            <p>רווח <strong>בין הקופסה לקופסאות אחרות</strong>:</p>
+
+<pre><code>margin: 20px;
+margin: 10px 20px;
+margin: 0 auto;        /* טריק נחמד! ממרכז את הקופסה */</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>הטריק <code>margin: 0 auto</code></strong>:
+                כשמגדירים <code>width</code> לאלמנט ושמים <code>margin: 0 auto</code> -
+                האלמנט יתמרכז בתוך האב שלו. שימושי מאוד!
+            </div>
+
+            <h2>🖼️ רקעים</h2>
+
+<pre><code>background-color: #f0f0f0;
+background-image: url('image.jpg');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;</code></pre>
+
+            <p>קיצור:</p>
+<pre><code>background: #f0f0f0 url('image.jpg') no-repeat center / cover;</code></pre>
+
+            <h2>🌑 צללים</h2>
+
+            <h3>צל לקופסה</h3>
+<pre><code>box-shadow: 2px 4px 10px rgba(0,0,0,0.2);
+/*           ↑    ↑    ↑       ↑
+        אופקי | אנכי | טשטוש | צבע   */</code></pre>
+
+            <h3>צל לטקסט</h3>
+<pre><code>text-shadow: 1px 1px 3px gray;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ דוגמאות צללים:</h4>
+                <div style="background:#fff; padding:20px; box-shadow: 2px 4px 10px rgba(0,0,0,0.2); margin-bottom:10px; border-radius:8px;">
+                    קופסה עם צל רך
+                </div>
+                <div style="background:#fff; padding:20px; box-shadow: 5px 10px 30px rgba(102,126,234,0.5); border-radius:8px;">
+                    קופסה עם צל צבעוני
+                </div>
+            </div>
+
+            <h2>🔍 איך לראות את ה-Box Model בדפדפן</h2>
+            <p>
+                לחצו <strong>F12</strong> בדפדפן ← פתחו את הטאב "Elements" / "אלמנטים" ←
+                בחרו אלמנט ← בצד תראו את ה-<strong>Box Model</strong> בצורה ויזואלית!
+                כלי הדיבאג הכי חשוב למפתח Frontend.
+            </p>
+
+            <h2>📏 box-sizing - הגדרה חשובה</h2>
+            <p>
+                בעיה ידועה: כשמגדירים <code>width: 200px</code> והוספים <code>padding: 20px</code> -
+                האלמנט נהיה ברוחב 240px! זה מבלבל. הפיתרון:
+            </p>
+
+<pre><code>* {
+    box-sizing: border-box;
+}</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>זה הסטנדרט המקצועי.</strong>
+                מומלץ לשים בראש כל קובץ CSS שלכם.
+                עם זה, <code>width</code> זה הרוחב הסופי - כולל padding וגם border.
+            </div>
+
+            <h2>🧩 דוגמה מלאה - כרטיס יפה</h2>
+
+<pre><code>.card {
+    width: 300px;
+    padding: 20px;
+    margin: 20px auto;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <div style="width: 300px; padding: 20px; margin: 20px auto; background-color: white; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                    <h3 style="margin-top:0;">כרטיס יפה</h3>
+                    <p>זאת דוגמה לכרטיס עם Box Model נכון.</p>
+                </div>
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>צרו דף עם 3 "כרטיסי מוצר" משלכם:</p>
+                <ol>
+                    <li>צרו <code>products.html</code> + <code>style.css</code>.</li>
+                    <li>הוסיפו כותרת ראשית: "המוצרים שלי".</li>
+                    <li>צרו 3 <code>&lt;div class="card"&gt;</code>. בכל אחד:
+                        <ul>
+                            <li>כותרת (שם המוצר)</li>
+                            <li>פסקה (תיאור)</li>
+                            <li>פסקה עם מחיר</li>
+                        </ul>
+                    </li>
+                    <li>ב-CSS:
+                        <ul>
+                            <li><code>* { box-sizing: border-box; }</code></li>
+                            <li>הגדירו <code>.card</code> עם רקע, רוחב, padding, border-radius, וצל.</li>
+                            <li>נסו כמה גודלים שונים של margin כדי לראות את ההבדל.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p><strong>אתגר:</strong> תוסיפו hover effect: <code>.card:hover { transform: scale(1.05); }</code></p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../07-css-סלקטורים/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">7. סלקטורים וצבעים</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../09-css-flexbox/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">9. Flexbox</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

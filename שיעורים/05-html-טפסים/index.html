@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="5">
+    <title>שיעור 5 - טפסים וטבלאות | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">📘 שלב 1: HTML - שיעור 5</div>
+                <h1>HTML - טפסים וטבלאות</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>איך לבנות <strong>טופס</strong> שבו המשתמש מקליד מידע</li>
+                <li>סוגי שדות: טקסט, מספר, אימייל, סיסמה, ועוד</li>
+                <li>איך לבנות <strong>טבלה</strong></li>
+                <li>הכנה לקראת JavaScript - להבין מה זה id ו-name</li>
+            </ul>
+
+            <h2>📝 מה זה טופס?</h2>
+            <p>
+                <strong>טופס</strong> (form) זה איך שמשתמשים מקלידים מידע באתר.
+                כל דבר שבו אתם רושמים שם, סיסמה, אימייל, הודעה -
+                זה טופס.
+            </p>
+
+            <h2>🏗️ מבנה בסיסי של טופס</h2>
+
+<pre><code>&lt;form&gt;
+    &lt;label&gt;שם:&lt;/label&gt;
+    &lt;input type="text"&gt;
+
+    &lt;label&gt;אימייל:&lt;/label&gt;
+    &lt;input type="email"&gt;
+
+    &lt;button&gt;שלח&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <form onsubmit="event.preventDefault(); alert('זאת רק דוגמה!');">
+                    <p><label>שם: </label><input type="text"></p>
+                    <p><label>אימייל: </label><input type="email"></p>
+                    <p><button>שלח</button></p>
+                </form>
+            </div>
+
+            <h2>🔤 סוגי שדות (input types)</h2>
+            <p>לתגית <code>&lt;input&gt;</code> יש תכונה <code>type</code> שמגדירה מה אפשר להקליד:</p>
+
+<pre><code>&lt;input type="text"&gt;        ← טקסט רגיל
+&lt;input type="email"&gt;       ← אימייל (יש בדיקה אוטומטית)
+&lt;input type="password"&gt;    ← סיסמה (מוסתר עם נקודות)
+&lt;input type="number"&gt;      ← מספר בלבד
+&lt;input type="date"&gt;        ← תאריך (יש בורר)
+&lt;input type="checkbox"&gt;    ← תיבת סימון
+&lt;input type="radio"&gt;       ← לחצן בחירה
+&lt;input type="color"&gt;       ← בורר צבע
+&lt;input type="range"&gt;       ← מחוון</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ דוגמאות חיות:</h4>
+                <p>טקסט: <input type="text" placeholder="הקלידו פה"></p>
+                <p>אימייל: <input type="email" placeholder="example@example.com"></p>
+                <p>סיסמה: <input type="password" placeholder="••••••"></p>
+                <p>מספר: <input type="number" min="0" max="120" placeholder="גיל"></p>
+                <p>תאריך: <input type="date"></p>
+                <p>תיבת סימון: <input type="checkbox"> אני מסכים לתנאים</p>
+                <p>צבע: <input type="color"></p>
+                <p>טווח: <input type="range" min="0" max="100"></p>
+            </div>
+
+            <h2>🏷️ התכונות החשובות</h2>
+
+            <h3>placeholder - טקסט מנחה</h3>
+            <p>הטקסט שמופיע בשדה לפני שמקלידים:</p>
+
+<pre><code>&lt;input type="text" placeholder="הכניסו את שמכם"&gt;</code></pre>
+
+            <h3>required - שדה חובה</h3>
+            <p>אם תכונה זו קיימת, חייבים למלא את השדה:</p>
+
+<pre><code>&lt;input type="email" required&gt;</code></pre>
+
+            <h3>id ו-name - השמות של השדה</h3>
+            <p>
+                שתי תכונות סופר-חשובות (נחזור אליהן כשנלמד JavaScript):
+            </p>
+            <ul>
+                <li><code>id</code> - מזהה ייחודי לשדה. ככה JavaScript ידע למצוא אותו.</li>
+                <li><code>name</code> - השם שיישלח לשרת.</li>
+            </ul>
+
+<pre><code>&lt;input type="text" id="username" name="username" placeholder="שם משתמש"&gt;</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>למה זה חשוב?</strong> בשיעורים הבאים (JavaScript ו-Node.js) נראה איך
+                <strong>שולפים את מה שהמשתמש הקליד</strong>. נצטרך את ה-<code>id</code> בשביל זה.
+            </div>
+
+            <h2>📦 שדות גדולים יותר - textarea</h2>
+            <p>בשביל טקסט ארוך (הודעה, תיאור):</p>
+
+<pre><code>&lt;textarea rows="4" cols="40" placeholder="כתבו הודעה..."&gt;&lt;/textarea&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <textarea rows="4" cols="40" placeholder="כתבו הודעה..."></textarea>
+            </div>
+
+            <h2>📋 רשימה נפתחת - select</h2>
+
+<pre><code>&lt;select&gt;
+    &lt;option&gt;ירושלים&lt;/option&gt;
+    &lt;option&gt;תל אביב&lt;/option&gt;
+    &lt;option&gt;בני ברק&lt;/option&gt;
+    &lt;option&gt;בית שמש&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <select>
+                    <option>ירושלים</option>
+                    <option>תל אביב</option>
+                    <option>בני ברק</option>
+                    <option>בית שמש</option>
+                </select>
+            </div>
+
+            <h2>🔘 כפתורים</h2>
+
+<pre><code>&lt;button&gt;כפתור רגיל&lt;/button&gt;
+&lt;button type="submit"&gt;שלח טופס&lt;/button&gt;
+&lt;button type="reset"&gt;אפס שדות&lt;/button&gt;</code></pre>
+
+            <h2>📊 טבלאות</h2>
+            <p>טבלה ב-HTML מורכבת מ-3 חלקים:</p>
+            <ul>
+                <li><code>&lt;table&gt;</code> - הטבלה עצמה</li>
+                <li><code>&lt;tr&gt;</code> - שורה (table row)</li>
+                <li><code>&lt;td&gt;</code> - תא (table data) / או <code>&lt;th&gt;</code> לכותרת</li>
+            </ul>
+
+<pre><code>&lt;table border="1"&gt;
+    &lt;tr&gt;
+        &lt;th&gt;שם&lt;/th&gt;
+        &lt;th&gt;גיל&lt;/th&gt;
+        &lt;th&gt;עיר&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;יוסי&lt;/td&gt;
+        &lt;td&gt;20&lt;/td&gt;
+        &lt;td&gt;ירושלים&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;חיים&lt;/td&gt;
+        &lt;td&gt;25&lt;/td&gt;
+        &lt;td&gt;בני ברק&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <table border="1" style="border-collapse:collapse">
+                    <tr style="background:#f0f0f5">
+                        <th style="padding:8px">שם</th>
+                        <th style="padding:8px">גיל</th>
+                        <th style="padding:8px">עיר</th>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px">יוסי</td>
+                        <td style="padding:8px">20</td>
+                        <td style="padding:8px">ירושלים</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:8px">חיים</td>
+                        <td style="padding:8px">25</td>
+                        <td style="padding:8px">בני ברק</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h2>🧩 דוגמה מלאה - טופס יצירת קשר</h2>
+
+<pre><code>&lt;form&gt;
+    &lt;h2&gt;יצירת קשר&lt;/h2&gt;
+
+    &lt;p&gt;
+        &lt;label for="name"&gt;שם מלא:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="text" id="name" name="name" required&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for="email"&gt;אימייל:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="email" id="email" name="email" required&gt;
+    &lt;/p&gt;
+
+    &lt;p&gt;
+        &lt;label for="message"&gt;הודעה:&lt;/label&gt;&lt;br&gt;
+        &lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+    &lt;/p&gt;
+
+    &lt;button type="submit"&gt;שלח&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>שימו לב:</strong> בשלב זה הטופס "לא עושה כלום" כשלוחצים שלח.
+                בשיעורי JavaScript ובשרת (Node.js) נלמד <strong>איך לטפל במידע שהמשתמש הזין</strong>.
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו עמוד "רישום לקורס" בשם <code>register.html</code>:</p>
+                <ol>
+                    <li>כותרת: "רישום לקורס תכנות".</li>
+                    <li>טופס עם:
+                        <ul>
+                            <li>שם פרטי (טקסט, חובה)</li>
+                            <li>שם משפחה (טקסט, חובה)</li>
+                            <li>גיל (מספר, מינימום 10 מקסימום 99)</li>
+                            <li>אימייל (חובה)</li>
+                            <li>סיסמה</li>
+                            <li>רשימה נפתחת לבחירת רמת ידע: "מתחיל", "בינוני", "מתקדם"</li>
+                            <li>תיבת סימון: "אני מעוניין לקבל עדכונים"</li>
+                            <li>textarea: "ספר/י קצת על עצמך"</li>
+                            <li>כפתור: "הירשם"</li>
+                        </ul>
+                    </li>
+                    <li>הוסיפו לכל שדה <code>id</code> ו-<code>name</code> ייחודיים.</li>
+                    <li>הוסיפו טבלה למטה עם תוכנית הקורס: עמודות "שיעור", "נושא", "תאריך".</li>
+                </ol>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../04-html-קישורים-תמונות/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">4. קישורים ותמונות</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../06-css-מבוא/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">6. CSS - חיבור ל-HTML</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

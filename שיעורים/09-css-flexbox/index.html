@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="9">
+    <title>שיעור 9 - Flexbox | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🎨 שלב 2: CSS - שיעור 9</div>
+                <h1>Flexbox - סידור אלמנטים</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>הקונספט: container ו-items</li>
+                <li>איך לסדר אלמנטים בשורה או בעמודה</li>
+                <li>איך למרכז דברים <strong>סוף סוף</strong> בקלות</li>
+                <li>justify-content, align-items, gap</li>
+            </ul>
+
+            <h2>🤔 הבעיה: איך מסדרים אלמנטים?</h2>
+            <p>
+                כשמשמים 3 <code>&lt;div&gt;</code> אחד אחרי השני - הם מסתדרים <strong>אחד מתחת לשני</strong>.
+                אבל מה אם רוצים אותם <strong>אחד ליד השני</strong>?
+            </p>
+            <p>
+                בעבר זאת היתה משימה מסובכת מאוד. בשנת 2017 הומצא <strong>Flexbox</strong> שפותר את זה בקלות.
+            </p>
+
+            <h2>📦 הקונספט: Container ו-Items</h2>
+
+            <div class="connection-diagram">
+                <div class="node" style="background:#ffe6e6;">
+                    <strong>Container</strong><br>
+                    <small>(האב)</small>
+                </div>
+                <div class="arrow">←</div>
+                <div class="node" style="background:#e6f3ff;">
+                    <strong>Item</strong><br>
+                    <small>(ילד)</small>
+                </div>
+                <div class="node" style="background:#e6f3ff;">
+                    <strong>Item</strong>
+                </div>
+                <div class="node" style="background:#e6f3ff;">
+                    <strong>Item</strong>
+                </div>
+            </div>
+
+            <p>הרעיון: על ה-<strong>אב</strong> שמים <code>display: flex</code>, וזה מסדר את כל הילדים בשורה.</p>
+
+            <h2>🚀 דוגמה ראשונה</h2>
+
+            <p><strong>HTML:</strong></p>
+<pre><code>&lt;div class="container"&gt;
+    &lt;div class="item"&gt;1&lt;/div&gt;
+    &lt;div class="item"&gt;2&lt;/div&gt;
+    &lt;div class="item"&gt;3&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+            <p><strong>CSS:</strong></p>
+<pre><code>.container {
+    display: flex;
+}
+
+.item {
+    background: #667eea;
+    color: white;
+    padding: 20px;
+    margin: 5px;
+}</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <div style="display: flex; direction: ltr;">
+                    <div style="background: #667eea; color: white; padding: 20px; margin: 5px;">1</div>
+                    <div style="background: #667eea; color: white; padding: 20px; margin: 5px;">2</div>
+                    <div style="background: #667eea; color: white; padding: 20px; margin: 5px;">3</div>
+                </div>
+            </div>
+
+            <h2>↔️ justify-content - יישור בכיוון הראשי</h2>
+            <p>שולט במיקום אופקי של הפריטים:</p>
+
+<pre><code>.container {
+    display: flex;
+    justify-content: flex-start;     /* התחלה (ברירת מחדל) */
+    justify-content: flex-end;       /* סוף */
+    justify-content: center;         /* מרכז */
+    justify-content: space-between;  /* פיזור עם רווחים בין הפריטים */
+    justify-content: space-around;   /* פיזור גם בקצוות */
+    justify-content: space-evenly;   /* פיזור שווה */
+}</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ההבדלים:</h4>
+                <p><code>center</code>:</p>
+                <div style="display: flex; justify-content: center; direction: ltr; background: #f0f0f5; padding: 5px;">
+                    <div style="background: #667eea; color: white; padding: 15px; margin: 3px;">1</div>
+                    <div style="background: #667eea; color: white; padding: 15px; margin: 3px;">2</div>
+                    <div style="background: #667eea; color: white; padding: 15px; margin: 3px;">3</div>
+                </div>
+
+                <p><code>space-between</code>:</p>
+                <div style="display: flex; justify-content: space-between; direction: ltr; background: #f0f0f5; padding: 5px;">
+                    <div style="background: #667eea; color: white; padding: 15px;">1</div>
+                    <div style="background: #667eea; color: white; padding: 15px;">2</div>
+                    <div style="background: #667eea; color: white; padding: 15px;">3</div>
+                </div>
+
+                <p><code>space-around</code>:</p>
+                <div style="display: flex; justify-content: space-around; direction: ltr; background: #f0f0f5; padding: 5px;">
+                    <div style="background: #667eea; color: white; padding: 15px;">1</div>
+                    <div style="background: #667eea; color: white; padding: 15px;">2</div>
+                    <div style="background: #667eea; color: white; padding: 15px;">3</div>
+                </div>
+            </div>
+
+            <h2>↕️ align-items - יישור בכיוון השני</h2>
+            <p>שולט במיקום אנכי (כשלקונטיינר יש גובה):</p>
+
+<pre><code>.container {
+    display: flex;
+    height: 200px;
+    align-items: flex-start;     /* למעלה */
+    align-items: flex-end;       /* למטה */
+    align-items: center;         /* באמצע */
+    align-items: stretch;        /* מתיחה (ברירת מחדל) */
+}</code></pre>
+
+            <h2>🎯 הקסם: מרכוז מושלם</h2>
+            <p>איך ממרכזים אלמנט גם אופקית וגם אנכית? שורה אחת:</p>
+
+<pre><code>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;     /* כל הגובה של המסך */
+}</code></pre>
+
+            <div class="tip-box">
+                💡 בעבר זאת היתה משימה כל-כך קשה שזה היה ה"גביע הקדוש" של ה-CSS.
+                היום? שתי שורות. <strong>זה למה Flexbox מהפך עולם.</strong>
+            </div>
+
+            <h2>📐 flex-direction - כיוון הסידור</h2>
+
+<pre><code>.container {
+    display: flex;
+    flex-direction: row;             /* שורה (ברירת מחדל) */
+    flex-direction: column;          /* עמודה - אחד מתחת לשני */
+    flex-direction: row-reverse;     /* שורה הפוכה */
+    flex-direction: column-reverse;  /* עמודה הפוכה */
+}</code></pre>
+
+            <h2>🔄 flex-wrap - שבירת שורות</h2>
+            <p>אם יש הרבה פריטים שלא נכנסים - האם להוריד לשורה הבאה?</p>
+
+<pre><code>.container {
+    display: flex;
+    flex-wrap: nowrap;     /* בלי שבירה (ברירת מחדל) */
+    flex-wrap: wrap;       /* כן! שבור לשורה הבאה */
+}</code></pre>
+
+            <h2>🌬️ gap - רווח בין פריטים</h2>
+            <p>במקום לשים margin על כל פריט:</p>
+
+<pre><code>.container {
+    display: flex;
+    gap: 20px;     /* 20 פיקסלים בין כל פריט */
+}</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ עם gap:</h4>
+                <div style="display: flex; gap: 20px; direction: ltr;">
+                    <div style="background: #764ba2; color: white; padding: 20px;">1</div>
+                    <div style="background: #764ba2; color: white; padding: 20px;">2</div>
+                    <div style="background: #764ba2; color: white; padding: 20px;">3</div>
+                </div>
+            </div>
+
+            <h2>🧩 דוגמה אמיתית - תפריט ניווט</h2>
+
+<pre><code>&lt;nav class="navbar"&gt;
+    &lt;div class="logo"&gt;האתר שלי&lt;/div&gt;
+    &lt;ul class="menu"&gt;
+        &lt;li&gt;&lt;a href="#"&gt;בית&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;אודות&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#"&gt;צור קשר&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+<pre><code>.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #333;
+    color: white;
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+}</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <nav style="display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background: #333; color: white; direction: rtl;">
+                    <div>האתר שלי</div>
+                    <ul style="display: flex; gap: 20px; list-style: none; margin: 0; padding: 0;">
+                        <li><a href="#" style="color: white; text-decoration: none;">בית</a></li>
+                        <li><a href="#" style="color: white; text-decoration: none;">אודות</a></li>
+                        <li><a href="#" style="color: white; text-decoration: none;">צור קשר</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <h2>💪 מאפיינים על הפריטים עצמם</h2>
+
+            <h3>flex - יחס תפיסת שטח</h3>
+<pre><code>.item-1 { flex: 1; }     /* תופס שטח 1 */
+.item-2 { flex: 2; }     /* תופס פי 2 */
+.item-3 { flex: 1; }     /* תופס שטח 1 */</code></pre>
+
+            <p>שימושי לחלוקת המסך - <code>flex: 1</code> אומר "תפוס את כל מה שאפשר".</p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו פריסה (Layout) של אתר באמצעות Flexbox:</p>
+                <ol>
+                    <li>צרו <code>layout.html</code> + <code>style.css</code>.</li>
+                    <li>בנו <strong>סרגל ניווט</strong> עליון: לוגו בצד אחד, 3 קישורים בצד השני.</li>
+                    <li>בנו <strong>איזור גיבור (Hero)</strong>: כותרת ענקית ממורכזת אופקית ואנכית, רקע צבעוני, גובה 50vh.</li>
+                    <li>בנו <strong>3 כרטיסים</strong> בשורה (עם <code>gap</code> ביניהם):
+                        <ul>
+                            <li>כל כרטיס - אייקון/אימוג'י, כותרת, תיאור.</li>
+                            <li>הכרטיסים בגודל שווה (<code>flex: 1</code>).</li>
+                        </ul>
+                    </li>
+                    <li>בנו <strong>פוטר</strong> בתחתית עם זכויות יוצרים.</li>
+                </ol>
+                <p>נסו לבד! אם נתקעים, פתחו את הדפים שכבר בנינו בקורס וראו איך הפריסה עובדת.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../08-css-box-model/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">8. Box Model</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../10-css-רספונסיבי/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">10. עיצוב רספונסיבי</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

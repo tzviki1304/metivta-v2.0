@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="13">
+    <title>שיעור 13 - תנאים ולולאות | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">⚡ שלב 3: JavaScript - שיעור 13</div>
+                <h1>תנאים ולולאות</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li><strong>תנאים</strong>: if, else, else if</li>
+                <li>switch - בחירה מבין אופציות</li>
+                <li><strong>לולאות</strong>: for, while</li>
+                <li>break ו-continue - שליטה בלולאה</li>
+            </ul>
+
+            <h2>🔀 תנאי - if</h2>
+            <p>איך גורמים לקוד לקבל החלטות?</p>
+
+<pre><code>let age = 18;
+
+if (age >= 18) {
+    console.log('בגיר');
+}</code></pre>
+
+            <p>פירוק: "<strong>אם</strong> (תנאי) <strong>נכון</strong> - תריץ את הקוד בסוגריים".</p>
+
+            <h2>↔️ if / else</h2>
+            <p>מה לעשות גם אם התנאי <strong>לא</strong> נכון:</p>
+
+<pre><code>let age = 16;
+
+if (age >= 18) {
+    console.log('בגיר');
+} else {
+    console.log('קטין');
+}
+// פלט: קטין</code></pre>
+
+            <h2>🌀 else if - כמה תנאים</h2>
+
+<pre><code>let grade = 85;
+
+if (grade >= 90) {
+    console.log('מצוין');
+} else if (grade >= 80) {
+    console.log('טוב מאוד');
+} else if (grade >= 70) {
+    console.log('טוב');
+} else if (grade >= 60) {
+    console.log('עובר');
+} else {
+    console.log('לא עובר');
+}
+// פלט: טוב מאוד</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>הזרימה:</strong>
+                JavaScript בודק את התנאים <em>מלמעלה למטה</em>. ברגע שמוצא תנאי שמתקיים -
+                מריץ את הקוד שלו ו<strong>יוצא</strong>. השאר לא ייבדק.
+            </div>
+
+            <h2>🤝 שילוב תנאים</h2>
+
+<pre><code>let age = 20;
+let hasLicense = true;
+
+// AND - שני התנאים צריכים להתקיים
+if (age >= 18 && hasLicense) {
+    console.log('אפשר לנהוג');
+}
+
+// OR - לפחות אחד מהתנאים
+if (age < 18 || age > 65) {
+    console.log('זכאי להנחה');
+}
+
+// NOT - היפוך
+if (!hasLicense) {
+    console.log('חייב להוציא רישיון');
+}</code></pre>
+
+            <h2>🎯 Ternary - תנאי בשורה אחת</h2>
+            <p>קיצור לטובת מקרים פשוטים:</p>
+
+<pre><code>let age = 20;
+let status = (age >= 18) ? 'בגיר' : 'קטין';
+console.log(status);    // בגיר
+
+// במקום:
+let status2;
+if (age >= 18) {
+    status2 = 'בגיר';
+} else {
+    status2 = 'קטין';
+}</code></pre>
+
+            <h2>🔘 switch - בחירה רבת-אופציות</h2>
+
+<pre><code>let day = 3;
+let dayName;
+
+switch (day) {
+    case 1:
+        dayName = 'ראשון';
+        break;
+    case 2:
+        dayName = 'שני';
+        break;
+    case 3:
+        dayName = 'שלישי';
+        break;
+    case 4:
+        dayName = 'רביעי';
+        break;
+    default:
+        dayName = 'לא יודע';
+}
+
+console.log(dayName);   // שלישי</code></pre>
+
+            <div class="warning-box">
+                ⚠️ <strong>חשוב!</strong> <code>break</code> בסוף כל <code>case</code> מונע מ-JavaScript "ליפול"
+                למקרים הבאים. אם תשכחו - תקבלו התנהגות מוזרה.
+            </div>
+
+            <h2>🔄 לולאות (Loops)</h2>
+            <p>
+                <strong>לולאה</strong> = הרצת אותו קוד <em>שוב ושוב</em>.
+                למשל: להדפיס מ-1 עד 10, לעבור על רשימת מוצרים, וכו'.
+            </p>
+
+            <h2>🔁 for - הלולאה הקלאסית</h2>
+
+<pre><code>for (let i = 1; i &lt;= 5; i++) {
+    console.log('הספירה: ' + i);
+}
+// פלט:
+// הספירה: 1
+// הספירה: 2
+// הספירה: 3
+// הספירה: 4
+// הספירה: 5</code></pre>
+
+            <p>פירוק 3 חלקים בסוגריים:</p>
+            <ol>
+                <li><code>let i = 1</code> - <strong>אתחול</strong>: מהיכן מתחילים.</li>
+                <li><code>i &lt;= 5</code> - <strong>תנאי</strong>: עד מתי ממשיכים.</li>
+                <li><code>i++</code> - <strong>קידום</strong>: מה קורה אחרי כל סיבוב.</li>
+            </ol>
+
+            <h3>דוגמה: סכום מספרים</h3>
+<pre><code>let sum = 0;
+for (let i = 1; i &lt;= 100; i++) {
+    sum += i;
+}
+console.log(sum);    // 5050</code></pre>
+
+            <h3>דוגמה: לולאה אחורה</h3>
+<pre><code>for (let i = 10; i &gt;= 1; i--) {
+    console.log(i);
+}
+console.log('זינוק!');</code></pre>
+
+            <h2>🌀 while - "כל עוד"</h2>
+            <p>כשלא יודעים מראש כמה פעמים:</p>
+
+<pre><code>let x = 1;
+while (x &lt; 100) {
+    x = x * 2;
+    console.log(x);
+}
+// 2, 4, 8, 16, 32, 64, 128</code></pre>
+
+            <p><strong>שימו לב:</strong> חייב משהו ש<em>משנה</em> את התנאי, אחרת - לולאה אינסופית!</p>
+
+            <div class="danger-box">
+                🚨 <strong>זהירות - לולאה אינסופית!</strong>
+                אם תשכחו להגדיל את <code>x</code>, הקוד יתקע את הדפדפן.
+                אם זה קורה - F12 ← Console ← תקליטו <code>stop()</code> או סגרו את הטאב.
+            </div>
+
+            <h2>⏭️ break ו-continue</h2>
+
+            <h3>break - יציאה מהלולאה</h3>
+<pre><code>for (let i = 1; i &lt;= 10; i++) {
+    if (i === 5) {
+        break;     // עצור!
+    }
+    console.log(i);
+}
+// 1, 2, 3, 4</code></pre>
+
+            <h3>continue - דלג לסיבוב הבא</h3>
+<pre><code>for (let i = 1; i &lt;= 10; i++) {
+    if (i % 2 === 0) {
+        continue;   // דלג על זוגיים
+    }
+    console.log(i);
+}
+// 1, 3, 5, 7, 9</code></pre>
+
+            <h2>📋 לולאה על מערך</h2>
+
+<pre><code>let fruits = ['תפוח', 'בננה', 'תפוז', 'ענבים'];
+
+for (let i = 0; i &lt; fruits.length; i++) {
+    console.log(fruits[i]);
+}</code></pre>
+
+            <h3>גרסה קצרה - for...of</h3>
+<pre><code>for (let fruit of fruits) {
+    console.log(fruit);
+}</code></pre>
+
+            <h2>🧩 דוגמה אמיתית - בדיקת ציון</h2>
+
+<pre><code>let grades = [85, 72, 90, 58, 100, 65];
+let passed = 0;
+let failed = 0;
+let total = 0;
+
+for (let grade of grades) {
+    total += grade;
+    if (grade &gt;= 60) {
+        passed++;
+    } else {
+        failed++;
+    }
+}
+
+let average = total / grades.length;
+
+console.log('עברו:', passed);
+console.log('נכשלו:', failed);
+console.log('ממוצע:', average.toFixed(2));</code></pre>
+
+            <h2>🎯 דוגמה: לוח הכפל</h2>
+
+<pre><code>// לולאה בתוך לולאה!
+for (let i = 1; i &lt;= 5; i++) {
+    for (let j = 1; j &lt;= 5; j++) {
+        console.log(`${i} x ${j} = ${i * j}`);
+    }
+    console.log('---');
+}</code></pre>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו "<strong>משחק ניחושים</strong>" פשוט:</p>
+                <ol>
+                    <li>צרו משתנה <code>secretNumber</code> עם מספר שאתם בוחרים (1-100).</li>
+                    <li>תוך לולאה (<code>while</code> או <code>for</code> עם הרבה ניסיונות):
+                        <ul>
+                            <li>שאלו את המשתמש בעזרת <code>prompt</code> לנחש מספר.</li>
+                            <li>אם ניחש נכון: הציגו "ניצחת!" וצאו עם <code>break</code>.</li>
+                            <li>אם הניחוש קטן מהמספר: הציגו "גדול יותר".</li>
+                            <li>אם הניחוש גדול: הציגו "קטן יותר".</li>
+                        </ul>
+                    </li>
+                    <li>הגבילו ל-7 ניחושים. אם נגמרו: "הפסדת! המספר היה X".</li>
+                </ol>
+                <p><strong>אתגר:</strong> אחרי הניצחון, הציגו כמה ניסיונות לקחו.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../12-js-משתנים/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">12. משתנים</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../14-js-פונקציות/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">14. פונקציות</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

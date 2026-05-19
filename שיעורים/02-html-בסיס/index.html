@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="2">
+    <title>שיעור 2 - HTML בסיס | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">📘 שלב 1: HTML - שיעור 2</div>
+                <h1>HTML - התגיות הבסיסיות</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה <strong>תגית</strong> (tag) ב-HTML?</li>
+                <li>איך לכתוב קובץ HTML ראשון</li>
+                <li>התגיות הכי חשובות: כותרות, פסקאות, הדגשות</li>
+                <li>איך לפתוח את הדף בדפדפן ולראות אותו</li>
+            </ul>
+
+            <h2>📖 מה זה HTML?</h2>
+            <p>
+                <strong>HTML</strong> זה ראשי תיבות של <em>HyperText Markup Language</em>.
+                בעברית פשוטה: <strong>"שפה לסימון תוכן"</strong>.
+            </p>
+            <p>
+                HTML זה לא <em>שפת תכנות</em> במלוא מובן המילה - זו שפה <strong>לסימון</strong>.
+                במקום להגיד "תכתוב X", אנחנו מספרים לדפדפן <strong>מה כל חלק בדף</strong>:
+                "זאת כותרת", "זאת פסקה", "זאת תמונה".
+            </p>
+
+            <h2>🏷️ מה זה תגית (Tag)?</h2>
+            <p>
+                ב-HTML, אנחנו עוטפים תוכן ב-<strong>תגיות</strong>.
+                כל תגית אומרת לדפדפן <em>איזה סוג</em> של תוכן זה.
+            </p>
+            <p>תגית נראית ככה:</p>
+
+<pre><code>&lt;tagname&gt;התוכן שלי&lt;/tagname&gt;</code></pre>
+
+            <p>שמים לב לכמה דברים:</p>
+            <ul>
+                <li>יש <strong>תגית פתיחה</strong>: <code>&lt;tagname&gt;</code></li>
+                <li>יש <strong>תגית סגירה</strong>: <code>&lt;/tagname&gt;</code> (עם <code>/</code>)</li>
+                <li>ביניהן - <strong>התוכן</strong></li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>טעות נפוצה:</strong> שוכחים את ה-<code>/</code> בסגירה.
+                ככה הדפדפן לא יודע איפה התגית מסתיימת.
+            </div>
+
+            <h2>📝 התגיות הבסיסיות</h2>
+
+            <h3>1. כותרות - h1 עד h6</h3>
+            <p>יש 6 רמות של כותרות, מהגדולה ביותר לקטנה ביותר:</p>
+
+<pre><code>&lt;h1&gt;כותרת ראשית - הכי גדולה&lt;/h1&gt;
+&lt;h2&gt;כותרת משנה&lt;/h2&gt;
+&lt;h3&gt;כותרת קטנה יותר&lt;/h3&gt;
+&lt;h4&gt;עוד יותר קטנה&lt;/h4&gt;
+&lt;h5&gt;קטנה&lt;/h5&gt;
+&lt;h6&gt;הכי קטנה&lt;/h6&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה בדפדפן:</h4>
+                <h1 style="margin:5px 0">כותרת ראשית - הכי גדולה</h1>
+                <h2 style="margin:5px 0">כותרת משנה</h2>
+                <h3 style="margin:5px 0">כותרת קטנה יותר</h3>
+                <h4 style="margin:5px 0">עוד יותר קטנה</h4>
+                <h5 style="margin:5px 0">קטנה</h5>
+                <h6 style="margin:5px 0">הכי קטנה</h6>
+            </div>
+
+            <h3>2. פסקה - p</h3>
+            <p>בשביל טקסט רגיל משתמשים בתגית <code>&lt;p&gt;</code> (מהמילה paragraph):</p>
+
+<pre><code>&lt;p&gt;זאת פסקה רגילה של טקסט. אפשר לכתוב פה הרבה תוכן.&lt;/p&gt;
+&lt;p&gt;זאת פסקה שנייה - תהיה בשורה חדשה.&lt;/p&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <p>זאת פסקה רגילה של טקסט. אפשר לכתוב פה הרבה תוכן.</p>
+                <p>זאת פסקה שנייה - תהיה בשורה חדשה.</p>
+            </div>
+
+            <h3>3. הדגשות - strong ו-em</h3>
+            <p>
+                <code>&lt;strong&gt;</code> - להדגשה (בדרך כלל נראה <strong>מודגש</strong>).<br>
+                <code>&lt;em&gt;</code> - לדגש (בדרך כלל נראה <em>מוטה</em>).
+            </p>
+
+<pre><code>&lt;p&gt;זה משפט עם &lt;strong&gt;מילה מודגשת&lt;/strong&gt; וגם &lt;em&gt;מילה מוטה&lt;/em&gt;.&lt;/p&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <p>זה משפט עם <strong>מילה מודגשת</strong> וגם <em>מילה מוטה</em>.</p>
+            </div>
+
+            <h3>4. ירידת שורה - br</h3>
+            <p>
+                התגית <code>&lt;br&gt;</code> מבצעת ירידת שורה.
+                שמים לב: זאת תגית <strong>בלי תוכן ובלי סגירה</strong> - היא לבד.
+            </p>
+
+<pre><code>&lt;p&gt;שורה ראשונה&lt;br&gt;שורה שנייה&lt;/p&gt;</code></pre>
+
+            <h3>5. קו מפריד - hr</h3>
+            <p>קו אופקי מפריד. גם הוא בלי סגירה:</p>
+
+<pre><code>&lt;p&gt;תוכן ראשון&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;תוכן שני&lt;/p&gt;</code></pre>
+
+            <h2>🚀 הקובץ הראשון שלכם</h2>
+            <p>עכשיו ניצור קובץ HTML אמיתי. עקבו אחר השלבים:</p>
+
+            <ol>
+                <li>פתחו את VS Code.</li>
+                <li>לחצו File → Open Folder ותבחרו את התיקייה <code>הקורס שלי</code> שיצרתם.</li>
+                <li>לחצו New File ותנו לו שם: <code>index.html</code></li>
+                <li>תקלידו את הקוד הבא:</li>
+            </ol>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;הדף הראשון שלי&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;שלום! זה האתר שלי&lt;/h1&gt;
+    &lt;p&gt;אני &lt;strong&gt;לומד&lt;/strong&gt; לבנות אתרים.&lt;/p&gt;
+    &lt;p&gt;זה הולך להיות &lt;em&gt;מצוין!&lt;/em&gt;&lt;/p&gt;
+    &lt;hr&gt;
+    &lt;h2&gt;הדברים שאני אוהב&lt;/h2&gt;
+    &lt;p&gt;תכנות, ללמוד דברים חדשים, ולבנות פרויקטים מגניבים.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <p>
+                <strong>שמרו</strong> את הקובץ (Ctrl+S).
+                עכשיו <strong>פתחו אותו בדפדפן</strong> - פשוט קליק כפול על הקובץ
+                בתיקייה, או "Open with" → Chrome.
+            </p>
+
+            <div class="info-box">
+                ✨ <strong>איזה כיף!</strong> זה האתר הראשון שלכם! אמנם הוא לא נראה הכי יפה,
+                אבל זה אתר אמיתי שעובד בכל דפדפן בעולם.
+            </div>
+
+            <h2>🔍 מה כל שורה אומרת?</h2>
+            <p>בואו נבין מה כתבנו:</p>
+            <ul>
+                <li><code>&lt;!DOCTYPE html&gt;</code> - אומר לדפדפן "זה קובץ HTML מודרני".</li>
+                <li><code>&lt;html lang="he" dir="rtl"&gt;</code> - העטיפה החיצונית. <code>lang="he"</code> = השפה עברית, <code>dir="rtl"</code> = כיוון מימין לשמאל.</li>
+                <li><code>&lt;head&gt;</code> - מידע על הדף (לא מוצג). שם הדף, קידוד וכו'.</li>
+                <li><code>&lt;meta charset="UTF-8"&gt;</code> - מאוד חשוב! זה מאפשר שעברית תיראה נכון.</li>
+                <li><code>&lt;title&gt;</code> - השם שמופיע בלשונית הדפדפן.</li>
+                <li><code>&lt;body&gt;</code> - <strong>פה כל מה שיוצג</strong> בדף.</li>
+            </ul>
+
+            <div class="warning-box">
+                ⚠️ <strong>חשוב מאוד:</strong> בלי <code>&lt;meta charset="UTF-8"&gt;</code>
+                העברית תיראה כמו ג'יבריש (משהו כמו: <code>×©×œ×•×</code>). אל תשכחו את זה!
+            </div>
+
+            <h2>💡 איך ה-HTML מתחבר לדפדפן?</h2>
+            <p>זרימת הדברים:</p>
+            <ol>
+                <li>אתם <strong>כותבים</strong> את הקובץ ב-VS Code (זה רק טקסט!).</li>
+                <li>אתם <strong>שומרים</strong> אותו עם סיומת <code>.html</code>.</li>
+                <li>אתם <strong>פותחים</strong> את הקובץ בדפדפן.</li>
+                <li>הדפדפן <strong>קורא</strong> את התגיות ומבין מה להציג.</li>
+                <li>אתם רואים את הדף!</li>
+            </ol>
+            <p>
+                <strong>חשוב להבין:</strong> הדפדפן לא "מריץ" את ה-HTML כמו תוכנית.
+                הוא פשוט <strong>מפרש</strong> את התגיות ומצייר את הדף.
+            </p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>צרו דף HTML שמתאר אתכם, עם:</p>
+                <ol>
+                    <li>כותרת ראשית <code>&lt;h1&gt;</code> עם שמכם.</li>
+                    <li>פסקה <code>&lt;p&gt;</code> שמספרת קצת על עצמכם.</li>
+                    <li>כותרת משנה <code>&lt;h2&gt;</code> עם הטקסט "התחביבים שלי".</li>
+                    <li>3 פסקאות שמתארות תחביבים שלכם.</li>
+                    <li>השתמשו ב-<code>&lt;strong&gt;</code> או <code>&lt;em&gt;</code> בכל פסקה לפחות פעם אחת.</li>
+                    <li>שמרו בשם <code>about.html</code> ופתחו בדפדפן.</li>
+                </ol>
+                <p>
+                    <strong>תשובה לשאלה מהשיעור הקודם:</strong>
+                    אם רוצים רק כותרת ופסקה - <strong>HTML לבד</strong> מספיק!
+                </p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../01-מבוא/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">1. מבוא</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../03-html-מבנה/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">3. HTML - מבנה דף שלם</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

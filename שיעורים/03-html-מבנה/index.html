@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="3">
+    <title>שיעור 3 - מבנה דף HTML שלם | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">📘 שלב 1: HTML - שיעור 3</div>
+                <h1>HTML - מבנה דף שלם</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה <strong>תגיות סמנטיות</strong> (semantic tags)?</li>
+                <li>איך לבנות דף עם מבנה ברור: header, main, footer</li>
+                <li>מה זה <strong>div</strong> ו-<strong>span</strong> ומתי להשתמש בהם</li>
+                <li>איך מקננים תגיות (תגיות בתוך תגיות)</li>
+            </ul>
+
+            <h2>🏛️ למה צריך מבנה?</h2>
+            <p>
+                ראינו בשיעור הקודם שאפשר לבנות דף עם <code>&lt;h1&gt;</code> ו-<code>&lt;p&gt;</code>.
+                אבל אתר אמיתי בנוי מ<strong>חלקים</strong>:
+            </p>
+            <ul>
+                <li>בראש - <strong>לוגו ותפריט</strong></li>
+                <li>באמצע - <strong>תוכן ראשי</strong></li>
+                <li>בצדדים - <strong>תפריט צד או פרסומות</strong></li>
+                <li>בתחתית - <strong>פרטי קשר וקרדיט</strong></li>
+            </ul>
+            <p>
+                HTML נותן לנו <strong>תגיות מיוחדות</strong> כדי לציין את החלקים האלה.
+                זה נקרא <em>HTML סמנטי</em> - שלכל תגית יש משמעות.
+            </p>
+
+            <h2>📑 התגיות הסמנטיות העיקריות</h2>
+
+<pre><code>&lt;header&gt;&lt;/header&gt;   ← הראש של הדף (לוגו, תפריט)
+&lt;nav&gt;&lt;/nav&gt;         ← תפריט ניווט
+&lt;main&gt;&lt;/main&gt;       ← התוכן הראשי
+&lt;section&gt;&lt;/section&gt; ← אזור נושאי
+&lt;article&gt;&lt;/article&gt; ← מאמר עצמאי
+&lt;aside&gt;&lt;/aside&gt;     ← תוכן צדדי
+&lt;footer&gt;&lt;/footer&gt;   ← תחתית הדף</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>חשוב להבין:</strong> התגיות האלה <em>לא משנות איך הדף נראה</em> -
+                הן רק <strong>מסבירות</strong> מה כל חלק. את העיצוב נוסיף בעזרת CSS בשלב הבא.
+            </div>
+
+            <h2>🎨 דוגמה - דף שלם</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;האתר שלי&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;ברוכים הבאים לאתר שלי&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;p&gt;בית | עליי | יצירת קשר&lt;/p&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;h2&gt;מי אני&lt;/h2&gt;
+            &lt;p&gt;קוראים לי דוד, אני לומד פיתוח אתרים.&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section&gt;
+            &lt;h2&gt;מה אני אוהב&lt;/h2&gt;
+            &lt;p&gt;תכנות, ספרים, ומשחקי שחמט.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;© 2026 - כל הזכויות שמורות&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <div style="border:2px solid #667eea; padding:10px; margin-bottom:8px;">
+                    <strong>HEADER:</strong>
+                    <h3 style="margin:5px 0">ברוכים הבאים לאתר שלי</h3>
+                    <p style="margin:0"><em>בית | עליי | יצירת קשר</em></p>
+                </div>
+                <div style="border:2px solid #28a745; padding:10px; margin-bottom:8px;">
+                    <strong>MAIN:</strong>
+                    <h4 style="margin:5px 0">מי אני</h4>
+                    <p style="margin:5px 0">קוראים לי דוד, אני לומד פיתוח אתרים.</p>
+                    <h4 style="margin:5px 0">מה אני אוהב</h4>
+                    <p style="margin:5px 0">תכנות, ספרים, ומשחקי שחמט.</p>
+                </div>
+                <div style="border:2px solid #764ba2; padding:10px;">
+                    <strong>FOOTER:</strong>
+                    <p style="margin:0">© 2026 - כל הזכויות שמורות</p>
+                </div>
+            </div>
+
+            <h2>📦 מה זה div?</h2>
+            <p>
+                <code>&lt;div&gt;</code> (קיצור של division) זה <strong>קופסה כללית</strong>.
+                משתמשים בה כשרוצים לקבץ אלמנטים שאין להם תגית סמנטית מתאימה.
+            </p>
+            <p>
+                למשל - "כרטיס מוצר" באתר חנות:
+            </p>
+
+<pre><code>&lt;div&gt;
+    &lt;h3&gt;ספר היסטוריה&lt;/h3&gt;
+    &lt;p&gt;ספר מרתק על תקופה מעניינת.&lt;/p&gt;
+    &lt;p&gt;מחיר: 50 ש"ח&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+            <h3>span - לעטיפה של טקסט</h3>
+            <p>
+                <code>&lt;span&gt;</code> זה כמו div, אבל ל<strong>חלק קטן מתוך טקסט</strong>.
+                למשל אם אתם רוצים לצבוע מילה אחת בצבע אחר (נלמד צבעים בשיעור CSS):
+            </p>
+
+<pre><code>&lt;p&gt;זה משפט עם &lt;span&gt;חלק מודגש&lt;/span&gt; באמצע.&lt;/p&gt;</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>הבדל חשוב:</strong>
+                <ul>
+                    <li><code>div</code> = "קופסה" - יוצרת שורה חדשה.</li>
+                    <li><code>span</code> = "חלק מטקסט" - לא יוצרת שורה חדשה.</li>
+                </ul>
+            </div>
+
+            <h2>🪆 קינון - תגיות בתוך תגיות</h2>
+            <p>
+                אפשר לשים תגיות <strong>בתוך</strong> תגיות. זה נקרא <em>קינון</em> (nesting):
+            </p>
+
+<pre><code>&lt;section&gt;
+    &lt;h2&gt;מאמר ראשון&lt;/h2&gt;
+    &lt;article&gt;
+        &lt;h3&gt;כותרת המאמר&lt;/h3&gt;
+        &lt;p&gt;פסקה ראשונה.&lt;/p&gt;
+        &lt;p&gt;פסקה שנייה עם &lt;strong&gt;מילה מודגשת&lt;/strong&gt;.&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+
+            <div class="warning-box">
+                ⚠️ <strong>כלל זהב:</strong> כשפותחים תגית, צריך לסגור אותה <strong>לפני</strong>
+                שסוגרים את התגית שמסביבה.
+                <br><br>
+                ✅ נכון: <code>&lt;p&gt;&lt;strong&gt;טקסט&lt;/strong&gt;&lt;/p&gt;</code><br>
+                ❌ לא נכון: <code>&lt;p&gt;&lt;strong&gt;טקסט&lt;/p&gt;&lt;/strong&gt;</code>
+            </div>
+
+            <h2>🤔 איך זה מתחבר?</h2>
+            <p>
+                כל מה שאתם בונים בעצם בנוי מ<strong>קופסאות בתוך קופסאות</strong>.
+                ה-<code>&lt;body&gt;</code> זאת הקופסה הגדולה ביותר,
+                בתוכה <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code>,
+                בתוך <code>&lt;main&gt;</code> יש <code>&lt;section&gt;</code>-ים,
+                ובכל <code>&lt;section&gt;</code> יש תוכן.
+            </p>
+            <p>
+                <strong>זה נקרא DOM Tree</strong> - "עץ" של אלמנטים. נשמע מסובך - אבל זה פשוט
+                סדר היררכי. נראה את זה לעומק בשיעור 15.
+            </p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו דף HTML שלם בשם <code>my-site.html</code> עם המבנה הבא:</p>
+                <ol>
+                    <li><code>&lt;header&gt;</code> עם כותרת ראשית של שם האתר ופסקה עם תיאור קצר.</li>
+                    <li><code>&lt;main&gt;</code> שיכיל:
+                        <ul>
+                            <li><code>&lt;section&gt;</code> ראשון על הנושא שאתם הכי אוהבים.</li>
+                            <li><code>&lt;section&gt;</code> שני על תוכנית לימודים שלכם.</li>
+                            <li>בתוך כל section שימו כותרת <code>&lt;h2&gt;</code> ולפחות 2 פסקאות.</li>
+                        </ul>
+                    </li>
+                    <li><code>&lt;footer&gt;</code> עם שמכם וזכויות יוצרים.</li>
+                </ol>
+                <p><strong>בונוס:</strong> השתמשו ב-<code>&lt;div&gt;</code> כדי לקבץ קבוצה של מידע.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../02-html-בסיס/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">2. HTML - תגיות בסיס</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../04-html-קישורים-תמונות/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">4. קישורים ותמונות</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

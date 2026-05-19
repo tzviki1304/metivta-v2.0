@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="19">
+    <title>שיעור 19 - Node.js התקנה | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🖥️ שלב 5: Node.js - שיעור 19</div>
+                <h1>Node.js - התקנה והכרות</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה Node.js ולמה הוא חשוב</li>
+                <li>איך מתקינים Node.js ב-Windows</li>
+                <li>הרצת קוד JS מחוץ לדפדפן</li>
+                <li>npm - מנהל החבילות</li>
+                <li>VS Code - העורך המומלץ</li>
+            </ul>
+
+            <h2>🤔 מה זה Node.js?</h2>
+            <p>
+                עד עכשיו, JavaScript רץ רק <strong>בדפדפן</strong>. בשנת 2009 יצא Node.js -
+                סביבה שמאפשרת להריץ JavaScript <strong>מחוץ לדפדפן</strong>, ישירות על המחשב.
+            </p>
+            <p>זה אומר שאפשר:</p>
+            <ul>
+                <li>לבנות <strong>שרתים</strong> ב-JavaScript</li>
+                <li>לכתוב <strong>סקריפטים</strong> שרצים בטרמינל</li>
+                <li>לבנות <strong>כלים</strong> וכלי-Build (Webpack, Vite...)</li>
+                <li>לעבוד עם <strong>מסדי נתונים</strong></li>
+                <li>לדבר עם <strong>API של AI</strong></li>
+            </ul>
+
+            <div class="info-box">
+                ℹ️ <strong>אותה שפה - שני עולמות:</strong>
+                <br>JavaScript בדפדפן = יש לו DOM, window, אבל אין לו גישה לקבצים.
+                <br>JavaScript ב-Node = יש לו גישה לקבצים, רשת, מערכת ההפעלה - אבל אין DOM.
+            </div>
+
+            <h2>📥 התקנה ב-Windows</h2>
+
+            <h3>שלב 1: הורידו את Node.js</h3>
+            <ol>
+                <li>היכנסו ל: <code>https://nodejs.org</code></li>
+                <li>הורידו את גרסת ה-<strong>LTS</strong> (יציבה - מומלצת).</li>
+                <li>הריצו את ה-installer.</li>
+                <li>לחצו Next ב-כל המסכים (ברירות המחדל מצוינות).</li>
+                <li>בסוף - "Install" ואז "Finish".</li>
+            </ol>
+
+            <h3>שלב 2: בדיקת התקנה</h3>
+            <p>פתחו <strong>cmd</strong> או <strong>PowerShell</strong> (Windows + R, כתבו cmd):</p>
+
+<pre><code>node --version
+v20.10.0    ← אם רואים מספר - הצלחה!
+
+npm --version
+10.2.3</code></pre>
+
+            <div class="warning-box">
+                ⚠️ אם הפקודה לא נמצאת ("command not found") - סגרו את הטרמינל
+                ופתחו <strong>חדש</strong>. אם עדיין לא - הפעילו את המחשב מחדש.
+            </div>
+
+            <h2>📝 שלב 3: VS Code - העורך</h2>
+            <p>זה העורך הסטנדרטי בתעשייה. בחינם, של מיקרוסופט:</p>
+            <ol>
+                <li>היכנסו ל: <code>https://code.visualstudio.com</code></li>
+                <li>הורידו והתקינו.</li>
+                <li>פתחו אותו.</li>
+            </ol>
+
+            <h3>תוספים מומלצים</h3>
+            <p>בצד שמאל - אייקון של 4 ריבועים (Extensions). חפשו והתקינו:</p>
+            <ul>
+                <li><strong>Prettier</strong> - מעצב קוד יפה אוטומטית</li>
+                <li><strong>ESLint</strong> - מתריע על שגיאות</li>
+                <li><strong>Live Server</strong> - שרת לדפי HTML</li>
+                <li><strong>GitHub Copilot</strong> - AI עוזר תכנות (משלב 7)</li>
+            </ul>
+
+            <h2>🚀 הרצת JavaScript ראשון ב-Node</h2>
+
+            <h3>שלב 1: צרו תיקייה</h3>
+            <p>במקום שאתם רוצים - תיקייה בשם <code>node-learning</code> למשל.</p>
+
+            <h3>שלב 2: פתחו אותה ב-VS Code</h3>
+            <p>VS Code → File → Open Folder → בחרו את התיקייה.</p>
+
+            <h3>שלב 3: צרו קובץ hello.js</h3>
+<pre><code>// hello.js
+console.log('שלום מ-Node!');
+console.log('הקוד הזה רץ במחשב, לא בדפדפן');
+
+const myName = 'יוסי';
+console.log(`שמי ${myName}`);
+
+// חישוב
+let sum = 0;
+for (let i = 1; i &lt;= 100; i++) {
+    sum += i;
+}
+console.log('סכום 1-100:', sum);</code></pre>
+
+            <h3>שלב 4: פתחו טרמינל ב-VS Code</h3>
+            <p>Terminal → New Terminal (או Ctrl+`)</p>
+
+            <h3>שלב 5: הריצו</h3>
+<pre><code>node hello.js</code></pre>
+
+            <p>אמור להופיע:</p>
+<pre><code>שלום מ-Node!
+הקוד הזה רץ במחשב, לא בדפדפן
+שמי יוסי
+סכום 1-100: 5050</code></pre>
+
+            <h2>📦 npm - Node Package Manager</h2>
+            <p>
+                npm זה כמו "חנות אפליקציות" לקוד. יש מיליון <strong>חבילות</strong>
+                שאחרים כתבו - אפשר להתקין ולהשתמש בהן.
+            </p>
+
+            <h3>איתחול פרויקט</h3>
+<pre><code>npm init -y</code></pre>
+            <p>זה יוצר קובץ <code>package.json</code> - "תעודת הזהות" של הפרויקט.</p>
+
+            <h3>התקנת חבילה</h3>
+<pre><code>npm install chalk</code></pre>
+            <p>זה יוצר תיקייה <code>node_modules/</code> עם הקוד של החבילה.</p>
+
+            <h3>שימוש בחבילה</h3>
+<pre><code>// test.js
+const chalk = require('chalk');
+
+console.log(chalk.red('שגיאה!'));
+console.log(chalk.green('הצלחה!'));
+console.log(chalk.blue.bold('כותרת'));</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>require</strong> זה כמו "import" - להכניס קוד מקובץ אחר או חבילה.
+                בקרוב נראה גם <code>import</code> שזה התחביר החדש.
+            </div>
+
+            <h2>🌟 דוגמה - קריאת קובץ</h2>
+            <p>אחד הדברים שדפדפן לא יכול - Node כן יכול:</p>
+
+<pre><code>// readfile.js
+const fs = require('fs');
+
+// קריאת קובץ
+const content = fs.readFileSync('hello.js', 'utf-8');
+console.log('תוכן הקובץ:');
+console.log(content);
+
+// כתיבה לקובץ
+fs.writeFileSync('output.txt', 'שלום! נכתב מ-Node.\n');
+console.log('נוצר קובץ output.txt');</code></pre>
+
+            <p><code>fs</code> זה module מובנה ב-Node ("file system") - לא צריך להתקין.</p>
+
+            <h2>📋 package.json - מה זה?</h2>
+            <p>אחרי <code>npm init -y</code>, הקובץ נראה ככה:</p>
+
+<pre><code>{
+  "name": "node-learning",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0"
+  }
+}</code></pre>
+
+            <ul>
+                <li><strong>name</strong> - שם הפרויקט</li>
+                <li><strong>version</strong> - מספר גרסה</li>
+                <li><strong>dependencies</strong> - חבילות שהפרויקט תלוי בהן</li>
+                <li><strong>scripts</strong> - פקודות שימושיות</li>
+            </ul>
+
+            <h3>scripts - פקודות שלכם</h3>
+            <p>אפשר להגדיר פקודות:</p>
+<pre><code>"scripts": {
+    "start": "node hello.js",
+    "dev": "node --watch hello.js"
+}</code></pre>
+
+            <p>ואז פשוט להריץ:</p>
+<pre><code>npm start
+npm run dev</code></pre>
+
+            <h2>💡 קצת על node_modules</h2>
+            <div class="warning-box">
+                ⚠️ <strong>node_modules יכול להיות ענק!</strong>
+                לפעמים מאות אלפי קבצים. <strong>אסור</strong> להעלות לגיט.
+                <br>בכל פרויקט יוצרים קובץ <code>.gitignore</code> עם השורה <code>node_modules</code>.
+                <br>מי שיוריד את הפרויקט - יעשה <code>npm install</code> והכל יחזור (לפי package.json).
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>הקימו פרויקט Node ראשון:</p>
+                <ol>
+                    <li>התקינו Node.js ו-VS Code.</li>
+                    <li>בדקו <code>node --version</code> ו-<code>npm --version</code>.</li>
+                    <li>צרו תיקייה <code>my-first-node</code>.</li>
+                    <li>פתחו ב-VS Code, פתחו טרמינל.</li>
+                    <li>הריצו <code>npm init -y</code>.</li>
+                    <li>צרו קובץ <code>quiz.js</code>:
+                        <ul>
+                            <li>השתמשו ב-<code>prompt-sync</code> (התקינו: <code>npm install prompt-sync</code>) לקלט.</li>
+                            <li>שאלו את המשתמש 3 שאלות.</li>
+                            <li>שמרו את התשובות במערך.</li>
+                            <li>בסוף - הציגו את התשובות.</li>
+                        </ul>
+                    </li>
+                </ol>
+                <p><strong>דוגמת קוד התחלתי:</strong></p>
+<pre><code>const prompt = require('prompt-sync')();
+const name = prompt('מה שמך? ');
+console.log('שלום ' + name);</code></pre>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../18-פרויקט-מסכם-frontend/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">18. פרויקט מסכם</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../20-node-בסיס/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">20. Node - בסיס</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

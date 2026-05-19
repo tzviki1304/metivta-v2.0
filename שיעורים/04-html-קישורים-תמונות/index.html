@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="4">
+    <title>שיעור 4 - קישורים, תמונות ורשימות | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">📘 שלב 1: HTML - שיעור 4</div>
+                <h1>HTML - קישורים, תמונות ורשימות</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>איך ליצור <strong>קישור</strong> לדף אחר</li>
+                <li>איך להוסיף <strong>תמונה</strong> לדף</li>
+                <li>איך ליצור <strong>רשימות</strong> (עם נקודות או מספרים)</li>
+                <li>מה זה <strong>תכונה</strong> (attribute) של תגית</li>
+            </ul>
+
+            <h2>🏷️ מה זה תכונה (Attribute)?</h2>
+            <p>
+                עד עכשיו ראינו תגיות "פשוטות" כמו <code>&lt;h1&gt;</code> ו-<code>&lt;p&gt;</code>.
+                לפעמים תגית צריכה <strong>מידע נוסף</strong>. למשל - לאן הקישור מוביל?
+                איזו תמונה להציג? המידע הזה נקרא <strong>תכונה</strong>.
+            </p>
+            <p>זה נראה ככה:</p>
+
+<pre><code>&lt;tagname attribute="value"&gt;תוכן&lt;/tagname&gt;</code></pre>
+
+            <p>למשל:</p>
+
+<pre><code>&lt;a href="https://google.com"&gt;לחץ כאן&lt;/a&gt;</code></pre>
+
+            <p>
+                <code>href</code> זה <strong>שם התכונה</strong>,
+                ו-<code>"https://google.com"</code> זה <strong>הערך</strong>.
+            </p>
+
+            <h2>🔗 קישורים - תגית a</h2>
+            <p>
+                <code>&lt;a&gt;</code> זה ראשי תיבות של <em>anchor</em> (עוגן).
+                התכונה <code>href</code> אומרת לאן הקישור מוביל.
+            </p>
+
+<pre><code>&lt;a href="https://google.com"&gt;ל-Google&lt;/a&gt;
+
+&lt;a href="https://wikipedia.org"&gt;ל-Wikipedia&lt;/a&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <p><a href="https://google.com">ל-Google</a></p>
+                <p><a href="https://wikipedia.org">ל-Wikipedia</a></p>
+            </div>
+
+            <h3>קישור לדף אחר באתר שלי</h3>
+            <p>
+                אם יש לכם שני קבצי HTML באותה תיקייה, אפשר לקשר ביניהם בלי כתובת מלאה:
+            </p>
+
+<pre><code>&lt;a href="about.html"&gt;עליי&lt;/a&gt;
+&lt;a href="contact.html"&gt;צור קשר&lt;/a&gt;</code></pre>
+
+            <h3>פתיחה בלשונית חדשה</h3>
+            <p>
+                מוסיפים תכונה נוספת: <code>target="_blank"</code>:
+            </p>
+
+<pre><code>&lt;a href="https://google.com" target="_blank"&gt;פותח בלשונית חדשה&lt;/a&gt;</code></pre>
+
+            <h2>🖼️ תמונות - תגית img</h2>
+            <p>
+                <code>&lt;img&gt;</code> זאת תגית מיוחדת - <strong>היא לא צריכה תגית סגירה!</strong>
+                היא מכילה רק תכונות.
+            </p>
+
+<pre><code>&lt;img src="picture.jpg" alt="תיאור התמונה"&gt;</code></pre>
+
+            <p>שתי תכונות חשובות:</p>
+            <ul>
+                <li><code>src</code> (source) - <strong>נתיב</strong> לתמונה. או קובץ מקומי, או כתובת אינטרנטית.</li>
+                <li><code>alt</code> (alternative text) - <strong>תיאור התמונה</strong> במילים. חשוב לנגישות ולגוגל!</li>
+            </ul>
+
+<pre><code>&lt;img src="https://placehold.co/300x200" alt="תמונת דמה"&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <img src="https://placehold.co/300x200" alt="תמונת דמה" style="max-width:100%">
+            </div>
+
+            <h3>גודל התמונה</h3>
+            <p>אפשר לקבוע גודל עם <code>width</code> ו-<code>height</code>:</p>
+
+<pre><code>&lt;img src="picture.jpg" alt="תיאור" width="200" height="150"&gt;</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>טיפ:</strong> אם תשימו רק <code>width</code> בלי <code>height</code>,
+                הדפדפן יחשב את הגובה אוטומטית לפי הפרופורציות. ככה התמונה לא מתעוותת.
+            </div>
+
+            <h2>📋 רשימות</h2>
+
+            <h3>רשימה לא ממוספרת (עם נקודות) - ul</h3>
+            <p>
+                <code>&lt;ul&gt;</code> = unordered list (לא מסודרת).<br>
+                כל פריט עוטפים ב-<code>&lt;li&gt;</code> = list item.
+            </p>
+
+<pre><code>&lt;ul&gt;
+    &lt;li&gt;תפוח&lt;/li&gt;
+    &lt;li&gt;בננה&lt;/li&gt;
+    &lt;li&gt;תפוז&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <ul style="padding-right:25px">
+                    <li>תפוח</li>
+                    <li>בננה</li>
+                    <li>תפוז</li>
+                </ul>
+            </div>
+
+            <h3>רשימה ממוספרת - ol</h3>
+            <p><code>&lt;ol&gt;</code> = ordered list (מסודרת):</p>
+
+<pre><code>&lt;ol&gt;
+    &lt;li&gt;קמים מהמיטה&lt;/li&gt;
+    &lt;li&gt;מתפללים&lt;/li&gt;
+    &lt;li&gt;אוכלים ארוחת בוקר&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+            <div class="demo-box">
+                <h4>✨ ככה זה ייראה:</h4>
+                <ol style="padding-right:25px">
+                    <li>קמים מהמיטה</li>
+                    <li>מתפללים</li>
+                    <li>אוכלים ארוחת בוקר</li>
+                </ol>
+            </div>
+
+            <h3>רשימות בתוך רשימות</h3>
+            <p>אפשר לקנן רשימות אחת בתוך השנייה:</p>
+
+<pre><code>&lt;ul&gt;
+    &lt;li&gt;פירות
+        &lt;ul&gt;
+            &lt;li&gt;תפוח&lt;/li&gt;
+            &lt;li&gt;בננה&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;ירקות
+        &lt;ul&gt;
+            &lt;li&gt;מלפפון&lt;/li&gt;
+            &lt;li&gt;עגבנייה&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+            <h2>🧩 דוגמה מלאה - תפריט ניווט</h2>
+            <p>בואו נשלב הכל - תפריט ניווט עם קישורים:</p>
+
+<pre><code>&lt;nav&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;a href="index.html"&gt;בית&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="about.html"&gt;עליי&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="gallery.html"&gt;גלריה&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="contact.html"&gt;צור קשר&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+            <p>
+                זה תפריט שתראו ברוב האתרים בעולם! בלי CSS הוא לא נראה כמו תפריט (יותר כמו רשימה רגילה),
+                אבל אנחנו נעצב אותו בשלב הבא.
+            </p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו דף "האוסף שלי" בשם <code>collection.html</code>:</p>
+                <ol>
+                    <li>כותרת ראשית: "האוסף שלי".</li>
+                    <li>פסקה: "אלה כמה דברים שאני אוהב לאסוף".</li>
+                    <li>רשימת <strong>ul</strong> עם 5 דברים שאתם אוהבים.</li>
+                    <li>תמונה (השתמשו בכתובת <code>https://placehold.co/400x300</code> או תמונה אמיתית).</li>
+                    <li>כותרת משנה: "אתרים שאני אוהב".</li>
+                    <li>רשימת <strong>ol</strong> עם 3 קישורים לאתרים, כל אחד פותח בלשונית חדשה.</li>
+                </ol>
+                <p>
+                    <strong>בונוס:</strong> צרו דף נוסף בשם <code>about.html</code>,
+                    ובדף הראשי הוסיפו קישור אליו.
+                </p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../03-html-מבנה/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">3. מבנה דף</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../05-html-טפסים/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">5. טפסים וטבלאות</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

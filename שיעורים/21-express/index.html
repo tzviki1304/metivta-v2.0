@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="21">
+    <title>שיעור 21 - Express | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🖥️ שלב 5: Node.js - שיעור 21</div>
+                <h1>Express - שרתים מקצועיים</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה Express ולמה משתמשים בו</li>
+                <li>בניית שרת בסיסי</li>
+                <li>HTTP Methods: GET, POST, PUT, DELETE</li>
+                <li>פרמטרים, body, headers</li>
+                <li>Middleware</li>
+                <li>שירוּת קבצים סטטיים</li>
+            </ul>
+
+            <h2>🤔 למה Express?</h2>
+            <p>
+                בשיעור הקודם בנינו שרת ב-<code>http</code> "הגולמי". אבל לכתוב סרור שלם
+                ככה - מסורבל. <strong>Express</strong> זו ה-Framework הפופולרית
+                ביותר לבניית שרתים ב-Node.
+            </p>
+
+            <h2>📥 התקנה</h2>
+<pre><code>npm init -y
+npm install express</code></pre>
+
+            <h2>🚀 שרת Express ראשון</h2>
+
+<pre><code>// app.js
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) =&gt; {
+    res.send('&lt;h1&gt;שלום מ-Express!&lt;/h1&gt;');
+});
+
+app.get('/about', (req, res) =&gt; {
+    res.send('עמוד אודות');
+});
+
+app.get('/api/users', (req, res) =&gt; {
+    res.json([
+        { id: 1, name: 'יוסי' },
+        { id: 2, name: 'שרה' }
+    ]);
+});
+
+const PORT = 3000;
+app.listen(PORT, () =&gt; {
+    console.log(`השרת על http://localhost:${PORT}`);
+});</code></pre>
+
+            <p>הרצה: <code>node app.js</code>. הרבה יותר נקי מ-<code>http</code> הגולמי!</p>
+
+            <h2>📥 HTTP Methods</h2>
+            <p>בקשות לשרת מגיעות עם "פעולה":</p>
+            <ul>
+                <li><strong>GET</strong> - קריאה. "תן לי משהו". (בלי גוף).</li>
+                <li><strong>POST</strong> - יצירה. "תוסיף משהו חדש". (עם גוף).</li>
+                <li><strong>PUT</strong> - עדכון. "תעדכן את X". (עם גוף).</li>
+                <li><strong>DELETE</strong> - מחיקה. "תמחק את X".</li>
+            </ul>
+
+<pre><code>app.get('/users', ...)       // קבלת כל המשתמשים
+app.post('/users', ...)      // יצירת משתמש
+app.put('/users/:id', ...)   // עדכון משתמש
+app.delete('/users/:id', ...) // מחיקה</code></pre>
+
+            <h2>🆔 פרמטרים בנתיב</h2>
+<pre><code>app.get('/users/:id', (req, res) =&gt; {
+    const userId = req.params.id;
+    res.send(`משתמש מספר ${userId}`);
+});</code></pre>
+
+            <p>קריאה ל-<code>/users/5</code> תחזיר "משתמש מספר 5".</p>
+
+            <h2>❓ Query Parameters</h2>
+            <p>פרמטרים אחרי <code>?</code> ב-URL:</p>
+<pre><code>app.get('/search', (req, res) =&gt; {
+    const q = req.query.q;
+    const limit = req.query.limit || 10;
+    res.send(`חיפוש: ${q}, מקסימום: ${limit}`);
+});</code></pre>
+
+            <p>נסו: <code>/search?q=ספר&limit=5</code></p>
+
+            <h2>📦 קריאת body מבקשת POST</h2>
+            <p>צריך <strong>middleware</strong> כדי שExpress יקרא JSON מבקשות:</p>
+
+<pre><code>app.use(express.json());   // ← הוסיפו את זה!
+
+app.post('/users', (req, res) =&gt; {
+    const newUser = req.body;
+    console.log('משתמש חדש:', newUser);
+
+    // כאן בעתיד נשמור למסד נתונים
+    res.status(201).json({
+        message: 'נוצר!',
+        user: newUser
+    });
+});</code></pre>
+
+            <h2>🧩 API מלא - CRUD</h2>
+            <p>CRUD = Create, Read, Update, Delete. ה"חיים" הבסיסיים של כל אפליקציה:</p>
+
+<pre><code>const express = require('express');
+const app = express();
+app.use(express.json());
+
+// "מסד נתונים" זמני בזיכרון:
+let tasks = [
+    { id: 1, text: 'ללמוד Node', done: false },
+    { id: 2, text: 'לבנות שרת', done: true }
+];
+let nextId = 3;
+
+// READ - כל המשימות
+app.get('/api/tasks', (req, res) =&gt; {
+    res.json(tasks);
+});
+
+// READ - משימה אחת
+app.get('/api/tasks/:id', (req, res) =&gt; {
+    const id = Number(req.params.id);
+    const task = tasks.find(t =&gt; t.id === id);
+
+    if (!task) {
+        return res.status(404).json({ error: 'לא נמצא' });
+    }
+    res.json(task);
+});
+
+// CREATE - הוספה
+app.post('/api/tasks', (req, res) =&gt; {
+    const { text } = req.body;
+    if (!text) {
+        return res.status(400).json({ error: 'חסר טקסט' });
+    }
+
+    const newTask = {
+        id: nextId++,
+        text: text,
+        done: false
+    };
+    tasks.push(newTask);
+    res.status(201).json(newTask);
+});
+
+// UPDATE - עדכון
+app.put('/api/tasks/:id', (req, res) =&gt; {
+    const id = Number(req.params.id);
+    const task = tasks.find(t =&gt; t.id === id);
+
+    if (!task) {
+        return res.status(404).json({ error: 'לא נמצא' });
+    }
+
+    if (req.body.text !== undefined) task.text = req.body.text;
+    if (req.body.done !== undefined) task.done = req.body.done;
+    res.json(task);
+});
+
+// DELETE - מחיקה
+app.delete('/api/tasks/:id', (req, res) =&gt; {
+    const id = Number(req.params.id);
+    const before = tasks.length;
+    tasks = tasks.filter(t =&gt; t.id !== id);
+
+    if (tasks.length === before) {
+        return res.status(404).json({ error: 'לא נמצא' });
+    }
+    res.json({ message: 'נמחק' });
+});
+
+app.listen(3000, () =&gt; console.log('שרת על :3000'));</code></pre>
+
+            <h2>🔧 איך בודקים API?</h2>
+
+            <h3>1. GET - דפדפן רגיל</h3>
+            <p>פשוט נכנסים ל-<code>http://localhost:3000/api/tasks</code></p>
+
+            <h3>2. POST/PUT/DELETE - דרך JS</h3>
+<pre><code>// בConsole של דפדפן או בקובץ HTML:
+fetch('http://localhost:3000/api/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text: 'משימה חדשה' })
+})
+.then(res =&gt; res.json())
+.then(data =&gt; console.log(data));</code></pre>
+
+            <h3>3. Postman / Thunder Client</h3>
+            <p>כלים שמאפשרים לשלוח כל סוג בקשה בקלות. <strong>Thunder Client</strong> זה תוסף ל-VS Code (חינמי, מומלץ).</p>
+
+            <h2>🛡️ Middleware - תכונה חזקה</h2>
+            <p>Middleware = פונקציה שרצה <em>בין</em> הבקשה לבין הטיפול. שימושית ל:</p>
+            <ul>
+                <li>לוגים</li>
+                <li>בדיקת הרשאות</li>
+                <li>אימות תוכן</li>
+                <li>וכו'</li>
+            </ul>
+
+<pre><code>// Middleware לוג:
+app.use((req, res, next) =&gt; {
+    console.log(`${req.method} ${req.url}`);
+    next();   // ← חובה! ממשיך הלאה
+});
+
+// Middleware לבדיקת מפתח:
+function checkAuth(req, res, next) {
+    const key = req.headers['x-api-key'];
+    if (key !== 'secret123') {
+        return res.status(401).json({ error: 'אסור!' });
+    }
+    next();
+}
+
+// שימוש על נתיב ספציפי:
+app.delete('/api/tasks/:id', checkAuth, (req, res) =&gt; {
+    // ...
+});</code></pre>
+
+            <h2>🌐 CORS</h2>
+            <p>כדי שדפדפן מאתר אחר יוכל לפנות לשרת שלנו:</p>
+
+<pre><code>npm install cors</code></pre>
+
+<pre><code>const cors = require('cors');
+app.use(cors());     // ← מאפשר לכל אחד. בייצור - מגבילים.</code></pre>
+
+            <h2>📁 קבצים סטטיים</h2>
+            <p>לשרת תיקייה שלמה של HTML/CSS/JS:</p>
+
+<pre><code>app.use(express.static('public'));</code></pre>
+
+            <p>עכשיו כל קובץ בתיקיית <code>public</code> זמין ישירות. אם יש <code>public/index.html</code> - <code>localhost:3000/</code> יחזיר אותו.</p>
+
+            <h2>🎯 דפוס נפוץ - אפליקציית Full Stack</h2>
+            <p>המבנה הסטנדרטי:</p>
+<pre><code>my-app/
+├── server.js          ← Express
+├── package.json
+└── public/
+    ├── index.html     ← Frontend
+    ├── style.css
+    └── script.js</code></pre>
+
+            <p>השרת:</p>
+            <ul>
+                <li>משרת את ה-<code>public/</code> כקבצים סטטיים.</li>
+                <li>חושף API ב-<code>/api/*</code>.</li>
+            </ul>
+
+            <p>הדפדפן:</p>
+            <ul>
+                <li>טוען את <code>index.html</code>.</li>
+                <li>JS שלו מבקש מהשרת מ-<code>/api/*</code>.</li>
+                <li>מציג את התוצאות.</li>
+            </ul>
+
+            <div class="info-box">
+                ℹ️ <strong>זה המבנה של מאות אלפי אפליקציות באינטרנט!</strong>
+                גם כשמשתמשים ב-React, זה רק "Frontend מתקדם יותר" -
+                העיקרון זהה.
+            </div>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו <strong>אפליקציית To-Do Full Stack</strong>:</p>
+                <ol>
+                    <li>צרו פרויקט עם <code>npm init -y</code> ו-<code>npm install express cors</code>.</li>
+                    <li>בנו <code>server.js</code> עם API מלא:
+                        <ul>
+                            <li><code>GET /api/tasks</code> - כל המשימות</li>
+                            <li><code>POST /api/tasks</code> - הוספה</li>
+                            <li><code>PUT /api/tasks/:id</code> - סימון בוצע/לא</li>
+                            <li><code>DELETE /api/tasks/:id</code> - מחיקה</li>
+                        </ul>
+                    </li>
+                    <li>צרו תיקייה <code>public/</code> עם <code>index.html</code>, <code>style.css</code>, <code>script.js</code>.</li>
+                    <li>ב-<code>script.js</code> - השתמשו ב-<code>fetch</code> לכל הפעולות.</li>
+                    <li>חברו עם <code>app.use(express.static('public'))</code>.</li>
+                    <li>הרצה: <code>node server.js</code>, ואז <code>localhost:3000</code>.</li>
+                </ol>
+                <p><strong>אתגר:</strong> השתמשו ב-<code>fs</code> כדי לשמור את המשימות לקובץ JSON,
+                    כך שהן יישמרו גם אחרי איתחול השרת.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../20-node-בסיס/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">20. Node - בסיס</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../22-מסדי-נתונים-מבוא/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">22. מסדי נתונים</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

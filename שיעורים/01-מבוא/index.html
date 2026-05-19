@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="1">
+    <title>שיעור 1 - מבוא | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">📘 שלב 1: HTML - שיעור 1</div>
+                <h1>מבוא - מה זה אתר ואיך הוא עובד?</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה בכלל אתר אינטרנט?</li>
+                <li>איך הדפדפן יודע להציג עמוד?</li>
+                <li>מה זה HTML, CSS, ו-JavaScript - ולמה צריך את שלושתם?</li>
+                <li>מה ההבדל בין Frontend ל-Backend?</li>
+                <li>מה הכלים שנצטרך כדי להתחיל</li>
+            </ul>
+
+            <h2>🌐 מה זה אתר אינטרנט?</h2>
+            <p>
+                כשאתם פותחים אתר כמו Google או YouTube, הדפדפן בעצם <strong>מוריד קבצים</strong>
+                ממחשב אחר (שנקרא "שרת") ומציג אותם לכם.
+            </p>
+            <p>
+                כל אתר באינטרנט מורכב בעיקר משלושה סוגי קבצים:
+            </p>
+
+            <div class="connection-diagram">
+                <div class="node" style="background:#ffe6e6;">
+                    <strong>HTML</strong><br>
+                    <small>השלד</small><br>
+                    <small>(התוכן)</small>
+                </div>
+                <div class="arrow">+</div>
+                <div class="node" style="background:#e6f3ff;">
+                    <strong>CSS</strong><br>
+                    <small>העיצוב</small><br>
+                    <small>(הצבעים, הגדלים)</small>
+                </div>
+                <div class="arrow">+</div>
+                <div class="node" style="background:#fff9e6;">
+                    <strong>JavaScript</strong><br>
+                    <small>הפעולות</small><br>
+                    <small>(לחיצות, אנימציות)</small>
+                </div>
+                <div class="arrow">=</div>
+                <div class="node" style="background:#e6ffe6;">
+                    <strong>אתר</strong><br>
+                    <small>שעובד!</small>
+                </div>
+            </div>
+
+            <h2>🏗️ דוגמה מהחיים - בנייה של בית</h2>
+            <p>תחשבו על אתר אינטרנט כמו על בנייה של בית:</p>
+            <ul>
+                <li>
+                    <strong>HTML זה השלד</strong> של הבית - הקירות, הדלתות, החלונות.
+                    בלי שלד אין בית. אבל שלד לבד הוא לא יפה.
+                </li>
+                <li>
+                    <strong>CSS זה העיצוב</strong> - הצבע של הקירות, הריצוף, התמונות שתולים.
+                    זה מה שגורם לבית להיראות יפה.
+                </li>
+                <li>
+                    <strong>JavaScript זה החשמל והאינסטלציה</strong> - מה שגורם לדברים לעבוד:
+                    מתגי אור, ברזים, דלתות חכמות.
+                </li>
+            </ul>
+
+            <div class="tip-box">
+                💡 <strong>חשוב להבין:</strong> אפשר להכין דף עם HTML בלבד (יהיה כמו שלד),
+                ואפשר להוסיף לו CSS (אז הוא יהיה גם יפה),
+                ורק אחר כך JavaScript (אז הוא גם יוכל "לעשות דברים").
+            </div>
+
+            <h2>🖥️ איך הדפדפן עובד?</h2>
+            <p>
+                כשאתם כותבים בדפדפן את הכתובת <code>google.com</code> וקליק על Enter, קורה משהו כזה:
+            </p>
+            <ol>
+                <li>הדפדפן שולח <strong>בקשה</strong> לשרת של Google.</li>
+                <li>השרת שולח חזרה <strong>קובץ HTML</strong>.</li>
+                <li>הדפדפן <strong>קורא</strong> את ה-HTML ומבין מה צריך להציג.</li>
+                <li>אם יש קבצי CSS - הדפדפן <strong>מעצב</strong> את הדף.</li>
+                <li>אם יש קבצי JavaScript - הדפדפן <strong>מריץ</strong> אותם.</li>
+                <li>אתם רואים את הדף!</li>
+            </ol>
+
+            <h2>🤔 Frontend מול Backend - מה ההבדל?</h2>
+            <p>בעולם הפיתוח, יש שני "צדדים":</p>
+
+            <h3>Frontend (צד הלקוח)</h3>
+            <p>
+                כל מה שאתם <strong>רואים</strong> בדפדפן. הכפתורים, הטקסטים, הצבעים, האנימציות.
+                <br>
+                הטכנולוגיות: <code>HTML</code>, <code>CSS</code>, <code>JavaScript</code>.
+            </p>
+
+            <h3>Backend (צד השרת)</h3>
+            <p>
+                מה שקורה מאחורי הקלעים. שמירה של מידע, התחברות של משתמשים, חישובים מורכבים.
+                <br>
+                הטכנולוגיות: <code>Node.js</code>, <code>Python</code>, ועוד הרבה. נלמד את Node.js בהמשך.
+            </p>
+
+            <div class="info-box">
+                ℹ️ <strong>סדר הלימוד שלנו:</strong> נתחיל מ-Frontend (HTML/CSS/JS) כי זה
+                הכי מוחשי - תראו תוצאות מיד. אחר כך נלמד Backend (Node.js + מסד נתונים).
+            </div>
+
+            <h2>🛠️ הכלים שנצטרך</h2>
+            <p>בשביל ללמוד פיתוח, צריך רק שני דברים:</p>
+            <ol>
+                <li>
+                    <strong>דפדפן</strong> - בטח כבר יש לכם. מומלץ Chrome או Edge.
+                </li>
+                <li>
+                    <strong>עורך קוד (Code Editor)</strong> - תוכנה לכתיבת קוד.
+                    אנחנו נשתמש ב-<strong>Visual Studio Code (VS Code)</strong> -
+                    הוא חינמי, מצוין, ומה שכולם משתמשים בו.
+                </li>
+            </ol>
+
+            <div class="try-it">
+                <h3>👉 משימה ראשונה - להתקין את VS Code</h3>
+                <p>
+                    אם עוד אין לכם VS Code:
+                </p>
+                <ol>
+                    <li>היכנסו לאתר: <code>code.visualstudio.com</code></li>
+                    <li>הורידו את הגרסה למחשב שלכם (Windows / Mac).</li>
+                    <li>התקינו - פשוט "Next, Next, Next".</li>
+                    <li>פתחו אותו ותראו שזה עובד.</li>
+                </ol>
+            </div>
+
+            <h2>📄 איך נראה קובץ HTML?</h2>
+            <p>נציץ קצת קדימה - ככה נראה קובץ HTML בסיסי (נלמד את זה לעומק בשיעור הבא):</p>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;הדף הראשון שלי&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;שלום עולם!&lt;/h1&gt;
+    &lt;p&gt;זה הדף הראשון שלי באינטרנט.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <p>
+                גם אם נראה לכם שזה ג'יבריש - אל תדאגו. בשיעור הבא נלמד בדיוק מה כל דבר אומר.
+            </p>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>לפני שעוברים לשיעור הבא, ודאו ש:</p>
+                <ol>
+                    <li>הבנתם מה זה אתר ואיך הדפדפן עובד.</li>
+                    <li>הבנתם מה ההבדל בין HTML, CSS, ו-JavaScript.</li>
+                    <li>התקנתם VS Code על המחשב.</li>
+                    <li>צרו תיקייה חדשה במחשב בשם <code>הקורס שלי</code> - שם נשמור את כל הקבצים.</li>
+                </ol>
+                <p>
+                    <strong>שאלה להבנה:</strong>
+                    אם רק רוצים שדף יציג כותרת ופסקה (בלי עיצוב מיוחד ובלי כפתורים), איזה
+                    מהטכנולוגיות מספיק לי? (התשובה בסוף השיעור הבא)
+                </p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../02-html-בסיס/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">2. HTML - התגיות הבסיסיות</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

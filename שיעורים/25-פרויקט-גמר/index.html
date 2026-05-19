@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="25">
+    <title>שיעור 25 - פרויקט גמר | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">🤖 שלב 7: AI - שיעור 25</div>
+                <h1>🎓 פרויקט גמר - אפליקציה Full Stack עם AI</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎉 ברוכים הבאים לשיעור האחרון!</h2>
+            <p>
+                סיימתם 24 שיעורים. עכשיו - <strong>הזמן ליישם הכל</strong> בפרויקט אחד גדול.
+                זה הפרויקט שתוכלו להציג, להוסיף לCV, ולהראות לחברים.
+            </p>
+
+            <h2>🎯 מה הולכים לבנות?</h2>
+            <p>אנחנו נציג <strong>3 רעיונות</strong> - בחרו אחד (או חשבו על משלכם):</p>
+
+            <h2>💡 רעיון 1: יומן אישי חכם</h2>
+            <p>אפליקציה לרשום מחשבות יומיות, עם AI שמסכם את השבוע.</p>
+            <ul>
+                <li><strong>HTML/CSS:</strong> עיצוב נעים, RTL, רספונסיבי.</li>
+                <li><strong>JS:</strong> הוספת רשומה, מחיקה, חיפוש.</li>
+                <li><strong>Express:</strong> API ליומן.</li>
+                <li><strong>SQLite:</strong> טבלת <code>entries</code> (id, text, date).</li>
+                <li><strong>AI:</strong> כפתור "סכם את השבוע שלי" - שולח לGPT את הרשומות האחרונות.</li>
+            </ul>
+
+            <h2>💡 רעיון 2: מחולל ברכות לאירועים</h2>
+            <p>אפליקציה ליצור ברכות מותאמות אישית.</p>
+            <ul>
+                <li><strong>HTML:</strong> טופס - שם, אירוע, סגנון, אורך.</li>
+                <li><strong>JS:</strong> שליחת בקשה, הצגת תוצאה, אנימציות.</li>
+                <li><strong>Express:</strong> נתיב <code>/api/generate</code>.</li>
+                <li><strong>SQLite:</strong> שמירת ברכות שמורות / מועדפות.</li>
+                <li><strong>AI:</strong> Prompt חכם ל-GPT לפי הפרמטרים.</li>
+                <li><strong>פיצ'ר נוסף:</strong> כפתור "העתק", שיתוף בוואטסאפ.</li>
+            </ul>
+
+            <h2>💡 רעיון 3: עוזר לימוד תורני</h2>
+            <p>(אם רוצים בכיוון יותר אישי)</p>
+            <ul>
+                <li>הקלדת שאלה / מושג.</li>
+                <li>AI מסביר בעברית פשוטה.</li>
+                <li>שמירת היסטוריה של שאלות.</li>
+                <li>פיצ'ר "תן לי 3 שאלות לחזרה על הנושא".</li>
+            </ul>
+
+            <h2>📋 דרישות הפרויקט (בכל רעיון)</h2>
+            <div class="info-box">
+                <h3>חובה:</h3>
+                <ul>
+                    <li>✅ Frontend עם HTML, CSS, JS - <strong>רספונסיבי</strong> (Mobile + Desktop).</li>
+                    <li>✅ Backend עם Express - לפחות 4 endpoints (GET, POST, PUT, DELETE).</li>
+                    <li>✅ Database עם SQLite - לפחות טבלה אחת.</li>
+                    <li>✅ אינטגרציה עם OpenAI / Gemini.</li>
+                    <li>✅ <code>.env</code> + <code>.gitignore</code>.</li>
+                    <li>✅ <code>README.md</code> שמסביר איך מריצים.</li>
+                </ul>
+            </div>
+
+            <h2>🗓️ תכנון מפורט - שלב אחר שלב</h2>
+
+            <h3>שלב 0: תכנון על נייר (חצי שעה)</h3>
+            <ol>
+                <li>צאו לטיול קצר וחשבו: <strong>מה</strong> בדיוק האפליקציה עושה?</li>
+                <li>שרטטו על נייר את ה-Wireframes (איך נראים המסכים).</li>
+                <li>רשמו רשימה של ה-API endpoints.</li>
+                <li>רשמו את הטבלאות ב-DB.</li>
+            </ol>
+
+            <h3>שלב 1: התקנה והכנת תיקייה</h3>
+<pre><code>mkdir my-final-project
+cd my-final-project
+npm init -y
+npm install express better-sqlite3 openai dotenv cors</code></pre>
+
+            <p>צרו מבנה תיקיות:</p>
+<pre><code>my-final-project/
+├── server.js
+├── db.js
+├── .env             ← API keys
+├── .gitignore
+├── package.json
+├── README.md
+└── public/
+    ├── index.html
+    ├── style.css
+    └── script.js</code></pre>
+
+            <h3>שלב 2: Database</h3>
+            <p>צרו את <code>db.js</code> עם הטבלאות שלכם.</p>
+
+            <h3>שלב 3: Backend בסיסי</h3>
+            <p>בנו את ה-API. תבדקו כל endpoint ב-Thunder Client / Postman לפני שעוברים הלאה.</p>
+
+            <h3>שלב 4: Frontend</h3>
+            <p>קודם HTML + CSS בלי JS. שיהיה יפה ויציב.</p>
+
+            <h3>שלב 5: חיבור Frontend - Backend</h3>
+            <p>fetch לכל ה-endpoints. הציגו את התוצאות.</p>
+
+            <h3>שלב 6: אינטגרציית AI</h3>
+            <p>הוסיפו את ה-endpoint שמדבר עם OpenAI. בדקו שהוא עובד.</p>
+
+            <h3>שלב 7: ליטוש</h3>
+            <ul>
+                <li>הוסיפו loading spinners.</li>
+                <li>הוסיפו הודעות שגיאה ידידותיות.</li>
+                <li>בדקו במובייל.</li>
+                <li>תקנו באגים.</li>
+            </ul>
+
+            <h3>שלב 8: README ותיעוד</h3>
+            <p>כתבו <code>README.md</code> שמסביר:</p>
+            <ul>
+                <li>מה הפרויקט עושה</li>
+                <li>איך מתקינים (<code>npm install</code>)</li>
+                <li>איך מגדירים <code>.env</code></li>
+                <li>איך מריצים (<code>node server.js</code>)</li>
+                <li>צילומי מסך</li>
+            </ul>
+
+            <h2>📝 דוגמת README.md</h2>
+
+<pre><code># יומן אישי חכם 📓
+
+אפליקציה לרישום מחשבות יומיות עם סיכום שבועי על ידי AI.
+
+## טכנולוגיות
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js + Express
+- Database: SQLite
+- AI: OpenAI GPT-4o-mini
+
+## התקנה
+```bash
+npm install
+```
+
+## הגדרה
+צרו קובץ `.env`:
+```
+OPENAI_API_KEY=sk-...
+```
+
+## הרצה
+```bash
+node server.js
+```
+ופתחו http://localhost:3000
+
+## פיצ'רים
+- ✅ הוספת רשומות
+- ✅ מחיקה ועריכה
+- ✅ חיפוש
+- ✅ סיכום שבועי עם AI</code></pre>
+
+            <h2>🧠 טיפים חשובים</h2>
+
+            <h3>🛡️ אבטחה</h3>
+            <ul>
+                <li>אל תעלו <code>.env</code> או <code>node_modules</code> לגיט.</li>
+                <li>השתמשו ב-Prepared Statements (?), לא בקונקטנציה של מחרוזות.</li>
+                <li>אם יש משתמשים - תהאשו סיסמאות (bcrypt).</li>
+            </ul>
+
+            <h3>🐛 דיבוג</h3>
+            <ul>
+                <li>השתמשו ב-<code>console.log</code> בכל מקום שצריך לבדוק.</li>
+                <li>פתחו F12 בדפדפן - Console + Network tabs.</li>
+                <li>אם משהו לא עובד - בדקו <strong>איפה</strong> הבעיה: Frontend? Backend? DB?</li>
+                <li>אל תשנו 10 דברים בבת אחת. שינוי קטן → בדיקה → שינוי קטן.</li>
+            </ul>
+
+            <h3>🤖 שימוש ב-AI חכם</h3>
+            <ul>
+                <li>שאלו את GPT/Copilot עם הקשר מלא.</li>
+                <li>אם הוא נותן קוד - תקראו אותו. תבינו מה הוא עושה.</li>
+                <li>אל תעתיקו עיוור. כל שורה - תבינו.</li>
+                <li>אם הקוד לא עובד - שלחו ל-AI את השגיאה.</li>
+            </ul>
+
+            <h2>🚀 הצעדים הבאים אחרי הפרויקט</h2>
+
+            <h3>📦 העלאה לאינטרנט</h3>
+            <p>הפרויקט שלכם רץ רק במחשב שלכם. כדי לשתף עם העולם:</p>
+            <ul>
+                <li><strong>Frontend:</strong> Netlify, Vercel (חינם, פשוט).</li>
+                <li><strong>Backend:</strong> Render.com, Railway (יש שכבת חינם).</li>
+                <li><strong>Database:</strong> SQLite יכול לרוץ על השרת. ל-MongoDB יש Atlas חינמי.</li>
+            </ul>
+
+            <h3>📚 ללמוד הלאה</h3>
+            <ul>
+                <li><strong>React</strong> - לבניית Frontend מתקדם.</li>
+                <li><strong>TypeScript</strong> - JavaScript עם סוגים, מקטין באגים.</li>
+                <li><strong>Git + GitHub</strong> - ניהול גרסאות, חובה לכל מתכנת.</li>
+                <li><strong>Linux Basics</strong> - לעבוד עם שרתים.</li>
+                <li><strong>Docker</strong> - אריזת אפליקציות.</li>
+            </ul>
+
+            <h3>💼 בניית פורטפוליו</h3>
+            <ul>
+                <li>בנו עוד 2-3 פרויקטים שונים.</li>
+                <li>העלו את כולם ל-GitHub.</li>
+                <li>צרו דף פורטפוליו (אפילו HTML/CSS פשוט).</li>
+                <li>תוסיפו את הקישורים בקורות חיים.</li>
+            </ul>
+
+            <h2>🎊 סיכום הקורס</h2>
+            <div class="info-box">
+                <h3>מה למדתם ב-25 שיעורים:</h3>
+                <ul>
+                    <li>📘 <strong>HTML</strong> - מבנה אתרים</li>
+                    <li>🎨 <strong>CSS</strong> - עיצוב, Flexbox, רספונסיבי</li>
+                    <li>⚡ <strong>JavaScript</strong> - לוגיקה, DOM, אירועים</li>
+                    <li>🔗 <strong>חיבורים</strong> - איך הדפדפן עובד</li>
+                    <li>🖥️ <strong>Node + Express</strong> - שרתים</li>
+                    <li>💾 <strong>SQL + Databases</strong> - שמירת נתונים</li>
+                    <li>🤖 <strong>AI Integration</strong> - שילוב GPT באפליקציות</li>
+                </ul>
+                <p><strong>אתם עכשיו יכולים לבנות אפליקציה Full Stack שלמה - מההתחלה עד הסוף.</strong></p>
+            </div>
+
+            <h2>💪 המסר האחרון</h2>
+            <p>
+                התעשייה משתנה במהירות. AI יחליף תפקידים, ייצור חדשים.
+                <strong>אבל מי שמבין את היסודות לא יוחלף - הוא יוביל.</strong>
+            </p>
+            <p>
+                AI הוא כלי בידיים שלכם. כשאתם יודעים לתכנת, להבין קוד, ולתקן באגים -
+                אתם מתכנתים פי 10 מהר עם AI. כשאתם <strong>לא</strong> יודעים -
+                כל באג עוצר אתכם.
+            </p>
+            <p>
+                <strong>אז:</strong>
+            </p>
+            <ul>
+                <li>✅ תמשיכו לתרגל.</li>
+                <li>✅ תבנו דברים שמעניינים אתכם.</li>
+                <li>✅ תקראו קוד של אחרים (GitHub).</li>
+                <li>✅ תלמדו טכנולוגיה חדשה כל חודש.</li>
+                <li>✅ תשתפו, תפרסמו, תקבלו פידבק.</li>
+            </ul>
+
+            <div class="mission-box">
+                <h2>🎯 המשימה הסופית</h2>
+                <p>בנו את פרויקט הגמר שלכם!</p>
+                <ol>
+                    <li>בחרו רעיון - אחד מהשלושה למעלה או משלכם.</li>
+                    <li>תכננו על נייר.</li>
+                    <li>בנו צעד אחר צעד.</li>
+                    <li>תיעדו ב-README.</li>
+                    <li>העלו ל-GitHub.</li>
+                    <li>(אופציונלי) פרסמו לאינטרנט.</li>
+                </ol>
+                <p style="text-align: center; font-size: 1.3em; margin-top: 30px;">
+                    <strong>🎉 בהצלחה!</strong>
+                </p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן את הקורס כהושלם 🎓
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../24-ai-כלי-עבודה/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">24. AI ככלי</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <span></span>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="23">
+    <title>שיעור 23 - חיבור Server ל-DB | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">💾 שלב 6: מסדי נתונים - שיעור 23</div>
+                <h1>חיבור Server ל-Database</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>חיבור Express ל-SQLite</li>
+                <li>בניית API מלא עם DB אמיתי</li>
+                <li>הגנה מ-SQL Injection</li>
+                <li>אפליקציה מלאה - Frontend + Backend + DB</li>
+            </ul>
+
+            <h2>📥 התקנה</h2>
+            <p>אנחנו נשתמש ב-<code>better-sqlite3</code> - הספרייה הפשוטה והמהירה ביותר:</p>
+
+<pre><code>npm init -y
+npm install express better-sqlite3</code></pre>
+
+            <h2>🔌 חיבור ראשון</h2>
+
+<pre><code>// db.js
+const Database = require('better-sqlite3');
+
+// יוצר/פותח קובץ:
+const db = new Database('app.db');
+
+// יצירת טבלה אם לא קיימת:
+db.exec(`
+    CREATE TABLE IF NOT EXISTS tasks (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        text TEXT NOT NULL,
+        done INTEGER DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+`);
+
+module.exports = db;</code></pre>
+
+            <p>כשמריצים - יווצר קובץ <code>app.db</code> בתיקייה. זה כל ה"שרת DB" - קובץ אחד!</p>
+
+            <h2>🚀 שרת Express עם DB</h2>
+
+<pre><code>// server.js
+const express = require('express');
+const db = require('./db');
+
+const app = express();
+app.use(express.json());
+app.use(express.static('public'));
+
+// GET - כל המשימות
+app.get('/api/tasks', (req, res) =&gt; {
+    const tasks = db.prepare('SELECT * FROM tasks ORDER BY id DESC').all();
+    res.json(tasks);
+});
+
+// GET - משימה אחת
+app.get('/api/tasks/:id', (req, res) =&gt; {
+    const task = db.prepare('SELECT * FROM tasks WHERE id = ?').get(req.params.id);
+    if (!task) {
+        return res.status(404).json({ error: 'לא נמצא' });
+    }
+    res.json(task);
+});
+
+// POST - הוספה
+app.post('/api/tasks', (req, res) =&gt; {
+    const { text } = req.body;
+    if (!text) {
+        return res.status(400).json({ error: 'חסר טקסט' });
+    }
+
+    const result = db
+        .prepare('INSERT INTO tasks (text) VALUES (?)')
+        .run(text);
+
+    const newTask = db
+        .prepare('SELECT * FROM tasks WHERE id = ?')
+        .get(result.lastInsertRowid);
+
+    res.status(201).json(newTask);
+});
+
+// PUT - סימון בוצע/לא
+app.put('/api/tasks/:id', (req, res) =&gt; {
+    const { text, done } = req.body;
+    const result = db
+        .prepare('UPDATE tasks SET text = COALESCE(?, text), done = COALESCE(?, done) WHERE id = ?')
+        .run(text, done, req.params.id);
+
+    if (result.changes === 0) {
+        return res.status(404).json({ error: 'לא נמצא' });
+    }
+
+    const updated = db
+        .prepare('SELECT * FROM tasks WHERE id = ?')
+        .get(req.params.id);
+    res.json(updated);
+});
+
+// DELETE - מחיקה
+app.delete('/api/tasks/:id', (req, res) =&gt; {
+    const result = db
+        .prepare('DELETE FROM tasks WHERE id = ?')
+        .run(req.params.id);
+
+    if (result.changes === 0) {
+        return res.status(404).json({ error: 'לא נמצא' });
+    }
+    res.json({ message: 'נמחק' });
+});
+
+app.listen(3000, () =&gt; console.log('שרת על :3000'));</code></pre>
+
+            <h2>❓ מה זה ה-?</h2>
+            <p>שמתם לב ל-<code>?</code> בכל ה-SQL? זו <strong>שאלה מוכנה (Prepared Statement)</strong>:</p>
+
+<pre><code>db.prepare('SELECT * FROM tasks WHERE id = ?').get(5);</code></pre>
+
+            <p>זה אומר: "תכניס את 5 במקום ה-?".</p>
+
+            <div class="danger-box">
+                ⚠️ <strong>למה זה חשוב?! SQL Injection!</strong>
+                <br>אם תכתבו ככה:
+                <pre><code>const sql = `SELECT * FROM users WHERE name = '${userInput}'`;</code></pre>
+                ומשתמש זדוני יכניס: <code>'; DROP TABLE users; --</code>
+                <br>ה-SQL הסופי יהיה:
+                <pre><code>SELECT * FROM users WHERE name = ''; DROP TABLE users; --'</code></pre>
+                והכל יימחק!
+                <br><br>
+                <strong>הפתרון:</strong> תמיד <code>?</code> + הערך כפרמטר נפרד.
+            </div>
+
+            <h2>📂 מבנה הפרויקט המלא</h2>
+<pre><code>my-app/
+├── server.js          ← API endpoints
+├── db.js              ← חיבור DB
+├── app.db             ← הקובץ של SQLite (אוטומטי)
+├── package.json
+└── public/
+    ├── index.html
+    ├── style.css
+    └── script.js</code></pre>
+
+            <h2>🎨 הFrontend - public/index.html</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;רשימת משימות&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;📝 המשימות שלי&lt;/h1&gt;
+
+    &lt;form id="add-form"&gt;
+        &lt;input type="text" id="text" placeholder="משימה חדשה..." required&gt;
+        &lt;button type="submit"&gt;הוסף&lt;/button&gt;
+    &lt;/form&gt;
+
+    &lt;ul id="tasks"&gt;&lt;/ul&gt;
+
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <h2>⚡ ה-script.js</h2>
+
+<pre><code>const form = document.getElementById('add-form');
+const input = document.getElementById('text');
+const list = document.getElementById('tasks');
+
+// טעינה ראשונית
+loadTasks();
+
+async function loadTasks() {
+    const res = await fetch('/api/tasks');
+    const tasks = await res.json();
+    renderTasks(tasks);
+}
+
+function renderTasks(tasks) {
+    list.innerHTML = '';
+    tasks.forEach(task =&gt; {
+        const li = document.createElement('li');
+        if (task.done) li.classList.add('done');
+
+        li.innerHTML = `
+            &lt;input type="checkbox" ${task.done ? 'checked' : ''}&gt;
+            &lt;span&gt;${task.text}&lt;/span&gt;
+            &lt;button class="del"&gt;✖&lt;/button&gt;
+        `;
+
+        // סימון בוצע
+        li.querySelector('input').addEventListener('change', async (e) =&gt; {
+            await fetch(`/api/tasks/${task.id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ done: e.target.checked ? 1 : 0 })
+            });
+            loadTasks();
+        });
+
+        // מחיקה
+        li.querySelector('.del').addEventListener('click', async () =&gt; {
+            await fetch(`/api/tasks/${task.id}`, { method: 'DELETE' });
+            loadTasks();
+        });
+
+        list.appendChild(li);
+    });
+}
+
+// הוספה
+form.addEventListener('submit', async (e) =&gt; {
+    e.preventDefault();
+    await fetch('/api/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: input.value })
+    });
+    input.value = '';
+    loadTasks();
+});</code></pre>
+
+            <h2>🎨 style.css קצר</h2>
+<pre><code>body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+h1 { text-align: center; }
+form { display: flex; gap: 10px; margin-bottom: 20px; }
+input[type="text"] { flex: 1; padding: 10px; }
+button { padding: 10px 20px; background: #667eea; color: white; border: none; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid #eee; }
+li.done span { text-decoration: line-through; color: #999; }
+.del { background: #e74c3c; padding: 5px 10px; }</code></pre>
+
+            <h2>🚀 הרצה</h2>
+<pre><code>node server.js</code></pre>
+
+            <p>פתחו <code>http://localhost:3000</code>. הוסיפו משימה, סמנו, מחקו - הכל נשמר!</p>
+
+            <h2>🎉 ההישג הענק</h2>
+            <div class="info-box">
+                ℹ️ <strong>שימו לב מה בניתם:</strong>
+                <ul>
+                    <li>✅ Frontend עם HTML, CSS, JS - שלמדתם בשלבים 1-3</li>
+                    <li>✅ Backend עם Node + Express - שלמדתם בשלב 5</li>
+                    <li>✅ Database אמיתי - שלמדתם עכשיו</li>
+                </ul>
+                <strong>זו אפליקציה אמיתית!</strong> תוכלו לסגור את השרת ולפתוח -
+                המשימות עדיין שם. תוכלו לפתח את זה הלאה ולהעלות לאינטרנט.
+            </div>
+
+            <h2>🔐 דברים שכדאי לדעת</h2>
+
+            <h3>סיסמאות - לעולם לא בטקסט גלוי!</h3>
+            <p>אם תוסיפו רישום משתמשים - <strong>אסור</strong> לשמור סיסמה כמו שהיא.
+                משתמשים ב-<code>bcrypt</code> ל-"גיבוב" (hashing):</p>
+<pre><code>npm install bcrypt</code></pre>
+<pre><code>const bcrypt = require('bcrypt');
+const hash = await bcrypt.hash(password, 10);   // שמירה
+const match = await bcrypt.compare(password, hash);   // בדיקה</code></pre>
+
+            <h3>גיבויים</h3>
+            <p>קובץ <code>.db</code> = כל הנתונים. <strong>גבו אותו!</strong>
+                העתיקו מדי פעם למחשב אחר/לענן.</p>
+
+            <h3>אל תעלו .db לגיט</h3>
+            <p>הוסיפו לקובץ <code>.gitignore</code>:</p>
+<pre><code>node_modules
+*.db
+.env</code></pre>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית - הפרויקט הגדול שלכם!</h2>
+                <p>בנו <strong>אפליקציית רישום ספרים</strong>:</p>
+                <ol>
+                    <li>צרו פרויקט חדש עם <code>npm install express better-sqlite3</code>.</li>
+                    <li>טבלת <code>books</code>: id, title, author, pages, read (0/1).</li>
+                    <li>API מלא: GET (כל הספרים + ספר אחד), POST, PUT, DELETE.</li>
+                    <li>Frontend עם:
+                        <ul>
+                            <li>טופס הוספת ספר (כותרת, סופר, עמודים).</li>
+                            <li>רשימת ספרים.</li>
+                            <li>אפשרות לסמן "נקרא".</li>
+                            <li>אפשרות למחוק.</li>
+                            <li>סטטיסטיקה: כמה ספרים סה"כ, כמה נקראו.</li>
+                        </ul>
+                    </li>
+                    <li><strong>אתגר:</strong> הוסיפו פילטרים - "רק שנקראו", "רק שלא".</li>
+                    <li><strong>אתגר נוסף:</strong> מיון - לפי שם, לפי כמות עמודים.</li>
+                </ol>
+                <p><strong>זה פרויקט שאפשר להציג!</strong> שמרו אותו, נשתמש בו בשלב הבא.</p>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../22-מסדי-נתונים-מבוא/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">22. מסדי נתונים</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../24-ai-כלי-עבודה/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">24. AI ככלי עבודה</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

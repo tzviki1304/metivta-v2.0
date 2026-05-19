@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="lesson-num" content="15">
+    <title>שיעור 15 - DOM | הקורס המלא</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header class="lesson-header">
+        <div class="container">
+            <a href="../../index.html" class="back-link">→ חזרה לדף הבית</a>
+            <div class="lesson-title">
+                <div class="lesson-stage">⚡ שלב 3: JavaScript - שיעור 15</div>
+                <h1>DOM - שליטה ב-HTML מתוך JavaScript</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="lesson-content">
+
+            <h2>🎯 מה נלמד בשיעור הזה?</h2>
+            <ul>
+                <li>מה זה DOM - העץ של הדף</li>
+                <li>איך לבחור אלמנטים: getElementById, querySelector</li>
+                <li>שינוי טקסט, HTML, ערכים</li>
+                <li>שינוי עיצוב מ-JavaScript (style, classList)</li>
+                <li>יצירת אלמנטים חדשים</li>
+            </ul>
+
+            <h2>🌳 מה זה DOM?</h2>
+            <p>
+                <strong>DOM = Document Object Model</strong> -
+                מודל "אובייקטי" של הדף.
+            </p>
+            <p>
+                כשהדפדפן טוען HTML, הוא בונה <strong>עץ</strong> של כל האלמנטים. ב-JavaScript
+                אפשר לגשת לעץ הזה, לקרוא ערכים, לשנות תכנים, ולהוסיף אלמנטים חדשים.
+            </p>
+
+<pre><code>document
+  └─ html
+       ├─ head
+       │    └─ title
+       └─ body
+            ├─ h1
+            ├─ p
+            └─ button</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>document</strong> הוא משתנה גלובלי שמייצג את כל הדף.
+                ממנו ניגשים לכל אלמנט.
+            </div>
+
+            <h2>🎯 איך בוחרים אלמנט?</h2>
+
+            <h3>1. לפי ID - getElementById</h3>
+<pre><code>// HTML:
+// &lt;h1 id="title"&gt;שלום!&lt;/h1&gt;
+
+// JavaScript:
+let title = document.getElementById('title');
+console.log(title);</code></pre>
+
+            <h3>2. querySelector - בכל CSS Selector</h3>
+<pre><code>// בחירת ID:
+let title = document.querySelector('#title');
+
+// בחירת class:
+let box = document.querySelector('.box');
+
+// בחירת תג:
+let firstP = document.querySelector('p');     // ה-p הראשון בדף
+
+// משולב:
+let btn = document.querySelector('.menu button.active');</code></pre>
+
+            <h3>3. querySelectorAll - כל ההתאמות</h3>
+<pre><code>// HTML: &lt;p&gt;א&lt;/p&gt; &lt;p&gt;ב&lt;/p&gt; &lt;p&gt;ג&lt;/p&gt;
+
+let allP = document.querySelectorAll('p');
+console.log(allP.length);    // 3
+
+allP.forEach(p =&gt; {
+    console.log(p.textContent);
+});</code></pre>
+
+            <div class="tip-box">
+                💡 <strong>המלצה:</strong> השתמשו ב-<code>querySelector</code> ו-<code>querySelectorAll</code>
+                לרוב המקרים - הם גמישים יותר.
+            </div>
+
+            <h2>✍️ קריאה ושינוי תוכן</h2>
+
+            <h3>textContent - הטקסט</h3>
+<pre><code>let title = document.querySelector('h1');
+console.log(title.textContent);    // קריאה
+
+title.textContent = 'כותרת חדשה';  // שינוי</code></pre>
+
+            <h3>innerHTML - HTML פנימי</h3>
+<pre><code>let box = document.querySelector('.box');
+box.innerHTML = '&lt;strong&gt;טקסט מודגש&lt;/strong&gt;';</code></pre>
+
+            <div class="warning-box">
+                ⚠️ <strong>innerHTML מסוכן עם קלט משתמש!</strong>
+                אם מישהו מקליד <code>&lt;script&gt;</code> זדוני, הוא ירוץ.
+                כשמכניסים טקסט מהמשתמש - השתמשו ב-<code>textContent</code>.
+            </div>
+
+            <h3>value - ערכי טפסים (input)</h3>
+<pre><code>// HTML: &lt;input id="myInput" type="text"&gt;
+
+let input = document.getElementById('myInput');
+let userText = input.value;          // קריאה ממה שהמשתמש כתב
+input.value = 'ערך התחלתי';          // הצבת ערך</code></pre>
+
+            <h2>🎨 שינוי עיצוב מ-JavaScript</h2>
+
+            <h3>style - ישירות</h3>
+<pre><code>let box = document.querySelector('.box');
+
+box.style.backgroundColor = 'lightblue';
+box.style.color = 'white';
+box.style.fontSize = '24px';
+box.style.padding = '20px';
+box.style.borderRadius = '10px';</code></pre>
+
+            <div class="info-box">
+                ℹ️ <strong>שימו לב:</strong> ב-JavaScript משתמשים ב-<code>camelCase</code>:
+                <ul>
+                    <li>CSS: <code>background-color</code></li>
+                    <li>JS: <code>backgroundColor</code></li>
+                    <li>CSS: <code>font-size</code></li>
+                    <li>JS: <code>fontSize</code></li>
+                </ul>
+            </div>
+
+            <h3>classList - שליטה ב-class</h3>
+            <p>הדרך המומלצת! מגדירים את העיצוב ב-CSS ומחליפים classes:</p>
+
+<pre><code>let box = document.querySelector('.box');
+
+box.classList.add('active');           // הוספה
+box.classList.remove('hidden');        // הסרה
+box.classList.toggle('dark-mode');     // הדלקה/כיבוי
+box.classList.contains('active');      // האם יש? (true/false)</code></pre>
+
+            <h3>setAttribute / getAttribute</h3>
+<pre><code>let img = document.querySelector('img');
+img.setAttribute('src', 'new-image.jpg');
+img.setAttribute('alt', 'תמונה חדשה');
+
+let currentSrc = img.getAttribute('src');</code></pre>
+
+            <h2>➕ יצירת אלמנטים חדשים</h2>
+
+<pre><code>// 1. ליצור אלמנט
+let newP = document.createElement('p');
+
+// 2. להגדיר תוכן/עיצוב
+newP.textContent = 'פסקה חדשה!';
+newP.classList.add('highlight');
+
+// 3. להוסיף לדף
+document.body.appendChild(newP);</code></pre>
+
+            <h3>דוגמה: יצירת רשימה</h3>
+<pre><code>let fruits = ['תפוח', 'בננה', 'תפוז'];
+let list = document.createElement('ul');
+
+fruits.forEach(fruit =&gt; {
+    let li = document.createElement('li');
+    li.textContent = fruit;
+    list.appendChild(li);
+});
+
+document.body.appendChild(list);</code></pre>
+
+            <h3>הסרת אלמנט</h3>
+<pre><code>let oldBox = document.querySelector('.old');
+oldBox.remove();</code></pre>
+
+            <h2>🧩 דוגמה מלאה - מונה לחיצות</h2>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="he" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;מונה&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        h1 { font-size: 80px; color: purple; }
+        button { font-size: 20px; padding: 10px 30px; }
+        .danger { background: red; color: white; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 id="counter"&gt;0&lt;/h1&gt;
+    &lt;button id="incBtn"&gt;הוסף 1&lt;/button&gt;
+    &lt;button id="resetBtn"&gt;אפס&lt;/button&gt;
+
+    &lt;script&gt;
+        let count = 0;
+        const counter = document.getElementById('counter');
+        const incBtn = document.getElementById('incBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        incBtn.onclick = function() {
+            count++;
+            counter.textContent = count;
+
+            if (count &gt;= 10) {
+                counter.style.color = 'red';
+            }
+        };
+
+        resetBtn.onclick = function() {
+            count = 0;
+            counter.textContent = 0;
+            counter.style.color = 'purple';
+        };
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+            <div class="info-box">
+                ℹ️ על <code>onclick</code> ועל <code>addEventListener</code> נלמד לעומק בשיעור הבא.
+            </div>
+
+            <h2>📌 דברים חשובים לזכור</h2>
+            <ul>
+                <li>הקוד JS צריך לרוץ <strong>אחרי</strong> שה-HTML נטען.
+                    שמים את <code>&lt;script&gt;</code> בסוף ה-<code>&lt;body&gt;</code>.</li>
+                <li>אם בוחרים אלמנט ולא קיים - מקבלים <code>null</code>.</li>
+                <li>שינוי DOM משפיע מיד על הדף - הדפדפן מציג את השינוי.</li>
+            </ul>
+
+            <div class="mission-box">
+                <h2>📝 משימת בית</h2>
+                <p>בנו "<strong>אפליקציית פתקים</strong>":</p>
+                <ol>
+                    <li>צרו קובץ HTML עם:
+                        <ul>
+                            <li><code>&lt;input&gt;</code> להזנת טקסט.</li>
+                            <li>כפתור "הוסף פתק".</li>
+                            <li><code>&lt;ul&gt;</code> ריק לפתקים.</li>
+                        </ul>
+                    </li>
+                    <li>ב-JS, כשלוחצים על הכפתור:
+                        <ul>
+                            <li>קראו את ערך ה-<code>input</code>.</li>
+                            <li>אם ריק - אל תוסיפו (אפשר <code>alert</code>).</li>
+                            <li>צרו <code>&lt;li&gt;</code> חדש עם הטקסט.</li>
+                            <li>הוסיפו אותו ל-<code>&lt;ul&gt;</code>.</li>
+                            <li>נקו את ה-<code>input</code> (ערך ריק).</li>
+                        </ul>
+                    </li>
+                    <li><strong>אתגר:</strong> הוסיפו לכל פתק כפתור "מחק" שמסיר אותו.</li>
+                </ol>
+            </div>
+
+            <button id="mark-complete" class="mark-complete-btn" onclick="markComplete()">
+                סמן שיעור כהושלם
+            </button>
+
+        </div>
+
+        <nav class="lesson-nav">
+            <a href="../14-js-פונקציות/index.html">
+                <span class="nav-direction">→ השיעור הקודם</span>
+                <span class="nav-title">14. פונקציות</span>
+            </a>
+            <a href="../../index.html" class="home-link">
+                <span class="nav-direction">🏠</span>
+                <span class="nav-title">דף הבית</span>
+            </a>
+            <a href="../16-js-events/index.html">
+                <span class="nav-direction">השיעור הבא ←</span>
+                <span class="nav-title">16. אירועים</span>
+            </a>
+        </nav>
+    </main>
+
+    <script src="../../js/lesson.js"></script>
+</body>
+</html>

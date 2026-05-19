@@ -1,0 +1,651 @@
+/* ==========================================
+   הקורס המלא - עיצוב ראשי
+   RTL Hebrew-friendly
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    line-height: 1.7;
+    color: #2c3e50;
+    background: #f4f6f9;
+    direction: rtl;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============ HEADER ============ */
+.main-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 60px 0 50px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.main-header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+/* ============ NAVIGATION ============ */
+.main-nav {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.main-nav .container {
+    display: flex;
+    gap: 30px;
+    padding: 15px 20px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    color: #555;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.main-nav a:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* ============ CARDS ============ */
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 35px;
+    margin: 25px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.card h2 {
+    color: #667eea;
+    margin-bottom: 20px;
+    font-size: 1.9rem;
+    border-bottom: 3px solid #f0f0f5;
+    padding-bottom: 12px;
+}
+
+.card h3 {
+    color: #2c3e50;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    margin-bottom: 15px;
+}
+
+.lead {
+    font-size: 1.15rem;
+    color: #34495e;
+}
+
+.welcome-card {
+    background: linear-gradient(135deg, #f5f7ff 0%, #ffffff 100%);
+    border-right: 5px solid #667eea;
+}
+
+/* ============ BOXES ============ */
+.info-box, .warning-box, .tip-box, .danger-box {
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin: 20px 0;
+    line-height: 1.7;
+}
+
+.info-box {
+    background: #e3f2fd;
+    border-right: 4px solid #2196f3;
+    color: #0d47a1;
+}
+
+.warning-box {
+    background: #fff3cd;
+    border-right: 4px solid #ffc107;
+    color: #856404;
+}
+
+.tip-box {
+    background: #d4edda;
+    border-right: 4px solid #28a745;
+    color: #155724;
+}
+
+.danger-box {
+    background: #f8d7da;
+    border-right: 4px solid #dc3545;
+    color: #721c24;
+}
+
+/* ============ ROADMAP ============ */
+.roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.roadmap-step {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px;
+    background: linear-gradient(to left, #f8f9fc, white);
+    border-radius: 10px;
+    border-right: 4px solid #667eea;
+    transition: transform 0.2s;
+}
+
+.roadmap-step:hover {
+    transform: translateX(-5px);
+    box-shadow: 0 5px 15px rgba(102,126,234,0.15);
+}
+
+.step-num {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.step-info h3 {
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+}
+
+.step-info p {
+    margin: 0;
+    color: #666;
+}
+
+/* ============ LESSONS GRID ============ */
+.stage-title {
+    margin-top: 35px !important;
+    color: #764ba2 !important;
+    font-size: 1.4rem;
+    padding-top: 15px;
+    border-top: 2px dashed #e0e0e8;
+}
+
+.lessons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.lesson-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+    background: #f8f9fc;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #2c3e50;
+    transition: all 0.2s;
+}
+
+.lesson-link:hover {
+    background: white;
+    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102,126,234,0.15);
+}
+
+.lesson-link.completed {
+    background: #d4edda;
+    border-color: #28a745;
+}
+
+.lesson-link.completed::after {
+    content: "✓";
+    margin-right: auto;
+    color: #28a745;
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.lesson-num {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.lesson-link.completed .lesson-num {
+    background: #28a745;
+}
+
+.lesson-name {
+    font-weight: 500;
+}
+
+/* ============ PROGRESS ============ */
+.progress-info {
+    background: #f8f9fc;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e0e0e8;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(to left, #28a745, #20c997);
+    width: 0%;
+    transition: width 0.4s;
+}
+
+.btn-reset {
+    background: transparent;
+    border: 1px solid #999;
+    color: #666;
+    padding: 5px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-reset:hover {
+    background: #dc3545;
+    color: white;
+    border-color: #dc3545;
+}
+
+/* ============ HOW TO USE ============ */
+.how-to-list {
+    padding-right: 25px;
+    line-height: 2;
+}
+
+.how-to-list li {
+    margin-bottom: 10px;
+}
+
+/* ============ CTA ============ */
+.cta-card {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.cta-card h2 {
+    color: white;
+    border-bottom-color: rgba(255,255,255,0.3);
+}
+
+.btn-primary {
+    display: inline-block;
+    background: white;
+    color: #667eea;
+    padding: 15px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.15rem;
+    margin-top: 15px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* ============ FOOTER ============ */
+.main-footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+}
+
+/* ==========================================
+   LESSON PAGES - Shared Styles
+   ========================================== */
+
+.lesson-header {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 35px 0;
+    margin-bottom: 30px;
+}
+
+.lesson-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+.lesson-title {
+    flex: 1;
+    text-align: center;
+}
+
+.lesson-title h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.lesson-title .lesson-stage {
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+/* Lesson content */
+.lesson-content {
+    max-width: 900px;
+    margin: 0 auto 30px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.lesson-content h2 {
+    color: #667eea;
+    margin: 30px 0 15px;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #f0f0f5;
+    padding-bottom: 8px;
+}
+
+.lesson-content h2:first-child {
+    margin-top: 0;
+}
+
+.lesson-content h3 {
+    color: #2c3e50;
+    margin: 22px 0 12px;
+    font-size: 1.3rem;
+}
+
+.lesson-content h4 {
+    color: #34495e;
+    margin: 18px 0 10px;
+}
+
+.lesson-content p {
+    margin-bottom: 14px;
+    color: #444;
+}
+
+.lesson-content ul, .lesson-content ol {
+    padding-right: 25px;
+    margin-bottom: 15px;
+}
+
+.lesson-content li {
+    margin-bottom: 8px;
+}
+
+.lesson-content strong {
+    color: #2c3e50;
+}
+
+/* Code blocks */
+pre {
+    background: #2d2d2d;
+    color: #f8f8f2;
+    padding: 18px 22px;
+    border-radius: 8px;
+    overflow-x: auto;
+    direction: ltr;
+    text-align: left;
+    margin: 15px 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+pre code {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+}
+
+code {
+    background: #f0f0f5;
+    color: #c7254e;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    direction: ltr;
+    display: inline-block;
+    font-size: 0.92rem;
+}
+
+/* Syntax-ish highlighting via simple classes */
+.tag { color: #f92672; }
+.attr { color: #a6e22e; }
+.value { color: #e6db74; }
+.comment { color: #75715e; font-style: italic; }
+.keyword { color: #66d9ef; }
+.string { color: #e6db74; }
+
+/* Demo box - live result */
+.demo-box {
+    background: #fafafa;
+    border: 2px dashed #ccc;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+    direction: rtl;
+}
+
+.demo-box h4 {
+    color: #28a745;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+/* Try-it section */
+.try-it {
+    background: linear-gradient(to left, #fff9e6, #ffffff);
+    border-right: 4px solid #ffc107;
+    padding: 20px 25px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
+
+.try-it h3 {
+    color: #b8860b;
+    margin-top: 0;
+}
+
+/* Mission/task box */
+.mission-box {
+    background: linear-gradient(to left, #e8f5e9, #ffffff);
+    border-right: 5px solid #28a745;
+    padding: 25px 30px;
+    border-radius: 10px;
+    margin: 30px 0;
+}
+
+.mission-box h2 {
+    color: #28a745 !important;
+    margin-top: 0 !important;
+    border-bottom: none !important;
+}
+
+/* Lesson navigation */
+.lesson-nav {
+    max-width: 900px;
+    margin: 0 auto 50px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.lesson-nav a {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #2c3e50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.lesson-nav a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(102,126,234,0.2);
+    background: #667eea;
+    color: white;
+}
+
+.lesson-nav .nav-direction {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 4px;
+}
+
+.lesson-nav .nav-title {
+    font-weight: bold;
+}
+
+.lesson-nav .home-link {
+    text-align: center;
+    background: #f8f9fc;
+}
+
+.mark-complete-btn {
+    display: block;
+    margin: 30px auto;
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+    transition: all 0.2s;
+}
+
+.mark-complete-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+}
+
+.mark-complete-btn.done {
+    background: #6c757d;
+}
+
+/* Connection diagram - how things connect */
+.connection-diagram {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px;
+    background: #f8f9fc;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.connection-diagram .node {
+    background: white;
+    padding: 15px 22px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    font-weight: bold;
+    min-width: 120px;
+}
+
+.connection-diagram .arrow {
+    font-size: 1.8rem;
+    color: #667eea;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-header h1 {
+        font-size: 2rem;
+    }
+    .card, .lesson-content {
+        padding: 25px 20px;
+    }
+    .lessons-grid {
+        grid-template-columns: 1fr;
+    }
+    .lesson-header .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    pre {
+        font-size: 0.85rem;
+        padding: 15px;
+    }
+}
